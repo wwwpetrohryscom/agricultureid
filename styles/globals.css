@@ -109,3 +109,8 @@
     @apply font-medium text-forest-700 underline decoration-forest-300 underline-offset-2 hover:decoration-forest-600;
   }
 }
+
+/* Consent UI is owned by AgricultureID, including the persistent footer control. */
+#wmid-consent-wm_e5zinq4tbv63jqtx {
+  display: none !important;
+}

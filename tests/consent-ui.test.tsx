@@ -133,7 +133,9 @@ describe('cross-tab consent', () => {
       );
     });
 
-    await waitFor(() => expect(tracker()).toBeNull());
+    await waitFor(() =>
+      expect(tracker()?.getAttribute('data-wmid-analytics')).toBe('off'),
+    );
     expect(reloadPage).toHaveBeenCalledTimes(1);
   });
 });
@@ -308,7 +310,7 @@ describe('footer "Privacy settings"', () => {
 });
 
 describe('withdrawal', () => {
-  it('removes the tracker, records analytics=false, and reloads', async () => {
+  it('disables the tracker, records analytics=false, and reloads', async () => {
     renderApp();
     // Accept first.
     fireEvent.click(
@@ -324,7 +326,9 @@ describe('withdrawal', () => {
     fireEvent.click(toggle);
     fireEvent.click(screen.getByRole('button', { name: 'Save preferences' }));
 
-    await waitFor(() => expect(tracker()).toBeNull());
+    await waitFor(() =>
+      expect(tracker()?.getAttribute('data-wmid-analytics')).toBe('off'),
+    );
     expect(stored()).toMatchObject({ analytics: false });
     expect(reloadPage).toHaveBeenCalledTimes(1);
   });

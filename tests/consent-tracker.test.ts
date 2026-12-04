@@ -1,109 +1,87 @@
-import { describe, it, expect } from 'vitest';
+// @vitest-environment jsdom
+import { beforeEach, describe, it, expect, vi } from 'vitest';
 import {
   injectWebmasterID,
   removeWebmasterID,
-  hasWebmasterID,
   syncWebmasterID,
-  WEBMASTERID_SCRIPT_ID,
-  WEBMASTERID_SRC,
   WEBMASTERID_SITE_ID,
-  WEBMASTERID_ENDPOINT,
+  WEBMASTERID_SRC,
 } from '@/lib/analytics/webmasterid';
 
-/**
- * A minimal fake Document sufficient for the injection/teardown contract, so the
- * singleton logic is tested without a full DOM. Registration mirrors the browser:
- * an element becomes findable by id only once appended.
- */
-function fakeDoc() {
-  const byId = new Map<string, FakeEl>();
-  interface FakeEl {
-    tagName: string;
-    id: string;
-    defer: boolean;
-    src: string;
-    attrs: Record<string, string>;
-    setAttribute(k: string, v: string): void;
-    getAttribute(k: string): string | null;
-    remove(): void;
-  }
-  const head = {
-    children: [] as FakeEl[],
-    appendChild(el: FakeEl) {
-      this.children.push(el);
-      if (el.id) byId.set(el.id, el);
-      return el;
-    },
-  };
-  const doc = {
-    head,
-    documentElement: head,
-    getElementById: (id: string) => byId.get(id) ?? null,
-    createElement: (tag: string): FakeEl => {
-      const attrs: Record<string, string> = {};
-      const el: FakeEl = {
-        tagName: tag,
-        id: '',
-        defer: false,
-        src: '',
-        attrs,
-        setAttribute: (k, v) => void (attrs[k] = v),
-        getAttribute: (k) => attrs[k] ?? null,
-        remove: () => {
-          const i = head.children.indexOf(el);
-          if (i >= 0) head.children.splice(i, 1);
-          if (el.id) byId.delete(el.id);
+describe('central loader bridge', () => {
+  beforeEach(() => {
+    document.head.innerHTML = '';
+    document.body.innerHTML = '';
+    for (const key of ['localStorage', 'sessionStorage']) {
+      const entries = new Map<string, string>();
+      Object.defineProperty(window, key, {
+        configurable: true,
+        value: {
+          getItem: (name: string) => entries.get(name) ?? null,
+          setItem: (name: string, value: string) => entries.set(name, value),
+          removeItem: (name: string) => entries.delete(name),
+          get length() {
+            return entries.size;
+          },
         },
-      };
-      return el;
+      });
+    }
+    vi.restoreAllMocks();
+    Object.defineProperty(navigator, 'doNotTrack', {
+      configurable: true,
+      value: '0',
+    });
+    Object.defineProperty(navigator, 'globalPrivacyControl', {
+      configurable: true,
+      value: false,
+    });
+  });
+  it('does not request analytics before consent and boots one loader after opt-in', () => {
+    syncWebmasterID(document, false);
+    expect(document.querySelectorAll('script')).toHaveLength(0);
+    injectWebmasterID(document);
+    injectWebmasterID(document);
+    expect(document.querySelectorAll('script')).toHaveLength(1);
+    const tag = document.querySelector('script')!;
+    expect(tag.src).toBe(WEBMASTERID_SRC);
+    expect(tag.dataset.wmid).toBe(WEBMASTERID_SITE_ID);
+    expect(
+      JSON.parse(
+        window.localStorage.getItem(`wmid:consent:v1:${WEBMASTERID_SITE_ID}`)!,
+      ),
+    ).toMatchObject({ analytics: true });
+  });
+  it.each(['dnt', 'gpc'])(
+    'honours %s even with an explicit grant',
+    (signal) => {
+      Object.defineProperty(
+        navigator,
+        signal === 'dnt' ? 'doNotTrack' : 'globalPrivacyControl',
+        { configurable: true, value: signal === 'dnt' ? '1' : true },
+      );
+      syncWebmasterID(document, true);
+      expect(document.querySelectorAll('script')).toHaveLength(0);
     },
-  } as unknown as Document;
-  return { doc, head, byId };
-}
-
-describe('WebmasterID injection contract', () => {
-  it('injects exactly one script with the verified attributes', () => {
-    const { doc, head } = fakeDoc();
-    injectWebmasterID(doc);
-    expect(head.children).toHaveLength(1);
-    const el = head.children[0]!;
-    expect(el.tagName).toBe('script');
-    expect(el.id).toBe(WEBMASTERID_SCRIPT_ID);
-    expect(el.defer).toBe(true);
-    expect(el.src).toBe(WEBMASTERID_SRC);
-    expect(el.getAttribute('data-wmid')).toBe(WEBMASTERID_SITE_ID);
-    expect(el.getAttribute('data-endpoint')).toBe(WEBMASTERID_ENDPOINT);
-    // Regression guard: never revert to the wrong attribute name.
-    expect(el.getAttribute('data-site-id')).toBeNull();
-  });
-
-  it('is idempotent — repeated injects never duplicate the script', () => {
-    const { doc, head } = fakeDoc();
-    injectWebmasterID(doc);
-    injectWebmasterID(doc);
-    injectWebmasterID(doc);
-    expect(head.children).toHaveLength(1);
-    expect(hasWebmasterID(doc)).toBe(true);
-  });
-
-  it('removeWebmasterID takes the script back out', () => {
-    const { doc, head } = fakeDoc();
-    injectWebmasterID(doc);
-    removeWebmasterID(doc);
-    expect(head.children).toHaveLength(0);
-    expect(hasWebmasterID(doc)).toBe(false);
-    // Removing again is a no-op.
-    expect(() => removeWebmasterID(doc)).not.toThrow();
-  });
-
-  it('syncWebmasterID mirrors the analytics flag and never duplicates', () => {
-    const { doc, head } = fakeDoc();
-    syncWebmasterID(doc, false);
-    expect(hasWebmasterID(doc)).toBe(false);
-    syncWebmasterID(doc, true);
-    syncWebmasterID(doc, true); // idempotent
-    expect(head.children).toHaveLength(1);
-    syncWebmasterID(doc, false);
-    expect(hasWebmasterID(doc)).toBe(false);
+  );
+  it('disables the running SDK and clears only analytics state on withdrawal', () => {
+    injectWebmasterID(document);
+    window.localStorage.setItem('wmid:av:v1', 'visitor');
+    window.localStorage.setItem('unrelated', 'keep');
+    for (const key of [
+      'wmid:as:v1',
+      'wmid:as:last:v1',
+      'wmid_pending_conversions_v1',
+    ])
+      window.sessionStorage.setItem(key, 'state');
+    const listener = vi.fn();
+    document.addEventListener('webmasterid:engagement-consent', listener, {
+      once: true,
+    });
+    removeWebmasterID(document);
+    expect(listener).toHaveBeenCalledOnce();
+    expect(document.querySelector('script')!.dataset.wmidAnalytics).toBe('off');
+    expect(window.localStorage.getItem('wmid:av:v1')).toBeNull();
+    expect(window.sessionStorage.length).toBe(0);
+    expect(window.localStorage.getItem('unrelated')).toBe('keep');
   });
 });

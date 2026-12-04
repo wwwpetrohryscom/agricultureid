@@ -11,7 +11,7 @@ import { CONSENT_STORAGE_KEY } from '@/lib/consent/config';
 
 const TITLE = 'Privacy Policy';
 const PATH = '/privacy';
-const EFFECTIVE_DATE = '2026-07-19';
+const EFFECTIVE_DATE = '2026-12-04';
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -19,6 +19,7 @@ export const metadata: Metadata = buildMetadata({
     'How AgricultureID handles privacy: necessary technologies only by default, optional WebmasterID analytics that loads only after you opt in, and how to accept, reject, or withdraw consent.',
   path: PATH,
 });
+metadata.other = { dateModified: EFFECTIVE_DATE };
 
 export default function PrivacyPage() {
   return (
@@ -103,14 +104,17 @@ export default function PrivacyPage() {
           <strong>Recipient / processor:</strong> WebmasterID, as the provider
           of the analytics service.
         </p>
-        <p className="text-sm text-ink-600">
-          We have not independently verified certain details of WebmasterID’s
-          processing — including whether it sets cookies, the exact data it
-          retains and for how long, the locations of processing, any
-          sub-processors, and any international-transfer safeguards. We
-          therefore do not claim it is cookieless, anonymous, or EU-only, and we
-          will update this policy as we confirm these details. Until then,
-          please refer to WebmasterID for specifics.
+        <p>
+          After you opt in, WebmasterID measures page visits, interactions and
+          visible active-time intervals. It uses a random browser identifier in
+          localStorage (wmid:av:v1) and session state in sessionStorage
+          (wmid:as:v1 and wmid:as:last:v1). Pending browser conversion delivery,
+          when used, is stored as wmid_pending_conversions_v1. These are not
+          advertising cookies. DNT and Global Privacy Control disable
+          collection. Withdrawal immediately disables collection, clears these
+          identifiers and pending delivery, and reloads the document. Historical
+          measurements already received are not erased by changing this browser
+          choice.
         </p>
 
         <h2>How to accept, reject, or change your choices</h2>
@@ -127,7 +131,8 @@ export default function PrivacyPage() {
 
         <h2>Cookies and similar technologies</h2>
         <p>
-          The site stores one first-party item to remember your privacy choice:
+          The site stores necessary first-party preferences on this origin,
+          shared with the Journal:
         </p>
         <ul>
           <li>
@@ -138,17 +143,19 @@ export default function PrivacyPage() {
             AgricultureID. Category: necessary. Purpose: to record whether you
             accepted or rejected analytics so we do not ask again on every
             visit. It contains only your choice, a version number, and the date;
-            no identifier, IP address, or analytics data. Retained for up to
-            about 6 months, after which we ask again. Choosing “Reject
-            analytics” updates this entry to record your refusal (analytics
-            stays off); to remove the entry entirely, use your browser’s
-            site-data controls.
+            no identifier, IP address, or analytics data. Retained for up to 183
+            days, after which we ask again. Choosing “Reject analytics” updates
+            this entry to record your refusal (analytics stays off); to remove
+            the entry entirely, use your browser’s site-data controls.
           </li>
         </ul>
         <p>
-          If you enable analytics, WebmasterID may set its own cookies or
-          browser storage. We do not list specific names here because we have
-          not verified them; they are governed by WebmasterID.
+          The central loader also receives a local mirror of your choice under
+          wmid:consent:v1:wm_e5zinq4tbv63jqtx, valid for up to 180 days.
+          AgricultureID’s privacy settings remain the only visible consent UI.
+          Consent is not copied to different domains. The centrally hosted SDK
+          can receive compatible updates on a later document load, subject to
+          browser caching; existing tabs do not instantly replace running code.
         </p>
 
         <h2>Information you send us</h2>
