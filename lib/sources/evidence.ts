@@ -16,6 +16,8 @@ import type { EvidenceTier, UrlSpecificity } from '@/types/sources';
  */
 export const EVIDENCE_TIER: Record<string, EvidenceTier> = {
   'nist-acre': 1,
+  'usda-usual-planting-dates-pdf': 1,
+  'fao-rice-grain-forms': 1,
   'fao-water-depth': 1,
   'fao-pump-flow': 1,
   'fao-grain-drying': 1,
@@ -283,6 +285,8 @@ export const EVIDENCE_TIER: Record<string, EvidenceTier> = {
  */
 export const URL_SPECIFICITY: Record<string, UrlSpecificity> = {
   'nist-acre': 'document',
+  'usda-usual-planting-dates-pdf': 'document',
+  'fao-rice-grain-forms': 'document',
   'fao-water-depth': 'document',
   'fao-pump-flow': 'document',
   'fao-grain-drying': 'document',

@@ -3,6 +3,8 @@
 import { useMemo, useState, useCallback, useEffect } from 'react';
 import { TOOL_BY_SLUG } from '@/lib/tools/tools';
 import { parseToolParams, serializeToolParams } from '@/lib/tools/query-params';
+import { ReferenceTablePanel } from './ReferenceTablePanel';
+import type { ReferenceTable } from '@/lib/tools/reference-tables';
 import type { ToolField } from '@/types/tools';
 
 /**
@@ -37,15 +39,20 @@ function fieldError(f: ToolField, raw: string): string | null {
 export function CalculatorClient({
   slug,
   exampleInputs,
+  table,
+  children,
 }: {
   slug: string;
   exampleInputs?: Record<string, string>;
+  table?: ReferenceTable;
+  children?: React.ReactNode;
 }) {
   const tool = TOOL_BY_SLUG.get(slug);
   const [values, setValues] = useState<Record<string, string>>(() =>
     defaultValues(slug),
   );
   const [copied, setCopied] = useState(false);
+  const [interactive, setInteractive] = useState(false);
 
   // Apply shareable-link parameters AFTER mount, never during render: the
   // server has no query string, so seeding state from it would make the first
@@ -53,6 +60,7 @@ export function CalculatorClient({
   // unknown keys and rejects values that are not valid for their field, so a
   // crafted URL cannot put arbitrary content into the form.
   useEffect(() => {
+    setInteractive(true);
     const parsed = parseToolParams(slug, window.location.search);
     setValues((prev) => {
       const changed = Object.keys(parsed).some((k) => parsed[k] !== prev[k]);
@@ -121,147 +129,171 @@ export function CalculatorClient({
 
   if (!tool) return null;
 
+  const load = (inputs: Record<string, string>) => {
+    setCopied(false);
+    setValues({ ...defaultValues(slug), ...inputs });
+    window.history.replaceState(null, '', window.location.pathname);
+  };
   return (
-    <div className="mt-6 grid gap-6 lg:grid-cols-2">
-      <form
-        className="space-y-4"
-        onSubmit={(e) => e.preventDefault()}
-        aria-label={`${tool.title} inputs`}
+    <>
+      <div
+        id="calculator"
+        className="mt-6 grid scroll-mt-24 gap-6 lg:grid-cols-2"
       >
-        {visibleFields.map((f) => {
-          const id = `f-${f.key}`;
-          const errId = `${id}-err`;
-          const helpId = `${id}-help`;
-          const describedBy =
-            [f.help ? helpId : null, errors[f.key] ? errId : null]
-              .filter(Boolean)
-              .join(' ') || undefined;
-          return (
-            <div key={f.key}>
-              <label
-                htmlFor={id}
-                className="block text-sm font-medium text-ink-800"
+        <form
+          className="space-y-4"
+          onSubmit={(e) => e.preventDefault()}
+          aria-label={`${tool.title} inputs`}
+        >
+          {visibleFields.map((f) => {
+            const id = `f-${f.key}`;
+            const errId = `${id}-err`;
+            const helpId = `${id}-help`;
+            const describedBy =
+              [f.help ? helpId : null, errors[f.key] ? errId : null]
+                .filter(Boolean)
+                .join(' ') || undefined;
+            return (
+              <div key={f.key}>
+                <label
+                  htmlFor={id}
+                  className="block text-sm font-medium text-ink-800"
+                >
+                  {f.label}
+                  {f.unit && <span className="text-ink-500"> ({f.unit})</span>}
+                </label>
+                {f.type === 'select' ? (
+                  // `aria-describedby` and `required` were previously set only on
+                  // number inputs, so a select's help text was rendered but never
+                  // announced — which orphaned the moisture-basis guidance, the
+                  // one piece of help a screen-reader user most needs, since a
+                  // basis is never inferred and the field starts unset.
+                  <select
+                    id={id}
+                    value={values[f.key] ?? ''}
+                    onChange={(e) => set(f.key, e.target.value)}
+                    required={f.required}
+                    aria-describedby={describedBy}
+                    className="mt-1 w-full rounded-card border border-ink-200 bg-white px-3 py-2 text-sm focus:border-olive-500 focus:outline-none focus:ring-1 focus:ring-olive-500"
+                  >
+                    {f.options?.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    id={id}
+                    type="number"
+                    inputMode="decimal"
+                    value={values[f.key] ?? ''}
+                    min={f.min}
+                    max={f.max}
+                    step={f.step ?? 'any'}
+                    onChange={(e) => set(f.key, e.target.value)}
+                    aria-invalid={Boolean(errors[f.key])}
+                    aria-describedby={describedBy}
+                    className="mt-1 w-full rounded-card border border-ink-200 bg-white px-3 py-2 text-sm tabular-nums focus:border-olive-500 focus:outline-none focus:ring-1 focus:ring-olive-500"
+                  />
+                )}
+                {f.help && (
+                  <p id={helpId} className="mt-1 text-xs text-ink-500">
+                    {f.help}
+                  </p>
+                )}
+                {errors[f.key] && (
+                  <p
+                    id={errId}
+                    className="mt-1 text-xs font-medium text-clay-700"
+                  >
+                    {errors[f.key]}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+          <div className="flex flex-wrap gap-3 pt-1">
+            {exampleInputs && (
+              <button
+                type="button"
+                className="rounded-full bg-forest-800 px-4 py-1.5 text-sm font-medium text-white hover:bg-forest-950"
+                onClick={() => load(exampleInputs)}
               >
-                {f.label}
-                {f.unit && <span className="text-ink-500"> ({f.unit})</span>}
-              </label>
-              {f.type === 'select' ? (
-                // `aria-describedby` and `required` were previously set only on
-                // number inputs, so a select's help text was rendered but never
-                // announced — which orphaned the moisture-basis guidance, the
-                // one piece of help a screen-reader user most needs, since a
-                // basis is never inferred and the field starts unset.
-                <select
-                  id={id}
-                  value={values[f.key] ?? ''}
-                  onChange={(e) => set(f.key, e.target.value)}
-                  required={f.required}
-                  aria-describedby={describedBy}
-                  className="mt-1 w-full rounded-card border border-ink-200 bg-white px-3 py-2 text-sm focus:border-olive-500 focus:outline-none focus:ring-1 focus:ring-olive-500"
-                >
-                  {f.options?.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label}
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <input
-                  id={id}
-                  type="number"
-                  inputMode="decimal"
-                  value={values[f.key] ?? ''}
-                  min={f.min}
-                  max={f.max}
-                  step={f.step ?? 'any'}
-                  onChange={(e) => set(f.key, e.target.value)}
-                  aria-invalid={Boolean(errors[f.key])}
-                  aria-describedby={describedBy}
-                  className="mt-1 w-full rounded-card border border-ink-200 bg-white px-3 py-2 text-sm tabular-nums focus:border-olive-500 focus:outline-none focus:ring-1 focus:ring-olive-500"
-                />
-              )}
-              {f.help && (
-                <p id={helpId} className="mt-1 text-xs text-ink-500">
-                  {f.help}
-                </p>
-              )}
-              {errors[f.key] && (
-                <p
-                  id={errId}
-                  className="mt-1 text-xs font-medium text-clay-700"
-                >
-                  {errors[f.key]}
-                </p>
-              )}
-            </div>
-          );
-        })}
-        <div className="flex flex-wrap gap-3 pt-1">
-          {exampleInputs && (
+                Load example
+              </button>
+            )}
             <button
               type="button"
-              className="rounded-full bg-forest-800 px-4 py-1.5 text-sm font-medium text-white hover:bg-forest-950"
-              onClick={() => {
-                setCopied(false);
-                setValues({ ...defaultValues(slug), ...exampleInputs });
-                window.history.replaceState(null, '', window.location.pathname);
-              }}
+              onClick={reset}
+              className="rounded-full border border-ink-200 px-4 py-1.5 text-sm font-medium text-ink-700 hover:border-ink-300"
             >
-              Load example
+              Reset
             </button>
-          )}
-          <button
-            type="button"
-            onClick={reset}
-            className="rounded-full border border-ink-200 px-4 py-1.5 text-sm font-medium text-ink-700 hover:border-ink-300"
-          >
-            Reset
-          </button>
-          <button
-            type="button"
-            onClick={share}
-            className="rounded-full border border-olive-300 px-4 py-1.5 text-sm font-medium text-olive-800 hover:border-olive-400"
-          >
-            {copied ? 'Link copied' : 'Copy shareable link'}
-          </button>
-        </div>
-      </form>
+            <button
+              type="button"
+              onClick={share}
+              className="rounded-full border border-olive-300 px-4 py-1.5 text-sm font-medium text-olive-800 hover:border-olive-400"
+            >
+              {copied ? 'Link copied' : 'Copy shareable link'}
+            </button>
+          </div>
+        </form>
 
-      <div
-        className="rounded-card border border-ink-100 bg-[#FAFAF7] p-5"
-        aria-live="polite"
-      >
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-olive-700">
-          Result
-        </h2>
-        {result?.error ? (
-          <p className="mt-2 text-sm text-clay-700">{result.error}</p>
-        ) : result && result.outputs.length > 0 ? (
-          <dl className="mt-3 space-y-3">
-            {result.outputs.map((o, i) => (
-              <div key={i}>
-                <dt className="text-sm text-ink-600">{o.label}</dt>
-                <dd className="text-2xl font-bold tabular-nums text-forest-950">
-                  {o.value}
-                  {o.unit && (
-                    <span className="ml-1 text-base font-medium text-ink-500">
-                      {o.unit}
-                    </span>
-                  )}
-                </dd>
-                {o.note && <p className="text-xs text-ink-500">{o.note}</p>}
-              </div>
-            ))}
-            {result.note && (
-              <p className="text-xs italic text-ink-500">{result.note}</p>
-            )}
-          </dl>
-        ) : (
-          <p className="mt-2 text-sm text-ink-500">
-            Enter values to see a result.
-          </p>
-        )}
+        <div
+          className="rounded-card border border-ink-100 bg-[#FAFAF7] p-5"
+          aria-live="polite"
+        >
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-olive-700">
+            Result
+          </h2>
+          {result?.error ? (
+            <p className="mt-2 text-sm text-clay-700">{result.error}</p>
+          ) : result && result.outputs.length > 0 ? (
+            <dl className="mt-3 space-y-3">
+              {result.outputs.map((o, i) => (
+                <div key={i}>
+                  <dt className="text-sm text-ink-600">{o.label}</dt>
+                  <dd className="text-2xl font-bold tabular-nums text-forest-950">
+                    {o.value}
+                    {o.unit && (
+                      <span className="ml-1 text-base font-medium text-ink-500">
+                        {o.unit}
+                      </span>
+                    )}
+                  </dd>
+                  {o.note && <p className="text-xs text-ink-500">{o.note}</p>}
+                </div>
+              ))}
+              {result.note && (
+                <p className="text-xs italic text-ink-500">{result.note}</p>
+              )}
+            </dl>
+          ) : (
+            <p className="mt-2 text-sm text-ink-500">
+              Enter values to see a result.
+            </p>
+          )}
+        </div>
       </div>
-    </div>
+      {children}
+      {table && (
+        <ReferenceTablePanel
+          table={table}
+          onLoad={
+            interactive
+              ? (inputs) => {
+                  load(inputs);
+                  const wrapper = document.getElementById('calculator');
+                  wrapper?.scrollIntoView({ block: 'start' });
+                  wrapper
+                    ?.querySelector<HTMLElement>('input,select')
+                    ?.focus({ preventScroll: true });
+                }
+              : undefined
+          }
+        />
+      )}
+    </>
   );
 }

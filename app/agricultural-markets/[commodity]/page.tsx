@@ -1,3 +1,4 @@
+import { RiceMeasures } from '@/components/markets/RiceMeasures';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -145,6 +146,7 @@ export default async function CommodityMarketPage({ params }: Params) {
         </section>
       )}
 
+      <RiceMeasures commodity={commodity} />
       <aside
         className="mt-6 rounded-lg border border-olive-200 bg-olive-50/60 p-4 text-sm text-ink-700"
         aria-label="Market data caveat"

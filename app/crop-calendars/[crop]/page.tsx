@@ -1,3 +1,4 @@
+import { StateCalendarExample } from '@/components/calendars/StateCalendarExample';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -189,6 +190,7 @@ export default async function CropCalendarPage({ params }: Params) {
           </ul>
         </nav>
       )}
+      <StateCalendarExample crop={crop} entries={entries} />
       {groups.map(([code, rows]) => (
         <section
           key={code}

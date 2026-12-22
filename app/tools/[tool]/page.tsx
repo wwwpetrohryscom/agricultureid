@@ -1,3 +1,4 @@
+import { referenceTable } from '@/lib/tools/reference-tables';
 import { EXAMPLES } from '@/lib/tools/worked-examples';
 import { WorkedExamplePanel } from '@/components/tools/WorkedExamplePanel';
 import type { Metadata } from 'next';
@@ -77,8 +78,14 @@ export default async function ToolPage({ params }: Params) {
         </p>
       </header>
 
-      <CalculatorClient slug={t.slug} exampleInputs={example?.inputs} />
-      {example && <WorkedExamplePanel example={example} />}
+      <CalculatorClient
+        key={t.slug}
+        slug={t.slug}
+        exampleInputs={example?.inputs}
+        table={referenceTable(t.slug)}
+      >
+        {example && <WorkedExamplePanel example={example} />}
+      </CalculatorClient>
 
       <FormulaPanel formulaIds={t.formulaIds} />
 

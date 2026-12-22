@@ -2939,4 +2939,28 @@ export const SOURCES: Source[] = [
     language: 'en',
     reliability: 'high',
   },
+
+  {
+    id: 'usda-usual-planting-dates-pdf',
+    organization: 'USDA National Agricultural Statistics Service (NASS)',
+    title:
+      'Field Crops Usual Planting and Harvesting Dates, October 2010 (PDF)',
+    url: 'https://esmis.nal.usda.gov/sites/default/release-files/vm40xr56k/dv13zw65p/w9505297d/planting-10-29-2010.pdf',
+    accessDate: '2026-12-22',
+    sourceType: 'government',
+    jurisdiction: 'United States',
+    language: 'en',
+    reliability: 'authoritative',
+  },
+  {
+    id: 'fao-rice-grain-forms',
+    organization: 'FAO',
+    title: 'Physical grain characteristics of paddy and milled rice',
+    url: 'https://www.fao.org/4/x5048e/x5048E02.htm',
+    accessDate: '2026-12-22',
+    sourceType: 'intergovernmental',
+    jurisdiction: 'Global',
+    language: 'en',
+    reliability: 'authoritative',
+  },
 ];
