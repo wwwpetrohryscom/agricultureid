@@ -26,7 +26,12 @@ export function ComparisonTable({
 
   return (
     <div>
-      <div className="overflow-x-auto">
+      <div
+        className="overflow-x-auto focus-visible:outline-forest-700"
+        role="region"
+        aria-label={comparison.title}
+        tabIndex={0}
+      >
         <table className="w-full min-w-[36rem] border-collapse text-sm">
           <caption className="sr-only">{comparison.title}</caption>
           <thead>
@@ -64,7 +69,7 @@ export function ComparisonTable({
                     </span>
                   )}
                   {isCountry && row.year && (
-                    <span className="block text-xs font-normal text-ink-400">
+                    <span className="block text-xs font-normal text-ink-600">
                       {row.year}
                     </span>
                   )}
@@ -85,14 +90,14 @@ export function ComparisonTable({
         </table>
       </div>
       {isCountry && provenance && (
-        <p className="mt-3">
+        <div className="mt-3">
           <ProvenanceNote
             sourceDataset={provenance.sourceDataset}
             sourceVersion={provenance.sourceVersion}
             retrievedAt={provenance.retrievedAt}
             sourceUrl="https://data.worldbank.org"
           />
-        </p>
+        </div>
       )}
     </div>
   );

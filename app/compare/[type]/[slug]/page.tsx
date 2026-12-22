@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs';
 import { SourceList } from '@/components/content/SourceList';
+import { ComparisonInsights } from '@/components/comparison/ComparisonInsights';
 import { ComparisonTable } from '@/components/comparison/ComparisonTable';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { webPageSchema } from '@/lib/schema/jsonld';
@@ -81,6 +82,7 @@ export default async function ComparisonPage({ params }: Params) {
         </p>
       </header>
 
+      <ComparisonInsights resolved={resolved} />
       <section className="mt-8">
         <ComparisonTable resolved={resolved} />
       </section>

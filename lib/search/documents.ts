@@ -375,13 +375,31 @@ export function buildSearchDocuments(): SearchDoc[] {
   }
 
   // Comparisons (Phase 4B).
+  const comparisonAliases: Record<string, string[]> = {
+    'temperate-cereals': [
+      'temperate cereals',
+      'small grains growing conditions',
+      'winter cereals soil pH',
+    ],
+    'dairy-cattle-breeds': [
+      'dairy cattle breeds',
+      'Holstein Friesian vs Jersey',
+      'Guernsey Ayrshire Brown Swiss',
+      'milk fat and protein by breed',
+    ],
+    'americas-grain-exporters': [
+      'Americas grain producers',
+      'United States vs Brazil vs Argentina vs Canada',
+      'cereal yield kg per hectare',
+    ],
+  };
   for (const c of allComparisons()) {
     docs.push({
       id: `comparison:${c.slug}`,
       type: 'comparison',
       route: comparisonPath(c),
       title: c.title,
-      names: [c.title],
+      names: [c.title, ...(comparisonAliases[c.slug] ?? [])],
       category: `Comparison · ${c.entityType}`,
       summary: c.purpose,
       facets: { entityType: ['comparison'], category: [c.entityType] },
@@ -976,6 +994,7 @@ export function buildSearchDocuments(): SearchDoc[] {
         'growing degree days normal',
         'area equipped for irrigation',
         'agricultural water statistics',
+        'FAOSTAT irrigation flags',
         'frost days normal',
       ],
       category: 'Climate and water',

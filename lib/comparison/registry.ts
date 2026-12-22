@@ -27,8 +27,8 @@ function build(seed: ComparisonSeed): Comparison {
     methodology: seed.methodology,
     limitations: seed.limitations,
     sourceReferences: seed.sourceReferences,
-    reviewedAt: REVIEWED,
-    updatedAt: REVIEWED,
+    reviewedAt: seed.reviewedAt ?? REVIEWED,
+    updatedAt: seed.reviewedAt ?? REVIEWED,
     editorialStatus: 'published',
     seo: {
       title: seed.title,

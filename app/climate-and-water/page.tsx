@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { IrrigationFlags } from '@/components/geo/IrrigationFlags';
 import { Container } from '@/components/ui/Container';
 import { PageIntro } from '@/components/content/PageIntro';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -53,12 +54,6 @@ export default function ClimateAndWaterPage() {
     why: string;
     valuesDiscarded: number;
   }[];
-  const official = observations.filter(
-    (o) => o.evidenceClass === 'reported-statistic',
-  ).length;
-  const countryValues = observations.filter(
-    (o) => o.spatialBasis === 'country',
-  ).length;
 
   return (
     <Container className="py-8 lg:py-10">
@@ -82,12 +77,10 @@ export default function ClimateAndWaterPage() {
           assessments, and FAO&rsquo;s irrigation statistics.
         </p>
         <p>
-          They are four different kinds of statement and they look alike on the
-          page. A normal is what thirty years averaged to. An assessment is what
-          an author judged. A reported statistic is what a country told FAO. An
-          agency estimate is what FAO worked out when a country said nothing.
-          Each value here says which it is, because a reader who cannot tell
-          them apart will read all four as measurements.
+          A climate normal summarizes thirty years. A drought assessment
+          reflects expert judgement. FAOSTAT flags distinguish official
+          irrigation figures, estimates, imputations and data from other
+          organizations.
         </p>
         <p>{CLIMATE_CAVEAT}</p>
       </PageIntro>
@@ -140,7 +133,7 @@ export default function ClimateAndWaterPage() {
 
       <section className="mt-10" aria-label="Kinds of statement">
         <h2 className="font-serif text-xl text-forest-900">
-          Four kinds of statement, kept apart
+          What the records represent
         </h2>
         <dl className="mt-4 space-y-3">
           {CLIMATE_EVIDENCE_CLASSES.map((c) => {
@@ -247,12 +240,7 @@ export default function ClimateAndWaterPage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-sm text-ink-600">
-          {((official / countryValues) * 100).toFixed(0)}% of these figures are
-          a country&rsquo;s own official statistic. The rest carry FAO&rsquo;s
-          flag saying it estimated or imputed them, and that flag travels with
-          every value on this site.
-        </p>
+        <IrrigationFlags />
       </section>
 
       <section className="mt-10" aria-label="Growing degree days">

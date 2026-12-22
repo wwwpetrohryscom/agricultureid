@@ -39,6 +39,7 @@ export interface Comparison {
  * guaranteeing metadata uniqueness.
  */
 export interface ComparisonSeed {
+  reviewedAt?: string;
   slug: string;
   entityType: ComparisonEntityType;
   title: string;

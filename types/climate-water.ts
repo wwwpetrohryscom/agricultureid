@@ -3,7 +3,7 @@
  *
  * ## The distinction the whole layer exists for
  *
- * Four kinds of statement arrive here looking alike, and they are not alike:
+ * These statements have distinct evidence:
  *
  *   a **normal** is what 1991–2020 averaged to. It is not a measurement of any
  *   year, and a season matching it is ordinary rather than predicted.
@@ -15,6 +15,8 @@
  *
  *   an **agency estimate** is what FAO estimated or imputed when a country did
  *   not report. It sits in the same table, in the same column, flagged.
+ *
+ *   an **external statistic** comes from another organization.
  *
  * Nothing here is a forecast or a projection. Both are reserved with reasons
  * rather than left as empty vocabulary, because the gap between "this is what
@@ -36,6 +38,7 @@ export const CLIMATE_EVIDENCE_CLASSES = [
   'assessment',
   'reported-statistic',
   'agency-estimate',
+  'external-statistic',
   'measurement',
   'forecast',
   'projection',
@@ -46,6 +49,7 @@ export const CLIMATE_EVIDENCE_LABEL: Record<ClimateEvidenceClass, string> = {
   'climate-normal': 'A 1991–2020 average, not a measurement of any year',
   assessment: 'A judgement drawn by an author from several indicators',
   'reported-statistic': 'A figure the country officially reported',
+  'external-statistic': 'A value supplied by an external organization',
   'agency-estimate': 'A figure the agency estimated or imputed',
   measurement: 'A reading taken by an instrument',
   forecast: 'An expectation for a period that has not happened',

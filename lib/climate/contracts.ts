@@ -106,7 +106,7 @@ export const CLIMATE_CONTRACTS: readonly ClimateDatasetContract[] = [
       A: 'reported-statistic',
       E: 'agency-estimate',
       I: 'agency-estimate',
-      X: 'agency-estimate',
+      X: 'external-statistic',
     },
     spatialBasis: 'country',
     geographyNote:
@@ -114,7 +114,7 @@ export const CLIMATE_CONTRACTS: readonly ClimateDatasetContract[] = [
     units: ['1000 ha'],
     limitations: [
       'Area equipped for irrigation is infrastructure. Area actually irrigated is use. They are different numbers and are never merged.',
-      'Fewer than half of these values are figures a country officially reported; the rest carry FAO’s own flag saying it estimated or imputed them.',
+      'FAOSTAT flags distinguish official values (A), estimates (E), imputations (I) and values supplied by an external organization (X).',
       'A national area says nothing about which crops were watered or when.',
     ],
     why: 'Agricultural water is where climate risk becomes an agronomic constraint, and irrigation area is the one water quantity published consistently enough across countries to compare at all.',

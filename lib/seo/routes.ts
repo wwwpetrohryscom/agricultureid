@@ -293,6 +293,8 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
   const hubDates = new Map([
     ['/', '2026-12-22'],
     ['/sources', EXAMPLES_UPDATED],
+    [CLIMATE_RISK_PATH, '2026-12-22'],
+    ['/compare', '2026-12-22'],
     ['/agricultural-data', '2026-12-22'],
     [CALENDARS_HUB_PATH, CALENDAR_PAGE_UPDATED],
   ]);

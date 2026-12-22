@@ -29,14 +29,30 @@ export const COMPARISONS: ComparisonSeed[] = [
   /* ------------------------------- Crops -------------------------------- */
   {
     slug: 'temperate-cereals',
+    reviewedAt: '2026-12-22',
     entityType: 'crop',
-    title: 'Temperate cereals: wheat vs barley vs oats vs rye',
+    title: 'Wheat vs barley vs oats vs rye: growing conditions',
     comparedEntityIds: ['wheat', 'barley', 'oats', 'rye'],
     purpose:
-      'Compare the main cool-season small-grain cereals by family, lifecycle, and associated pests, diseases, and soils.',
-    methodology: CROP_METHOD,
-    limitations: CROP_LIMITS,
-    sourceReferences: CROP_SRC,
+      'Oats and rye cope better with acidic or poorly drained soils than wheat and barley. Cereal rye is the hardiest in winter, while oats favor cool, moist weather.',
+    methodology:
+      'Cornell describes soil conditions for grain crops in New York. Oregon State compares winter survival and moisture needs in cover crops. The reference table below draws on the four crop profiles.',
+    limitations: [
+      'Regional pH guidance cannot predict yield on a particular field. Check a soil test and local variety trials for the intended harvest.',
+      'Winter survival depends on cultivar and establishment. Spring types avoid the need to overwinter.',
+    ],
+    sourceReferences: [
+      {
+        sourceId: 'cornell-small-grains',
+        citedFor: 'Soil drainage and pH for all four cereals in New York.',
+      },
+      {
+        sourceId: 'osu-cover-grasses',
+        citedFor:
+          'Moisture needs, winter hardiness and differences between winter covers.',
+      },
+      ...CROP_SRC,
+    ],
   },
   {
     slug: 'warm-season-cereals',
@@ -391,9 +407,9 @@ export const COMPARISONS: ComparisonSeed[] = [
   /* ------------------------------- Breeds ------------------------------- */
   {
     slug: 'dairy-cattle-breeds',
+    reviewedAt: '2026-12-22',
     entityType: 'breed',
-    title:
-      'Dairy cattle breeds: Holstein Friesian vs Jersey vs Guernsey vs Ayrshire vs Brown Swiss',
+    title: 'Holstein vs Jersey and three other dairy breeds',
     comparedEntityIds: [
       'holstein-friesian',
       'jersey-cattle',
@@ -402,13 +418,22 @@ export const COMPARISONS: ComparisonSeed[] = [
       'brown-swiss',
     ],
     purpose:
-      'Compare the principal dairy cattle breeds by origin, use, and characteristics.',
-    methodology: 'Descriptive breed attributes read from each entry.',
+      'In US records for cows calving in 2020, Holsteins averaged more milk per standardized lactation. Jersey milk had higher fat and protein percentages.',
+    dimensions: ['species', 'origin', 'primaryUses', 'climateAdaptation'],
+    methodology:
+      'The Council on Dairy Cattle Breeding (CDCB) standardized eligible Dairy Herd Improvement records to 305 days, twice-daily milking and a mature-age basis, adjusting for factors including calving month. The national rows in tables 1–5 report component weights and percentages separately.',
     limitations: [
-      'Breed characteristics vary with strain, management, and environment.',
-      'No milk-yield numbers are compared.',
+      'The records come from participating US herds and meet genetic evaluation criteria. Actual herd averages can differ.',
+      'Feed, climate, health, age and management all affect output. Compare local herd costs and milk pricing before drawing economic conclusions.',
     ],
-    sourceReferences: BREED_SRC,
+    sourceReferences: [
+      {
+        sourceId: 'cdcb-lactation-2020',
+        citedFor:
+          'Report K2-20, February 2022. US national rows for cows calving in 2020, tables 1–5.',
+      },
+      ...BREED_SRC,
+    ],
   },
   {
     slug: 'beef-cattle-breeds',
@@ -654,9 +679,9 @@ export const COMPARISONS: ComparisonSeed[] = [
   /* ------------------------------ Countries ----------------------------- */
   {
     slug: 'americas-grain-exporters',
+    reviewedAt: '2026-12-22',
     entityType: 'country',
-    title:
-      'Americas grain producers: United States vs Brazil vs Argentina vs Canada',
+    title: 'Cereal yields in the US, Brazil, Argentina and Canada',
     comparedEntityIds: ['USA', 'BRA', 'ARG', 'CAN'],
     indicators: [
       'AG.YLD.CREL.KG',
@@ -665,13 +690,21 @@ export const COMPARISONS: ComparisonSeed[] = [
       'NV.AGR.TOTL.ZS',
     ],
     purpose:
-      'Compare major grain-producing economies of the Americas on cereal yield/production, agricultural land, and agriculture value added.',
+      'Compare cereal yield per harvested hectare and total production in the United States, Brazil, Argentina and Canada for a common year, with a five-year average.',
     methodology:
-      'Each indicator is compared at the latest year for which ALL four countries have a value, using the same World Bank dataset and unit; a common year is enforced.',
+      'Each World Development Indicators row uses the newest year shared by all four countries in the stored series. The five-year yield mean gives equal weight to each annual kg/ha value, with no gaps filled. A tonne is 1,000 kg.',
     limitations: [
-      'World Bank figures are compiled/revised and partly modeled; not a ranking of overall agriculture.',
+      'Crop mix and harvested area differ across countries. These national averages cannot predict a field’s yield.',
+      'Production, trade and value added measure different things. The GDP share may refer to an earlier year.',
     ],
-    sourceReferences: CTRY_SRC,
+    sourceReferences: [
+      {
+        sourceId: 'wdi-cereal-yield',
+        citedFor:
+          'AG.YLD.CREL.KG definition, harvested area, cereal coverage and exclusions.',
+      },
+      ...CTRY_SRC,
+    ],
   },
   {
     slug: 'eu-major-producers',

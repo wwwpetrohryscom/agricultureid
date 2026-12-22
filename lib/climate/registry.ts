@@ -284,9 +284,8 @@ export function allClimateObservations(): ClimateObservation[] {
   const wc = CLIMATE_CONTRACT_MAP.get('faostat-land-use-irrigation')!;
   const wsnap = climateSnapshot('faostat-land-use-irrigation');
   for (const r of wsnap.rows as WaterRow[]) {
-    // The source says on each value whether the country reported it or FAO
-    // produced it. That decides the evidence class; the contract's default is
-    // only reached if a flag arrives that the contract has not seen.
+    // Resolve each FAOSTAT flag separately, including external values (X).
+    // The validator rejects observations with an unmapped flag.
     const cls = wc.evidenceClassByFlag?.[r.flag] ?? wc.evidenceClass;
     out.push({
       id: `water:${r.areaCode}:${r.metric}:${r.period}`,
