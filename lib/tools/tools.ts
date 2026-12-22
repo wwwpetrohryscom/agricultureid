@@ -314,7 +314,7 @@ const plantDensity: ToolConfig = {
       outputs: [
         {
           label: 'Plant density',
-          value: fmt(Math.round(perHa)),
+          value: Math.round(perHa).toLocaleString('en'),
           unit: 'plants/ha',
         },
         {
@@ -325,7 +325,9 @@ const plantDensity: ToolConfig = {
         {
           label: 'Per acre',
           // Density is per unit area. One acre contains fewer plants than one hectare.
-          value: fmt(Math.round(perHa * convertArea(1, 'acre', 'hectare')), 5),
+          value: Math.round(
+            perHa * convertArea(1, 'acre', 'hectare'),
+          ).toLocaleString('en'),
           unit: 'plants/acre',
         },
       ],
@@ -1371,8 +1373,8 @@ const waterRemoval: ToolConfig = {
             note: 'Conserved: the same dry matter is present before and after.',
           },
           { label: 'Initial water', value: fmt(water0), unit },
-          { label: 'Final mass at the target', value: fmt(finalMass), unit },
-          { label: 'Water at the target', value: fmt(water1), unit },
+          { label: 'Final mass at the target', value: fmt(finalMass, 5), unit },
+          { label: 'Water at the target', value: fmt(water1, 5), unit },
           { label: 'Water removed', value: fmt(removed), unit },
         ],
         formulaIds: [

@@ -6,8 +6,8 @@ import { isValidFieldValue } from '@/lib/tools/query-params';
 describe('Calculator reference tables', () => {
   for (const [slug, count, label, values] of [
     ['grain-moisture-shrink', 7, '20%', ['6.977']],
-    ['water-removal-calculator', 6, '14%', ['69.77', '930.2']],
-    ['plant-density-calculator', 6, '20 cm', ['66,670', '26,979']],
+    ['water-removal-calculator', 6, '14%', ['69.77', '930.23']],
+    ['plant-density-calculator', 6, '20 cm', ['66,667', '26,979']],
     ['irrigation-volume-calculator', 8, '10 mm', ['100', '125']],
     ['irrigation-flow-time-calculator', 6, '50', ['180', '2.5']],
     ['seed-rate-calculator', 7, '45', ['180']],

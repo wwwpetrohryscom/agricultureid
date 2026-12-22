@@ -15,6 +15,11 @@ import type { EvidenceTier, UrlSpecificity } from '@/types/sources';
  *          treatment claims.
  */
 export const EVIDENCE_TIER: Record<string, EvidenceTier> = {
+  'usda-progress-1824': 1,
+  'usda-progress-4124': 1,
+  'usda-progress-4224': 1,
+  'usda-progress-2625': 1,
+  'isu-stand-counts': 2,
   'nist-acre': 1,
   'usda-usual-planting-dates-pdf': 1,
   'fao-rice-grain-forms': 1,
@@ -284,6 +289,11 @@ export const EVIDENCE_TIER: Record<string, EvidenceTier> = {
  * specific locators to individual claims.
  */
 export const URL_SPECIFICITY: Record<string, UrlSpecificity> = {
+  'usda-progress-1824': 'document',
+  'usda-progress-4124': 'document',
+  'usda-progress-4224': 'document',
+  'usda-progress-2625': 'document',
+  'isu-stand-counts': 'document',
   'nist-acre': 'document',
   'usda-usual-planting-dates-pdf': 'document',
   'fao-rice-grain-forms': 'document',

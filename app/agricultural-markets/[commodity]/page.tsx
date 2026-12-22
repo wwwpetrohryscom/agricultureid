@@ -1,3 +1,5 @@
+import { productionComparison } from '@/lib/markets/production-comparison';
+import { ProductionComparisonPanel } from '@/components/markets/ProductionComparisonPanel';
 import { SiteLink } from '@/components/navigation/SiteLink';
 import { RiceMeasures } from '@/components/markets/RiceMeasures';
 import type { Metadata } from 'next';
@@ -62,8 +64,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const c = commodityOf(commodity);
   const series = seriesForCommodity(commodity);
   if (!c || series.length === 0) return {};
+  const copy = marketCopy(c.title, series);
   return buildMetadata({
-    ...marketCopy(c.title, series),
+    title: copy.title,
+    description:
+      productionComparison(commodity, series)?.description ?? copy.description,
     path: commodityMarketPath(commodity),
   });
 }
@@ -75,7 +80,9 @@ export default async function CommodityMarketPage({ params }: Params) {
   if (!c || series.length === 0) notFound();
 
   const byDataset = seriesByDataset(series);
-  const { title, description } = marketCopy(c.title, series);
+  const comparison = productionComparison(commodity, series);
+  const { title, description: baseDescription } = marketCopy(c.title, series);
+  const description = comparison?.description ?? baseDescription;
   const summary = marketAnswer(commodity, c.title);
 
   return (
@@ -115,6 +122,18 @@ export default async function CommodityMarketPage({ params }: Params) {
         source publishes.
       </p>
 
+      {comparison && summary && (
+        <nav
+          aria-label="Production data"
+          className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-forest-800 underline underline-offset-4"
+        >
+          <a href="#production-comparison">Five-year comparison and CSV</a>
+          <a href={'#' + summary.anchor}>
+            Production in {summary.count} countries
+          </a>
+        </nav>
+      )}
+      {comparison && <ProductionComparisonPanel data={comparison} />}
       {summary && (
         <section
           className="mt-6 max-w-3xl border-l-4 border-olive-500 pl-4"
@@ -126,7 +145,15 @@ export default async function CommodityMarketPage({ params }: Params) {
           >
             {summary.heading}
           </h2>
-          <p className="mt-2 leading-7 text-ink-800">{summary.answer}</p>
+          <p className="mt-2 leading-7 text-ink-800">
+            {comparison
+              ? 'Compare these figures with the ' +
+                summary.count +
+                ' countries in the ' +
+                summary.year +
+                ' FAOSTAT production table below.'
+              : summary.answer}
+          </p>
           <p className="mt-2 text-sm leading-6 text-ink-600">
             Coverage is limited to countries in the{' '}
             <a

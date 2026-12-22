@@ -1,3 +1,5 @@
+import { FIELD_CHECKS } from '@/lib/tools/field-checks';
+import { FieldCheckPanel } from '@/components/tools/FieldCheckPanel';
 import { referenceTable } from '@/lib/tools/reference-tables';
 import { EXAMPLES } from '@/lib/tools/worked-examples';
 import { WorkedExamplePanel } from '@/components/tools/WorkedExamplePanel';
@@ -76,6 +78,16 @@ export default async function ToolPage({ params }: Params) {
         <p className="mt-3 max-w-3xl text-lg leading-8 text-ink-700">
           {t.purpose}
         </p>
+        {FIELD_CHECKS.has(t.slug) && (
+          <nav
+            aria-label="Calculation guide"
+            className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-forest-800 underline underline-offset-4"
+          >
+            <a href="#example">Worked example</a>
+            <a href="#reference-table">Reference table</a>
+            <a href="#field-check">Check the result</a>
+          </nav>
+        )}
       </header>
 
       <CalculatorClient
@@ -87,6 +99,7 @@ export default async function ToolPage({ params }: Params) {
         {example && <WorkedExamplePanel example={example} />}
       </CalculatorClient>
 
+      <FieldCheckPanel slug={t.slug} />
       <FormulaPanel formulaIds={t.formulaIds} />
 
       {t.limitations && t.limitations.length > 0 && (

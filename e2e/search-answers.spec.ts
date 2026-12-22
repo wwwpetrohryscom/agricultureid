@@ -106,10 +106,10 @@ test('each table loads its own scenario into the calculator, including its assum
       })
       .click();
     await expect(page.locator('#f-' + field)).toHaveValue(value);
-    await expect(page.locator('dl')).toContainText(output);
+    await expect(page.locator('#calculator dl')).toContainText(output);
     expect(new URL(page.url()).search).toBe('');
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
-    await expect(page.locator('main dd')).toHaveCount(0);
+    await expect(page.locator('#calculator dd')).toHaveCount(0);
   }
 });
 test('state answers, rice links and table values are present in mobile HTML without scripts', async ({

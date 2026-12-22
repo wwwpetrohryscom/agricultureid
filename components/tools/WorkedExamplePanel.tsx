@@ -17,7 +17,7 @@ export function WorkedExamplePanel({ example }: { example: WorkedExample }) {
       </p>
       <h2
         id="example"
-        className="mt-2 max-w-3xl font-serif text-xl font-bold text-forest-950 sm:text-2xl"
+        className="mt-2 max-w-3xl scroll-mt-24 font-serif text-xl font-bold text-forest-950 sm:text-2xl"
       >
         {example.question}
       </h2>

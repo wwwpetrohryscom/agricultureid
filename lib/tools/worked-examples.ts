@@ -17,8 +17,8 @@ export const EXAMPLES = new Map<string, WorkedExample>([
     'irrigation-volume-calculator',
     {
       snippet:
-        'Convert irrigation depth in mm to cubic metres and litres per hectare. Compare net and gross water volumes with an example at 80% efficiency.',
-      question: 'How much water is 25 mm over 2 hectares?',
+        'A net 25 mm over 2 hectares requires 500 m³ of water. At 80% efficiency, supply 625 m³. Calculate volume and check pump time at 25 L/s.',
+      question: 'How much water is 25 mm over 2 hectares at 80% efficiency?',
       answer:
         'The net volume is 500 m³. At 80% application efficiency, the gross volume is 625 m³.',
       method:
@@ -51,7 +51,7 @@ export const EXAMPLES = new Map<string, WorkedExample>([
     'grain-moisture-shrink',
     {
       snippet:
-        'Calculate grain weight lost to water during drying. See why a fall from 20% to 14% wet-basis moisture means about 6.98% shrink.',
+        'Drying grain from 20% to 14% moisture on a wet basis removes 6.977% of the starting weight as water. Calculate shrink for other moisture levels.',
       question:
         'How much weight does grain lose when moisture falls from 20% to 14%?',
       answer:
@@ -69,11 +69,11 @@ export const EXAMPLES = new Map<string, WorkedExample>([
     'water-removal-calculator',
     {
       snippet:
-        'Find final grain weight and water removed after drying. Follow a 1,000 kg example from 20% to 14% moisture on a wet basis.',
+        'Drying 1,000 kg of grain from 20% to 14% wet-basis moisture removes 69.77 kg of water. Check the remaining grain, water and dry matter.',
       question:
         'How much water must leave 1,000 kg of grain to go from 20% to 14% moisture?',
       answer:
-        'About 69.77 kg of water leaves the grain. The remaining grain weighs about 930.2 kg.',
+        'About 69.77 kg of water leaves the grain. The remaining grain weighs about 930.23 kg.',
       method:
         'At 20% moisture on a wet basis, 1,000 kg contains 800 kg of dry matter. At 14% moisture the same 800 kg represents 86% of the final mass. Subtract 800 ÷ 0.86 from 1,000 before rounding.',
       caveat:
@@ -126,10 +126,10 @@ export const EXAMPLES = new Map<string, WorkedExample>([
     'plant-density-calculator',
     {
       snippet:
-        'Calculate plants per hectare, square metre and acre from row and plant spacing. Check the calculation for a 75 cm × 20 cm grid.',
+        'At 75 cm between rows and 20 cm between plants, one acre holds about 26,979 plants. Calculate density and compare with live plants counted in a row.',
       question: 'How many plants fit per acre at 75 cm × 20 cm spacing?',
       answer:
-        'A rectangular grid at this spacing holds about 26,979 plants per acre, or roughly 66,670 plants per hectare.',
+        'A rectangular grid at this spacing holds about 26,979 plants per acre, or roughly 66,667 plants per hectare.',
       method:
         'Each position occupies 0.75 × 0.20 = 0.15 m². Divide 4,046.8564224 m² per acre or 10,000 m² per hectare by 0.15 m².',
       caveat:

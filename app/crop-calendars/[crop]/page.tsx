@@ -1,3 +1,5 @@
+import { SEASON_PROGRESS } from '@/lib/calendars/season-progress';
+import { SeasonProgress } from '@/components/calendars/SeasonProgress';
 import { StateCalendarExample } from '@/components/calendars/StateCalendarExample';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -67,7 +69,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!c || entries.length === 0) return {};
   return buildMetadata({
     title: `${c.title} Planting and Harvest Calendar`,
-    description: `Usual sowing and harvest windows for ${c.title.toLowerCase()} with ${calendarCoverage(entries)}. Find the region, season and source for each window.`,
+    description:
+      SEASON_PROGRESS.get(crop)?.description ??
+      `Usual sowing and harvest windows for ${c.title.toLowerCase()} with ${calendarCoverage(entries)}. Find the region, season and source for each window.`,
     path: cropCalendarPath(crop),
   });
 }
@@ -91,7 +95,9 @@ export default async function CropCalendarPage({ params }: Params) {
         data={[
           webPageSchema({
             name: `${c.title} planting and harvest calendar`,
-            description: `Usual sowing and harvest windows for ${c.title.toLowerCase()} by jurisdiction.`,
+            description:
+              SEASON_PROGRESS.get(crop)?.description ??
+              `Usual sowing and harvest windows for ${c.title.toLowerCase()} by jurisdiction.`,
             path: cropCalendarPath(crop),
           }),
           breadcrumbSchema([
@@ -123,6 +129,17 @@ export default async function CropCalendarPage({ params }: Params) {
             About {c.title.toLowerCase()}
           </Link>
         </p>
+        {SEASON_PROGRESS.has(crop) && (
+          <nav
+            aria-label="State examples"
+            className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-forest-800 underline underline-offset-4"
+          >
+            <a href="#state-example">
+              {crop === 'maize' ? 'Iowa corn' : 'Kansas winter wheat'} dates
+            </a>
+            <a href="#season-progress">Compare with a reported season</a>
+          </nav>
+        )}
       </header>
 
       {conceptNames.length > 0 && (
@@ -191,6 +208,7 @@ export default async function CropCalendarPage({ params }: Params) {
         </nav>
       )}
       <StateCalendarExample crop={crop} entries={entries} />
+      <SeasonProgress crop={crop} />
       {groups.map(([code, rows]) => (
         <section
           key={code}
