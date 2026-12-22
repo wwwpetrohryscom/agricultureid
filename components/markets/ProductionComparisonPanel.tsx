@@ -37,7 +37,7 @@ export function ProductionComparisonPanel({
         ))}
       </div>
       <div
-        className="mt-4 overflow-x-auto max-[359px]:-mx-2"
+        className="mt-4 overflow-x-auto max-[374px]:-mx-2"
         role="region"
         aria-label="Annual production comparison"
         tabIndex={0}
@@ -85,15 +85,18 @@ export function ProductionComparisonPanel({
         </table>
       </div>
       <p className="mt-3 text-sm leading-6 text-ink-700">
-        The gap equals {a} minus {b}. Each percentage compares that country’s
-        2024 total with its own 2023 total. AgricultureID calculated both
-        measures using FAOSTAT calendar years. USDA marketing years can span two
-        calendar years.
+        The gap equals {a} minus {b}.{' '}
+        {data.rows.some((row) => row.gap < 0) && (
+          <>A negative gap means {b} produced more. </>
+        )}
+        Each percentage compares that country’s 2024 total with its own 2023
+        total. AgricultureID calculated both measures using FAOSTAT calendar
+        years. USDA marketing years can span two calendar years.
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-forest-800">
         <a
           className="rounded-card bg-forest-900 px-4 py-3 font-medium text-white hover:bg-forest-800"
-          download={crop + '-production-2020-2024.csv'}
+          download={crop.replaceAll(' ', '-') + '-production-2020-2024.csv'}
           href={
             'data:text/csv;charset=utf-8,' +
             encodeURIComponent(comparisonCsv(data))

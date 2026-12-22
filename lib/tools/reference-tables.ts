@@ -122,6 +122,44 @@ const series = new Map<string, Series>([
         'Raising thousand-seed weight from 35 g to 45 g adds 40 kg/ha at this seed count. Use the measured weight of the lot to convert a count into a purchase quantity.',
     },
   ],
+  [
+    'moisture-content-converter',
+    {
+      title: 'Wet-basis to dry-basis moisture conversion table',
+      scope:
+        'Each row describes a different sample. Both moisture columns describe the same water mass in that row. Dry matter is a percentage of total mass.',
+      column: 'Wet basis',
+      outputs: [
+        ['Dry basis (%)', 'Moisture (dry basis)', '%'],
+        ['Dry matter (%)', 'Dry matter', '%'],
+      ],
+      scenarios: [10, 12, 14, 15, 20, 25, 50, 60].map((m) => [
+        m + '%',
+        { value: String(m) },
+      ]),
+      insight:
+        'For wet-basis moisture W in percent, dry-basis moisture is 100 × W ÷ (100 − W). At 100% wet basis no dry solids remain, so the ratio is undefined.',
+    },
+  ],
+  [
+    'production-area-yield-calculator',
+    {
+      title: 'Yield from 360 tonnes by harvested area',
+      scope:
+        'Hold production at 360 metric tonnes and vary the hectares harvested. Each row gives the implied yield for one area.',
+      column: 'Area (ha)',
+      outputs: [
+        ['Yield (t/ha)', 'Implied yield', 't/ha'],
+        ['Yield (kg/ha)', 'Implied yield', 'kg/ha'],
+      ],
+      scenarios: [30, 40, 45, 60, 72, 80, 90, 120].map((area) => [
+        String(area),
+        { area: String(area) },
+      ]),
+      insight:
+        'Doubling harvested area from 60 ha to 120 ha with a fixed 360 t halves the yield from 6 to 3 t/ha. One tonne per hectare equals 1,000 kg/ha.',
+    },
+  ],
 ]);
 
 export function referenceTable(slug: string) {

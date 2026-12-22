@@ -34,7 +34,7 @@ export const EXAMPLES = new Map<string, WorkedExample>([
     'irrigation-flow-time-calculator',
     {
       snippet:
-        'Calculate pump run time, volume or flow rate. See how 25 litres per second delivers 450 cubic metres in five hours.',
+        'A pump delivering 25 L/s takes 5 hours to supply 450 m³. Calculate time, volume or flow and check the net depth over two hectares.',
       question: 'How long does it take to pump 450 m³ at 25 L/s?',
       answer:
         'At a constant 25 L/s, the pump delivers 90 m³/h and takes 5 hours to deliver 450 m³.',
@@ -110,7 +110,7 @@ export const EXAMPLES = new Map<string, WorkedExample>([
     'moisture-content-converter',
     {
       snippet:
-        'Convert between wet-basis and dry-basis moisture. Find out why a 20% wet-basis sample contains 25% moisture on a dry basis.',
+        'Convert 20% wet-basis moisture to 25% dry basis. Check the reverse formula, use a conversion table and see when dry-basis moisture exceeds 100%.',
       question: 'What is 20% wet-basis moisture on a dry basis?',
       answer: '20% wet-basis moisture equals 25% dry-basis moisture.',
       method:
@@ -161,7 +161,7 @@ export const EXAMPLES = new Map<string, WorkedExample>([
     'seed-rate-calculator',
     {
       snippet:
-        'Calculate seeds per square metre and kg per hectare from a target stand, germination, field establishment and thousand-seed weight.',
+        'Calculate seeds/m² and kg/ha from plant density and seed weight. See why 160 kg/ha over 12 hectares requires 77 bags of 25 kg.',
       question:
         'How do you convert a target plant stand to kilograms of seed per hectare?',
       answer:
@@ -179,7 +179,7 @@ export const EXAMPLES = new Map<string, WorkedExample>([
     'production-area-yield-calculator',
     {
       snippet:
-        'Calculate yield in t/ha and kg/ha, harvested area or total production. See how 360 tonnes from 60 harvested hectares gives 6 t/ha.',
+        'Calculate tonnes per harvested hectare. See how 360 t from 60 ha gives 6 t/ha and how to average yields across fields of different sizes.',
       question:
         'What is the yield per hectare from 360 tonnes harvested on 60 hectares?',
       answer: 'The average yield is 6 t/ha, equivalent to 6,000 kg/ha.',

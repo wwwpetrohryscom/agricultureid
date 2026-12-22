@@ -128,6 +128,9 @@ export default async function CommodityMarketPage({ params }: Params) {
           className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-forest-800 underline underline-offset-4"
         >
           <a href="#production-comparison">Five-year comparison and CSV</a>
+          {commodity === 'rice-paddy' && (
+            <a href="#rice-forms">Paddy production vs milled exports</a>
+          )}
           <a href={'#' + summary.anchor}>
             Production in {summary.count} countries
           </a>

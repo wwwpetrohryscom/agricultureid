@@ -3,6 +3,18 @@ import { FAOSTAT_PRODUCTION_DATASET_ID, marketSnapshot } from './snapshot';
 
 const pairs = new Map([
   [
+    'rice-paddy',
+    {
+      crop: 'paddy rice',
+      left: 'IND',
+      right: 'CHN',
+      a: 'India',
+      b: 'Mainland China',
+      question:
+        'How much paddy rice did India and mainland China produce in 2024?',
+    },
+  ],
+  [
     'wheat-grain',
     {
       crop: 'wheat',
@@ -99,13 +111,15 @@ export function productionComparison(slug: string, series: MarketSeries[]) {
         tonnes(Math.abs(last.gap)) +
         ' tonnes more.';
   const description =
-    'Compare ' +
-    crop +
-    ' production in ' +
-    prose(a) +
-    ' and ' +
-    prose(b) +
-    ' from 2020 to 2024. See FAOSTAT tonnes, changes since 2023 and the annual gap.';
+    slug === 'rice-paddy'
+      ? 'Compare paddy rice production in India and mainland China from 2020 to 2024. Download FAOSTAT data and see how milled rice exports differ.'
+      : 'Compare ' +
+        crop +
+        ' production in ' +
+        prose(a) +
+        ' and ' +
+        prose(b) +
+        ' from 2020 to 2024. See FAOSTAT tonnes, changes since 2023 and the annual gap.';
   return {
     ...pair,
     rows,

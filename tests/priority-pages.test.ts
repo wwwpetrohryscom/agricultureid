@@ -17,11 +17,15 @@ describe('Worked calculations and linked examples', () => {
     ['water-removal-calculator', '6.977'],
     ['grain-moisture-shrink', '697.7'],
     ['plant-density-calculator', '22.22'],
+    ['seed-rate-calculator', '77'],
+    ['moisture-content-converter', '60'],
+    ['irrigation-flow-time-calculator', '450'],
+    ['production-area-yield-calculator', '5,353.1'],
   ] as const) {
     it(slug + ' links to an executable second calculation', () => {
       const check = FIELD_CHECKS.get(slug)!;
       const url = new URL(followUpUrl(slug)!, 'https://agricultureid.com');
-      const target = EXAMPLES.get(slug)!.next;
+      const target = check.target ?? EXAMPLES.get(slug)!.next;
       expect(url.pathname).toBe('/tools/' + target);
       expect(url.hash).toBe('#calculator');
       const values = parseToolParams(target, url.search);
@@ -57,6 +61,9 @@ describe('Reported progress', () => {
   for (const [slug, delta, pages] of [
     ['maize', [-6, 13], [1, 1]],
     ['wheat', [-1, -3], [6, 9]],
+    ['rice', [29, 19], [3, 8]],
+    ['soybean', [1, 15], [2, 3]],
+    ['sorghum', [10, 7], [5, 4]],
   ] as const) {
     it(slug + ' keeps weekly observations and average windows distinct', () => {
       const points = SEASON_PROGRESS.get(slug)!.points;
@@ -74,6 +81,7 @@ describe('Reported progress', () => {
 });
 describe('FAOSTAT production comparisons', () => {
   for (const [slug, gap, first, second] of [
+    ['rice-paddy', 10337864.16, '+4.87%', '+0.45%'],
     ['wheat-grain', 26807632, '+2.57%', '+2.48%'],
     ['maize-grain', 82712690, '-3.10%', '+2.10%'],
   ] as const) {
@@ -124,5 +132,80 @@ describe('FAOSTAT production comparisons', () => {
         productionComparison(slug, [{ ...series[0]!, ...patch }, series[1]!]),
       ).toBeUndefined();
     }
+  });
+});
+
+describe('Calculator modes and field checks', () => {
+  for (const [slug, mode, query, hidden, output] of [
+    [
+      'irrigation-flow-time-calculator',
+      'time',
+      'flow=25&volume=450',
+      'hours',
+      '5',
+    ],
+    [
+      'production-area-yield-calculator',
+      'production',
+      'area=60&yield=6',
+      'production',
+      '360',
+    ],
+  ] as const) {
+    it(
+      slug + ' uses the first visible mode on first input and incomplete links',
+      () => {
+        const tool = TOOL_BY_SLUG.get(slug)!;
+        expect(parseToolParams(slug, '').solve).toBe(mode);
+        for (const prefix of ['', 'solve=&', 'solve=invalid&']) {
+          const values = parseToolParams(slug, prefix + query);
+          const fields = tool.fields.filter(
+            (f) => !f.showIf || f.showIf(values),
+          );
+          expect(fields.map((f) => f.key)).not.toContain(hidden);
+          expect(fields).toHaveLength(3);
+          expect(tool.compute(values).outputs[0]!.value).toBe(output);
+        }
+      },
+    );
+  }
+  it('counts establishment losses once and rounds packages after summing the field', () => {
+    const slug = 'seed-rate-calculator';
+    const inputs = EXAMPLES.get(slug)!.inputs;
+    const tool = TOOL_BY_SLUG.get(slug)!;
+    expect(tool.compute(inputs).outputs).toEqual(
+      tool.compute({ ...inputs, germ: '100', estab: '72' }).outputs,
+    );
+    const kg = Number(tool.compute(inputs).outputs.at(-1)?.value) * 12;
+    expect(kg).toBe(1920);
+    const check = FIELD_CHECKS.get(slug)!;
+    expect(check.inputs.total).toBe(String(kg));
+    expect(Math.ceil(kg / 25) * 25 - kg).toBe(5);
+    expect(
+      TOOL_BY_SLUG.get(check.target!)!
+        .compute(check.inputs)
+        .outputs.map((o) => o.value),
+    ).toEqual(['77', '20']);
+  });
+  it('conserves water, dry matter and net irrigation volume', () => {
+    const dry = FIELD_CHECKS.get('moisture-content-converter')!;
+    expect(
+      TOOL_BY_SLUG.get('dry-matter-calculator')!
+        .compute(dry.inputs)
+        .outputs.map((o) => o.value),
+    ).toEqual(['40', '40', '60', '100']);
+    const net = FIELD_CHECKS.get('irrigation-flow-time-calculator')!;
+    expect(Number(net.inputs.depth) * Number(net.inputs.area) * 10).toBe(
+      ((25 * 3600 * 5) / 1000) * 0.8,
+    );
+  });
+  it('compares paddy harvests on the same basis when the larger producer changes', () => {
+    const pair = productionComparison(
+      'rice-paddy',
+      seriesForCommodity('rice-paddy'),
+    )!;
+    expect(pair.rows.map((v) => Math.sign(v.gap))).toEqual([-1, -1, -1, 1, 1]);
+    expect(pair.answer).toContain('217,867,864.16 tonnes of paddy rice');
+    expect(pair.answer).not.toContain('export');
   });
 });

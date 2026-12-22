@@ -82,6 +82,7 @@ export default async function CropCalendarPage({ params }: Params) {
   const entries = calendarsForCrop(crop);
   if (!c || entries.length === 0) notFound();
 
+  const season = SEASON_PROGRESS.get(crop);
   const groups = [...calendarCountries(entries)].sort(([a], [b]) =>
     countryName(a).localeCompare(countryName(b), 'en'),
   );
@@ -129,14 +130,12 @@ export default async function CropCalendarPage({ params }: Params) {
             About {c.title.toLowerCase()}
           </Link>
         </p>
-        {SEASON_PROGRESS.has(crop) && (
+        {season && (
           <nav
             aria-label="State examples"
             className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-forest-800 underline underline-offset-4"
           >
-            <a href="#state-example">
-              {crop === 'maize' ? 'Iowa corn' : 'Kansas winter wheat'} dates
-            </a>
+            <a href="#state-example">{season.label} dates</a>
             <a href="#season-progress">Compare with a reported season</a>
           </nav>
         )}

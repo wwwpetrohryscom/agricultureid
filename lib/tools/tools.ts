@@ -220,6 +220,7 @@ const seedRate: ToolConfig = {
     {
       key: 'estab',
       label: 'Field establishment',
+      help: 'Of the seeds that germinate, what percentage establish? If an overall field emergence rate already includes germination, enter 100 for germination and that overall rate here.',
       type: 'number',
       unit: '%',
       min: 0,
@@ -2472,6 +2473,7 @@ const productionEstimator: ToolConfig = {
   fields: [
     {
       key: 'solve',
+      default: 'production',
       label: 'Solve for',
       type: 'select',
       required: true,
@@ -2483,6 +2485,7 @@ const productionEstimator: ToolConfig = {
     },
     {
       key: 'area',
+      showIf: (v) => (v.solve || 'production') !== 'area',
       label: 'Harvested area',
       type: 'number',
       unit: 'ha',
@@ -2491,6 +2494,7 @@ const productionEstimator: ToolConfig = {
     },
     {
       key: 'yield',
+      showIf: (v) => (v.solve || 'production') !== 'yield',
       label: 'Yield',
       type: 'number',
       unit: 't/ha',
@@ -2499,6 +2503,7 @@ const productionEstimator: ToolConfig = {
     },
     {
       key: 'production',
+      showIf: (v) => (v.solve || 'production') !== 'production',
       label: 'Production',
       type: 'number',
       unit: 't',
@@ -2507,7 +2512,7 @@ const productionEstimator: ToolConfig = {
     },
   ],
   limitations: [
-    'Harvested area is not planted area. Statistics that report both routinely differ, and using planted area here overstates production by exactly the share never harvested.',
+    'Use harvested hectares. Dividing by a larger planted area understates yield per harvested hectare. Multiplying a harvested yield by that planted area overstates production.',
     'An average yield applied to a whole area hides every difference between the fields inside it.',
   ],
   searchAliases: [
@@ -2517,7 +2522,7 @@ const productionEstimator: ToolConfig = {
     'implied yield',
   ],
   compute: (v): ToolResult => {
-    const solve = v.solve ?? 'production';
+    const solve = v.solve || 'production';
     if (solve === 'production') {
       const area = num(v, 'area');
       const y = num(v, 'yield');
@@ -2580,6 +2585,7 @@ const irrigationScheduling: ToolConfig = {
   fields: [
     {
       key: 'solve',
+      default: 'time',
       label: 'Solve for',
       type: 'select',
       required: true,
@@ -2591,6 +2597,7 @@ const irrigationScheduling: ToolConfig = {
     },
     {
       key: 'volume',
+      showIf: (v) => (v.solve || 'time') !== 'volume',
       label: 'Volume',
       type: 'number',
       unit: 'm³',
@@ -2599,6 +2606,7 @@ const irrigationScheduling: ToolConfig = {
     },
     {
       key: 'flow',
+      showIf: (v) => (v.solve || 'time') !== 'flow',
       label: 'Flow rate',
       type: 'number',
       unit: 'L/s',
@@ -2607,6 +2615,7 @@ const irrigationScheduling: ToolConfig = {
     },
     {
       key: 'hours',
+      showIf: (v) => (v.solve || 'time') !== 'time',
       label: 'Run time',
       type: 'number',
       unit: 'h',
@@ -2627,7 +2636,7 @@ const irrigationScheduling: ToolConfig = {
     'irrigation duration',
   ],
   compute: (v): ToolResult => {
-    const solve = v.solve ?? 'time';
+    const solve = v.solve || 'time';
     if (solve === 'time') {
       const volume = num(v, 'volume');
       const flow = num(v, 'flow');
