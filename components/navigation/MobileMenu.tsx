@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { SiteLink } from '@/components/navigation/SiteLink';
 import type { NavSection } from '@/lib/site';
 
 interface MobileMenuProps {
@@ -72,13 +72,13 @@ export function MobileMenu({ sections }: MobileMenuProps) {
           <ul className="max-h-[70vh] space-y-0.5 overflow-y-auto px-4 py-4">
             {sections.map((s) => (
               <li key={s.href}>
-                <Link
+                <SiteLink
                   href={s.href}
                   onClick={() => setOpen(false)}
                   className="block rounded-md px-3 py-2.5 text-base font-medium text-ink-800 hover:bg-[#FAFAF7] hover:text-forest-800"
                 >
                   {s.label}
-                </Link>
+                </SiteLink>
               </li>
             ))}
           </ul>

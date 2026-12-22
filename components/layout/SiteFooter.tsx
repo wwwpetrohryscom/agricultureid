@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { SiteLink } from '@/components/navigation/SiteLink';
 import { Container } from '@/components/ui/Container';
 import { BrandMark } from '@/components/ui/Logo';
 import { PrivacySettingsButton } from '@/components/consent/PrivacySettingsButton';
@@ -45,9 +45,9 @@ export function SiteFooter() {
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {LEGAL_LINKS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="rounded hover:text-white">
+                <SiteLink href={l.href} className="rounded hover:text-white">
                   {l.label}
-                </Link>
+                </SiteLink>
               </li>
             ))}
             <li>
@@ -75,12 +75,12 @@ function FooterColumn({
       <ul className="mt-4 space-y-2.5">
         {links.map((l) => (
           <li key={l.href}>
-            <Link
+            <SiteLink
               href={l.href}
               className="rounded text-sm text-parchment-200 hover:text-white"
             >
               {l.label}
-            </Link>
+            </SiteLink>
           </li>
         ))}
       </ul>

@@ -27,24 +27,46 @@ the property the Netlify proxy existed to provide
 rebuild 1,800 routes, and a corpus gate failing here cannot block a Journal
 correction.
 
-Both are **static assets**. This Worker's script (`cloudflare/worker.js`) runs
-only for `/_next/image` (`run_worker_first`); the Journal has no script at all.
-Asset requests are free and not counted against the Workers request quota.
+Journal has its own document routes. Use `SiteLink` for links that can point
+to it. The Next.js router otherwise fetches an unsupported `/journal.txt`
+payload before loading the document.
 
 ## Build and deploy
 
+As of 2026-12-22, the active Worker also includes separately managed
+WebmasterID modules. The active Worker runs first for `/` and `/_next/image`.
+The checked-in `cloudflare/worker.js` and `wrangler.jsonc` describe the original
+base Worker. A full deployment from these files alone would discard the extra
+modules and change routing.
+
 ```bash
 npm ci
-npm run build          # prebuild: search index + image variants
-                       # next build → out/
-                       # postbuild: out/_headers + out/_redirects
-npx wrangler@4 deploy  # uploads changed files only, then switches versions
+npm run build
+npm run seo:rendered
+npm run consent:audit
+npm run ecosystem:audit
 ```
 
-Deploys are manual from a logged-in machine; there is no Git integration. A
-push to `main` builds nothing anywhere. `netlify.toml` skips every Netlify
-build (`ignore = "exit 0"`) so the retired Netlify project cannot publish an
-old build.
+For content releases, preserve the active Worker and replace the assets.
+
+1. Record the version serving production with `wrangler deployments list`.
+   Inspect the active version, obtain the exact module bundle and entry point
+   from the Workers content API, and compare the latest version with the active
+   one before proceeding. Keep copies outside the public directory and Git.
+2. Follow [Cloudflare's direct upload procedure](https://developers.cloudflare.com/workers/static-assets/direct-upload/).
+   Include every public file in the manifest. Pass `_headers` and `_redirects`
+   in the asset configuration and keep them out of the manifest.
+3. Stage a version via the Worker versions API with the completed asset
+   upload, unchanged modules, runtime settings, asset routing and inherited
+   secret bindings. Compare the candidate with production. Resolve any
+   unexpected differences or concurrent deployment before switching traffic.
+4. Use `wrangler versions deploy <version-id>@100%` for the reviewed version.
+   Verify the active ID and check the apex, images, calculator navigation,
+   Journal, sitemap and representative pages. For a release rollback, deploy
+   the previously recorded version and repeat these checks.
+
+GitHub Actions validates pushes to `main`. Publishing is a separate step.
+The retired Netlify project skips builds.
 
 `NEXT_PUBLIC_SITE_URL` must stay unset: canonical URLs, the sitemap and Open
 Graph resolve to `https://agricultureid.com`.

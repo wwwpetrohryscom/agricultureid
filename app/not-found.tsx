@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { SiteLink } from '@/components/navigation/SiteLink';
 import { Container } from '@/components/ui/Container';
 import { HEADER_NAV } from '@/lib/site';
 
@@ -14,22 +14,22 @@ export default function NotFound() {
         the knowledge sections below, or return to the homepage.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
-        <Link
+        <SiteLink
           href="/"
           className="rounded-md bg-forest-700 px-4 py-2 text-sm font-semibold text-white hover:bg-forest-800"
         >
           Go to homepage
-        </Link>
+        </SiteLink>
       </div>
       <ul className="mt-8 flex flex-wrap justify-center gap-2">
         {HEADER_NAV.map((s) => (
           <li key={s.href}>
-            <Link
+            <SiteLink
               href={s.href}
               className="inline-flex rounded-full border border-parchment-200 bg-white px-3 py-1.5 text-sm font-medium text-ink-700 hover:border-forest-200 hover:text-forest-700"
             >
               {s.label}
-            </Link>
+            </SiteLink>
           </li>
         ))}
       </ul>

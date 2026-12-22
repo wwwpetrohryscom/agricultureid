@@ -1,3 +1,4 @@
+import { SiteLink } from '@/components/navigation/SiteLink';
 import { RiceMeasures } from '@/components/markets/RiceMeasures';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -141,7 +142,13 @@ export default async function CommodityMarketPage({ params }: Params) {
             >
               FAOSTAT release {summary.release}
             </a>
-            .
+            .{' '}
+            <SiteLink
+              href="/journal/data/observed-estimated-revised-and-forecast"
+              className="text-forest-800 underline underline-offset-2"
+            >
+              How to read observed, estimated and revised figures
+            </SiteLink>
           </p>
         </section>
       )}

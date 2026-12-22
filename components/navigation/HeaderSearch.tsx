@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
+import { SiteLink } from '@/components/navigation/SiteLink';
 import { useRouter } from 'next/navigation';
 
 export interface SearchItem {
@@ -94,7 +94,7 @@ export function HeaderSearch({ items }: HeaderSearchProps) {
           <ul className="mt-3 max-h-80 overflow-y-auto">
             {results.map((item) => (
               <li key={`${item.type}:${item.href}`}>
-                <Link
+                <SiteLink
                   href={item.href}
                   onClick={() => {
                     setOpen(false);
@@ -108,7 +108,7 @@ export function HeaderSearch({ items }: HeaderSearchProps) {
                   <span className="mt-0.5 block text-xs uppercase tracking-wide text-ink-500">
                     {item.type}
                   </span>
-                </Link>
+                </SiteLink>
               </li>
             ))}
             {results.length === 0 && (

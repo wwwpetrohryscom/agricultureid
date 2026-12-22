@@ -1,6 +1,6 @@
 // Cloudflare Workers deployment for agricultureid.com.
-// See docs/cloudflare-deployment.md. Deploy from a clean build:
-//   npm run build && npx wrangler@4 deploy
+// This is the base Worker. Production includes additional modules.
+// See docs/cloudflare-deployment.md before publishing an asset update.
 {
   "name": "agricultureid",
   "account_id": "dc473bc4777ac1f776161ce969194ac1",

@@ -3,8 +3,7 @@
  * Post-build: write Cloudflare's `_headers` and `_redirects` into `out/`.
  *
  * Runs as `postbuild`, so every `npm run build` produces a directory that is
- * ready for `npx wrangler deploy` (see wrangler.jsonc and
- * docs/cloudflare-deployment.md).
+ * ready for the asset release described in docs/cloudflare-deployment.md.
  *
  * _headers   security headers on every path (from security-headers.mjs), and
  *            a one-year immutable cache on /_next/static/*, whose file names

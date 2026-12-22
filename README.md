@@ -113,8 +113,12 @@ operational reference (build, deploy, routes, DNS, redirects, rollback).
 
 ```bash
 npm run build              # prebuild → next build (out/) → postbuild (_headers, _redirects)
-npx wrangler@4 deploy      # uploads out/ to the `agricultureid` Worker
 ```
+
+**Production has additional Worker modules.** Follow the
+[asset release procedure](docs/cloudflare-deployment.md#build-and-deploy)
+to keep the active Worker intact. A full Wrangler deployment using only this
+checkout would replace those modules.
 
 `next.config.mjs` sets `output: 'export'`: every route is prerendered to
 `out/`. `/search` and `/compare/custom` are static shells that read their query

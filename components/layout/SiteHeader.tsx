@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { SiteLink } from '@/components/navigation/SiteLink';
 import { Container } from '@/components/ui/Container';
 import { Logo } from '@/components/ui/Logo';
 import {
@@ -33,12 +33,12 @@ export function SiteHeader() {
           <ul className="flex items-center gap-1">
             {HEADER_NAV.map((s) => (
               <li key={s.href}>
-                <Link
+                <SiteLink
                   href={s.href}
                   className="rounded-md px-3 py-2 text-sm font-medium text-ink-700 transition-colors hover:bg-[#FAFAF7] hover:text-forest-800"
                 >
                   {s.label}
-                </Link>
+                </SiteLink>
               </li>
             ))}
           </ul>
@@ -46,12 +46,12 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <HeaderSearch items={searchItems} />
-          <Link
+          <SiteLink
             href="/#explore"
             className="hidden rounded-md bg-forest-800 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-forest-900 lg:inline-block"
           >
             Explore Agriculture
-          </Link>
+          </SiteLink>
           <MobileMenu sections={PRIMARY_NAV} />
         </div>
       </Container>
