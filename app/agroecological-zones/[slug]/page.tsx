@@ -21,11 +21,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!z) return {};
   return buildMetadata({
     title: `${z.classification} — ${z.name}`,
-    description:
-      `${z.name} (Köppen ${z.classification}): climate, growing period, and agricultural relevance. ${z.agriculturalRelevance}`.slice(
-        0,
-        160,
-      ),
+    description: `How does the ${z.name.toLowerCase()} climate (Köppen ${z.classification}) affect agriculture? Explore growing seasons, soils, vegetation and geographic range.`,
     path: zonePath(z),
   });
 }

@@ -9,6 +9,7 @@ import { CALENDAR_CAVEAT } from '@/types/calendar';
 import {
   cropsWithCalendars,
   calendarsForCrop,
+  calendarCoverage,
   seasonsForCrop,
   cropCalendarPath,
 } from '@/lib/calendars/registry';
@@ -80,7 +81,7 @@ export default function CropCalendarsPage() {
                 </Link>
               </p>
               <p className="mt-1 text-sm text-ink-600">
-                {entries.length} jurisdictions
+                {calendarCoverage(entries)}
                 {seasons.length > 0 && <> · {seasons.join(', ')}</>}
               </p>
             </li>

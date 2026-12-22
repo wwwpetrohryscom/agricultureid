@@ -15,6 +15,13 @@ import type { EvidenceTier, UrlSpecificity } from '@/types/sources';
  *          treatment claims.
  */
 export const EVIDENCE_TIER: Record<string, EvidenceTier> = {
+  'nist-acre': 1,
+  'fao-water-depth': 1,
+  'fao-pump-flow': 1,
+  'fao-grain-drying': 1,
+  'fao-harvested-yield': 1,
+  'purdue-water-shrink': 2,
+  'nc-state-planting': 2,
   fao: 1,
   faostat: 1,
   'fao-land-water': 1,
@@ -275,6 +282,13 @@ export const EVIDENCE_TIER: Record<string, EvidenceTier> = {
  * specific locators to individual claims.
  */
 export const URL_SPECIFICITY: Record<string, UrlSpecificity> = {
+  'nist-acre': 'document',
+  'fao-water-depth': 'document',
+  'fao-pump-flow': 'document',
+  'fao-grain-drying': 'document',
+  'fao-harvested-yield': 'document',
+  'purdue-water-shrink': 'document',
+  'nc-state-planting': 'document',
   // Program / database landing pages (topic-specific entry points)
   faostat: 'program',
   'fao-land-water': 'program',

@@ -34,11 +34,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!r) return {};
   return buildMetadata({
     title: `${r.name} agriculture`,
-    description:
-      `${r.name} (${r.officialCode}): climate, major crop and livestock systems, and agroecological context. ${r.agriculturalLandContext}`.slice(
-        0,
-        160,
-      ),
+    description: `Explore farming in ${r.name} (${r.officialCode}), including local climate, agricultural land, crop systems and livestock.`,
     path: regionPath(r),
   });
 }

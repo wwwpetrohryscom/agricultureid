@@ -189,8 +189,9 @@ export const FORMULAS: CalcFormula[] = [
     formulaId: 'plant-density',
     name: 'Plant density from spacing',
     formulaVersion: '1.0.0',
-    calcVersion: '1',
-    expression: 'plants/ha = 10000 ÷ (row_spacing_m × in_row_spacing_m)',
+    calcVersion: '2',
+    expression:
+      'plants/ha = 10000 ÷ (row_spacing_m × in_row_spacing_m). Plants/acre = plants/ha × 0.40468564224.',
     inputs: [
       { key: 'row', label: 'Row spacing', unit: 'm' },
       { key: 'inrow', label: 'In-row spacing', unit: 'm' },
@@ -198,7 +199,7 @@ export const FORMULAS: CalcFormula[] = [
     output: { label: 'Plant density', unit: 'plants/ha' },
     assumptions: ['Uniform rectangular spacing with one plant per position.'],
     applicability: 'Row crops and orchards with regular geometric spacing.',
-    sourceIds: ['cornell-cals', 'psu-extension'],
+    sourceIds: ['cornell-cals', 'psu-extension', 'nist-acre'],
     limitations: [
       'Assumes perfect geometry; gaps, doubles, and headlands reduce actual density.',
     ],
@@ -210,7 +211,7 @@ export const FORMULAS: CalcFormula[] = [
       },
       { inputs: { row: 0.5, inrow: 0.2 }, expect: 100000 },
     ],
-    lastReviewedAt: REVIEWED,
+    lastReviewedAt: '2026-12-22',
     compute: (i) => {
       const r = n(i, 'row');
       const ir = n(i, 'inrow');

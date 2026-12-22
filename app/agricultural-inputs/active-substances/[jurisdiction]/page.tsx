@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const suffix = pages > 1 ? ` (page ${parsed.page} of ${pages})` : '';
   return buildMetadata({
     title: `${j.label} active substance decisions${suffix}`,
-    description: `${j.count} active substances with the decision ${j.label} has taken on each — ${j.instrument}. A substance decision is not authorisation of any product containing it.`,
+    description: `${j.label} decisions on ${j.count} active substances${suffix}. Check the recorded status of a substance separately from product authorisation.`,
     path: substanceListingPath(jurisdiction),
   });
 }

@@ -1,3 +1,5 @@
+import { EXAMPLES } from '@/lib/tools/worked-examples';
+import { WorkedExamplePanel } from '@/components/tools/WorkedExamplePanel';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
@@ -23,7 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!t) return {};
   return buildMetadata({
     title: t.title,
-    description: t.purpose.slice(0, 160),
+    description: EXAMPLES.get(t.slug)?.snippet ?? t.purpose,
     path: `/tools/${t.slug}`,
   });
 }
@@ -32,6 +34,7 @@ export default async function ToolPage({ params }: Params) {
   const { tool } = await params;
   const t = TOOL_BY_SLUG.get(tool);
   if (!t) notFound();
+  const example = EXAMPLES.get(t.slug);
   const path = `/tools/${t.slug}`;
 
   // A genuine interactive tool → WebApplication is appropriate (not HowTo).
@@ -74,7 +77,8 @@ export default async function ToolPage({ params }: Params) {
         </p>
       </header>
 
-      <CalculatorClient slug={t.slug} />
+      <CalculatorClient slug={t.slug} exampleInputs={example?.inputs} />
+      {example && <WorkedExamplePanel example={example} />}
 
       <FormulaPanel formulaIds={t.formulaIds} />
 

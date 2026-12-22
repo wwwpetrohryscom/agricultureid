@@ -17,7 +17,7 @@ export const SITE = {
   ).replace(/\/$/, ''),
   tagline: 'Global Agriculture Knowledge and Intelligence',
   description:
-    'AgricultureID is a structured, evidence-based reference platform for crops, soils, plant diseases, pests, livestock, and agricultural systems — built for farmers, agronomists, researchers, and students.',
+    'Explore crop profiles, planting calendars and commodity statistics by country. Calculate irrigation volume, seed rates and grain moisture with worked examples.',
   locale: 'en',
   contactEmail: 'editorial@agricultureid.com',
 } as const;

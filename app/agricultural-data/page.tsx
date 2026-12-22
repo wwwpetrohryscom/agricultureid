@@ -16,7 +16,7 @@ const PATH = '/agricultural-data';
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
   description:
-    'Country agricultural statistics from official datasets — land, production, yield, economy, inputs, and environment — each value dated, unit-labelled, sourced, and versioned.',
+    'Compare agricultural indicators by country. Find official registers, support programmes, trade requirements, crop calendars and climate records.',
   path: PATH,
 });
 
@@ -29,6 +29,36 @@ const CATEGORIES: { key: string; label: string }[] = [
   { key: 'environment', label: 'Environment' },
   { key: 'population', label: 'Population' },
 ];
+
+const COLLECTIONS = [
+  {
+    title: 'Markets and trade',
+    links: [
+      ['/agricultural-markets', 'Commodity production, prices and trade'],
+      ['/agricultural-trade', 'Cross-border requirements'],
+      ['/farm-economics', 'Farm costs and land rents'],
+      ['/agricultural-support', 'Agricultural support programmes'],
+    ],
+  },
+  {
+    title: 'Official records',
+    links: [
+      ['/agricultural-regulations', 'Agricultural regulations'],
+      ['/agricultural-registries', 'Official registers'],
+      ['/agricultural-changes', 'Changes to official records'],
+      ['/agricultural-authorities', 'Authorities by country'],
+    ],
+  },
+  {
+    title: 'Land and seasons',
+    links: [
+      ['/crop-calendars', 'Planting and harvest dates'],
+      ['/agroecological-zones', 'Agroecological zones'],
+      ['/climate-and-water', 'Climate and water data'],
+      ['/soil-surveys', 'Soil surveys'],
+    ],
+  },
+] as const;
 
 export default function AgriculturalDataPage() {
   return (
@@ -69,6 +99,38 @@ export default function AgriculturalDataPage() {
         </Link>
       </div>
 
+      <section className="mt-10" aria-labelledby="collections">
+        <h2
+          id="collections"
+          className="font-serif text-2xl font-bold text-ink-900"
+        >
+          Data collections
+        </h2>
+        <div className="mt-4 grid gap-4 lg:grid-cols-3">
+          {COLLECTIONS.map((group) => (
+            <div
+              key={group.title}
+              className="rounded-card border border-ink-100 bg-white p-5"
+            >
+              <h3 className="font-serif text-lg font-bold text-forest-950">
+                {group.title}
+              </h3>
+              <ul className="mt-2 divide-y divide-ink-100">
+                {group.links.map(([href, label]) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="block py-2 text-sm font-medium leading-6 text-forest-800 hover:underline"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
       <section className="mt-10">
         <h2 className="font-serif text-2xl font-bold text-ink-900">
           Indicators

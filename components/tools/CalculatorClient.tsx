@@ -34,7 +34,13 @@ function fieldError(f: ToolField, raw: string): string | null {
   return null;
 }
 
-export function CalculatorClient({ slug }: { slug: string }) {
+export function CalculatorClient({
+  slug,
+  exampleInputs,
+}: {
+  slug: string;
+  exampleInputs?: Record<string, string>;
+}) {
   const tool = TOOL_BY_SLUG.get(slug);
   const [values, setValues] = useState<Record<string, string>>(() =>
     defaultValues(slug),
@@ -191,6 +197,19 @@ export function CalculatorClient({ slug }: { slug: string }) {
           );
         })}
         <div className="flex flex-wrap gap-3 pt-1">
+          {exampleInputs && (
+            <button
+              type="button"
+              className="rounded-full bg-forest-800 px-4 py-1.5 text-sm font-medium text-white hover:bg-forest-950"
+              onClick={() => {
+                setCopied(false);
+                setValues({ ...defaultValues(slug), ...exampleInputs });
+                window.history.replaceState(null, '', window.location.pathname);
+              }}
+            >
+              Load example
+            </button>
+          )}
           <button
             type="button"
             onClick={reset}

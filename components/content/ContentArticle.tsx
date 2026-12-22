@@ -1,3 +1,4 @@
+import { RelatedComparisons } from '@/components/comparison/RelatedComparisons';
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs';
 import { ArticleFigure } from '@/components/content/ArticleFigure';
 import { ContentBlocks } from '@/components/content/ContentBlocks';
@@ -192,6 +193,7 @@ export function ContentArticle({ item }: { item: AnyContent }) {
           {/* Tools declared relevant to this kind of entity. Links only —
               nothing is prefilled, so context cannot change the maths. */}
           <RelatedTools contentType={item.contentType} />
+          <RelatedComparisons type={item.contentType} entityId={item.slug} />
 
           <RelationPanels item={item} />
 

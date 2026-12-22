@@ -17,6 +17,8 @@ import {
   indicatorPath,
   regionPath,
 } from '@/lib/geo/paths';
+import { EXAMPLES, EXAMPLES_UPDATED } from '@/lib/tools/worked-examples';
+import { MARKET_PAGE_UPDATED } from '@/lib/markets/page-copy';
 import { TOOLS } from '@/lib/tools/tools';
 import { allComparisons, comparisonPath } from '@/lib/comparison/registry';
 import {
@@ -43,6 +45,8 @@ import {
 } from '@/lib/support/registry';
 import {
   cropsWithCalendars,
+  usableCalendars,
+  CALENDAR_PAGE_UPDATED,
   cropCalendarPath,
   CALENDARS_HUB_PATH,
 } from '@/lib/calendars/registry';
@@ -61,6 +65,7 @@ import {
   MARKETS_HUB_PATH,
   commodityMarketPath,
   commoditiesWithMarketData,
+  seriesForCommodity,
 } from '@/lib/markets/registry';
 import { EXTENSION_HUB_PATH } from '@/lib/extension/registry';
 import {
@@ -278,9 +283,22 @@ export type SitemapSection = (typeof SITEMAP_SECTIONS)[number];
 
 /** Indexable routes grouped by sitemap section. */
 export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
+  // Dates follow substantive edits or source records, never the build clock.
+  const calendars = new Map<string, string>();
+  for (const row of usableCalendars()) {
+    const current = calendars.get(row.cropRef) ?? CALENDAR_PAGE_UPDATED;
+    if (row.lastVerifiedAt > current)
+      calendars.set(row.cropRef, row.lastVerifiedAt);
+  }
+  const hubDates = new Map([
+    ['/', '2026-12-22'],
+    ['/sources', EXAMPLES_UPDATED],
+    ['/agricultural-data', '2026-12-22'],
+    [CALENDARS_HUB_PATH, CALENDAR_PAGE_UPDATED],
+  ]);
   const staticRoutes: RouteEntry[] = STATIC_ROUTES.map((r) => ({
     ...r,
-    lastModified: SITE_LAST_UPDATED,
+    lastModified: hubDates.get(r.path) ?? SITE_LAST_UPDATED,
   }));
 
   const COMMODITY_TYPES = new Set([
@@ -371,7 +389,7 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
   // Phase 3C — calculator tools.
   const toolRoutes: RouteEntry[] = TOOLS.map((t) => ({
     path: `/tools/${t.slug}`,
-    lastModified: SITE_LAST_UPDATED,
+    lastModified: EXAMPLES.has(t.slug) ? EXAMPLES_UPDATED : SITE_LAST_UPDATED,
     changeFrequency: 'monthly' as const,
     priority: 0.6,
   }));
@@ -427,11 +445,11 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
-    // One route per crop; the 172 crop×jurisdiction records are table rows on
+    // One route per crop. Regional and seasonal records are table rows on
     // those pages, never routes of their own.
     ...cropsWithCalendars().map((crop) => ({
       path: cropCalendarPath(crop),
-      lastModified: SITE_LAST_UPDATED,
+      lastModified: calendars.get(crop) ?? CALENDAR_PAGE_UPDATED,
       changeFrequency: 'yearly' as const,
       priority: 0.5,
     })),
@@ -440,7 +458,10 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
     // so country detail stays a table row rather than becoming a URL.
     ...commoditiesWithMarketData().map((commodity) => ({
       path: commodityMarketPath(commodity),
-      lastModified: SITE_LAST_UPDATED,
+      lastModified: seriesForCommodity(commodity).reduce(
+        (date, s) => (s.retrievedAt > date ? s.retrievedAt : date),
+        MARKET_PAGE_UPDATED as string,
+      ),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),

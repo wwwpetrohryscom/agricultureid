@@ -1,3 +1,4 @@
+import { RelatedComparisons } from '@/components/comparison/RelatedComparisons';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs';
 import { Container } from '@/components/ui/Container';
@@ -175,6 +176,7 @@ export function CountryProfileView({
       {/* Commodity market coverage. Renders nothing when the country has no
           ingested series, and links out rather than restating figures. */}
       <CountryMarketPanel countryCode={profile.countryCode} />
+      <RelatedComparisons type="country" entityId={profile.countryCode} />
 
       {/* 3. Time series */}
       {seriesIndicator && seriesSnap && seriesStat && (

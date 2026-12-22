@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const suffix = pages > 1 ? ` (page ${page.page} of ${pages})` : '';
   return buildMetadata({
     title: `${parsed.family.label} authorised in ${parsed.jurisdiction.label}${suffix}`,
-    description: `${rows.length} products currently authorised on the ${parsed.jurisdiction.label} register, each identified by its own registration number with the holder of the authorisation.`,
+    description: `${parsed.family.label} on the ${parsed.jurisdiction.label} register${suffix}. Browse ${rows.length} records by product, registration number and holder.`,
     path: productListingPath(listing),
   });
 }

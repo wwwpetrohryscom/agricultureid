@@ -42,11 +42,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     if (!trade || !entry) return {};
     return buildMetadata({
       title: `${entry.title} — dataset snapshot`,
-      description:
-        `Immutable snapshot of the FAOSTAT Detailed Trade Matrix, version ${trade.datasetVersion}: ${trade.commodityCount} commodities of reported trade for ${trade.referenceYear}, with coverage, licence, and limitations.`.slice(
-          0,
-          160,
-        ),
+      description: `FAOSTAT Detailed Trade Matrix for ${trade.referenceYear}. Check reported trade across ${trade.commodityCount} commodities, coverage and limitations in version ${trade.datasetVersion}.`,
       path: datasetPath(FAOSTAT_TRADE_DATASET_ID),
     });
   }
@@ -54,11 +50,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!snap) return {};
   return buildMetadata({
     title: `${snap.indicatorName} — dataset snapshot`,
-    description:
-      `Immutable snapshot of ${snap.indicatorName} (${snap.unit}) from ${snap.source}, version ${snap.datasetVersion}, with coverage and integrity checksum.`.slice(
-        0,
-        160,
-      ),
+    description: `${snap.indicatorName}. World Bank dataset version ${snap.datasetVersion}, with country coverage, limitations and a checksum.`,
     path: datasetPath(dataset),
   });
 }

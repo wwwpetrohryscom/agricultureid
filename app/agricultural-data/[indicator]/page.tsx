@@ -29,11 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!ind) return {};
   return buildMetadata({
     title: `${ind.name} by country`,
-    description:
-      `${ind.name} (${ind.unit}): definition, methodology, and the latest values for profiled countries, with source and dataset version. ${ind.description}`.slice(
-        0,
-        160,
-      ),
+    description: `Compare ${ind.name.toLowerCase()} by country in ${ind.unit}. Check the definition, reporting year, source and dataset version.`,
     path: indicatorPath(ind.slug),
   });
 }

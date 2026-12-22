@@ -97,6 +97,7 @@ import {
 import {
   cropsWithCalendars,
   calendarsForCrop,
+  calendarCoverage,
   seasonsForCrop,
   cropCalendarPath,
 } from '@/lib/calendars/registry';
@@ -119,6 +120,7 @@ import {
   countriesWithMarketData,
   observationCount,
 } from '@/lib/markets/registry';
+import { marketCopy } from '@/lib/markets/page-copy';
 import { METRIC_LABEL } from '@/types/market';
 import {
   EXTENSION_RESOURCES,
@@ -655,7 +657,7 @@ export function buildSearchDocuments(): SearchDoc[] {
       ],
       category: 'Crop calendar',
       parent: crop.title,
-      summary: `Usual sowing and harvest windows for ${crop.title.toLowerCase()} across ${entries.length} jurisdictions.`,
+      summary: `Usual sowing and harvest windows for ${crop.title.toLowerCase()} with ${calendarCoverage(entries)}.`,
       relationLabels: ['sowing window', 'harvest window', ...seasons],
       facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
     });
@@ -1038,31 +1040,30 @@ export function buildSearchDocuments(): SearchDoc[] {
     );
     if (!item) continue;
     const series = seriesForCommodity(slug);
-    const countries = new Set(series.map((s) => s.countryCode)).size;
+    const copy = marketCopy(item.title, series);
     const metrics = [...new Set(series.map((s) => s.metric))];
     docs.push({
       id: `market:${slug}`,
       type: 'market-data',
       route: commodityMarketPath(slug),
-      // Named for what the page now holds. "market data" was accurate when the
-      // page carried production only; with trade and prices on it the word
-      // "market" in the title also let 64 commodity documents outrank the
-      // market-term concept pages for the query "market price".
-      title: `${item.title} production, trade and price statistics`,
+      title: copy.title,
       names: [
         ...new Set(
           titleForms(item.title).flatMap((form) => [
-            `${form} production`,
-            `${form} production by country`,
+            ...(metrics.includes('productionQuantity')
+              ? [`${form} production by country`]
+              : []),
             `${form} market data`,
             ...metrics.map((m) => `${form} ${METRIC_LABEL[m].toLowerCase()}`),
           ]),
         ),
       ],
       category: 'Commodity statistics',
-      summary: `Production, area, yield, trade and producer price series for ${item.title.toLowerCase()} across ${countries} countries, with the status, unit and currency each figure carries in its source.`,
+      summary: copy.description,
       relationLabels: [
-        'production statistics',
+        ...(metrics.includes('productionQuantity')
+          ? ['production statistics']
+          : []),
         ...metrics.map((m) => METRIC_LABEL[m]),
         // Price phrasing rides at RELATION weight, not name weight. Carrying
         // the bare token "price" on 64 commodity documents let them outrank

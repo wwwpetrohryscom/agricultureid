@@ -13,30 +13,51 @@ import { test, expect, type Page, type Request } from '@playwright/test';
  * *requests*, which is what proves the consent gate.
  */
 
+const LOADER_RE = /^https:\/\/webmasterid\.com\/consent\.iife\.min\.js(?:\?|$)/;
 const TRACKER_RE = /webmasterid\.com\/tracker\.iife\.min\.js/;
 const INGEST_RE = /webmasterid-ingest-api\.vercel\.app/;
 
 function watch(page: Page) {
+  const loader: string[] = [];
   const tracker: string[] = [];
   const ingest: string[] = [];
   const onReq = (r: Request) => {
     const u = r.url();
+    if (LOADER_RE.test(u)) loader.push(u);
     if (TRACKER_RE.test(u)) tracker.push(u);
     if (INGEST_RE.test(u)) ingest.push(u);
   };
   page.on('request', onReq);
-  return { tracker, ingest };
+  return { loader, tracker, ingest };
 }
 
 test.beforeEach(async ({ page }) => {
-  // Stub vendor endpoints so no real analytics traffic leaves the browser. The
-  // tracker stub is a minimal DOUBLE for the real IIFE: on load it reads its own
+  // Stub both stages of the current integration. The production consent
+  // loader is external. Exercise its public input contract without requesting
+  // vendor code, writing real events or assuming a vendor-owned script ID.
+  await page.route(LOADER_RE, (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `(() => {
+        const loader = document.currentScript;
+        const id = loader.dataset.wmid;
+        const choice = JSON.parse(localStorage.getItem('wmid:consent:v1:' + id) || '{}');
+        if (!id || !choice.analytics || loader.dataset.wmidAnalytics === 'off') return;
+        const sdk = document.createElement('script');
+        sdk.dataset.wmid = id;
+        sdk.dataset.endpoint = loader.dataset.endpoint;
+        sdk.src = 'https://webmasterid.com/tracker.iife.min.js';
+        document.head.appendChild(sdk);
+      })();`,
+    }),
+  );
+  // The tracker stub is a minimal double for the real IIFE: on load it reads its own
   // data-endpoint and POSTs one event, so the ingest assertions below are
   // meaningful (they observe whether an event fires, gated on consent).
   await page.route(TRACKER_RE, (route) =>
     route.fulfill({
       contentType: 'application/javascript',
-      body: `(function(){try{var s=document.getElementById('webmasterid-tracker');if(!s)return;var e=s.getAttribute('data-endpoint');fetch(e,{method:'POST',keepalive:true,body:JSON.stringify({t:'pageview',p:location.pathname})});}catch(_){}})();`,
+      body: `(function(){try{var s=document.currentScript;if(!s)return;var e=s.getAttribute('data-endpoint');fetch(e,{method:'POST',keepalive:true,body:JSON.stringify({t:'pageview',p:location.pathname})});}catch(_){}})();`,
     }),
   );
   await page.route(INGEST_RE, (route) =>
@@ -53,6 +74,7 @@ test('no tracker before consent; rejecting keeps it absent across navigation', a
     page.getByRole('button', { name: 'Reject analytics' }),
   ).toBeVisible();
   // Nothing requested yet.
+  expect(seen.loader).toHaveLength(0);
   expect(seen.tracker, 'no tracker before a choice').toHaveLength(0);
   expect(seen.ingest, 'no ingest before a choice').toHaveLength(0);
 
@@ -61,6 +83,7 @@ test('no tracker before consent; rejecting keeps it absent across navigation', a
     await page.goto(path);
     await page.waitForLoadState('networkidle');
   }
+  expect(seen.loader).toHaveLength(0);
   expect(seen.tracker, 'tracker stays absent after reject').toHaveLength(0);
   expect(seen.ingest, 'ingest stays absent after reject').toHaveLength(0);
 });
@@ -93,7 +116,11 @@ test('accepting loads exactly one tracker; client-side navigation does not dupli
     seen.tracker.length,
     'no duplicate tracker after client-side navigation',
   ).toBe(1);
-  await expect(page.locator('#webmasterid-tracker')).toHaveCount(1);
+  expect(seen.loader).toHaveLength(1);
+  await expect(page.locator('#webmasterid-consent-loader')).toHaveCount(1);
+  await expect(page.locator('script[src*="/tracker.iife.min.js"]')).toHaveCount(
+    1,
+  );
 });
 
 test('withdrawing analytics removes the tracker and blocks further requests', async ({
@@ -117,12 +144,16 @@ test('withdrawing analytics removes the tracker and blocks further requests', as
   await page.waitForLoadState('networkidle');
 
   // After withdrawal + reload, the tracker must not be present or re-requested.
-  await expect(page.locator('#webmasterid-tracker')).toHaveCount(0);
+  await expect(page.locator('#webmasterid-consent-loader')).toHaveCount(0);
+  await expect(page.locator('script[src*="/tracker.iife.min.js"]')).toHaveCount(
+    0,
+  );
   const ingestBeforeNav = seen.ingest.length;
   for (const path of ['/soils', '/pests']) {
     await page.goto(path);
     await page.waitForLoadState('networkidle');
   }
+  expect(seen.loader).toHaveLength(1);
   expect(seen.tracker.length, 'no new tracker requests after withdrawal').toBe(
     countBeforeSave,
   );

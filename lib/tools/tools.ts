@@ -324,7 +324,8 @@ const plantDensity: ToolConfig = {
         },
         {
           label: 'Per acre',
-          value: fmt(Math.round(convertArea(perHa, 'hectare', 'acre')), 5),
+          // Density is per unit area. One acre contains fewer plants than one hectare.
+          value: fmt(Math.round(perHa * convertArea(1, 'acre', 'hectare')), 5),
           unit: 'plants/acre',
         },
       ],

@@ -22,10 +22,15 @@ import {
   latestObservation,
   MARKETS_HUB_PATH,
 } from '@/lib/markets/registry';
+import {
+  marketAnswer,
+  marketCopy,
+  reportingArea,
+} from '@/lib/markets/page-copy';
 import { marketSnapshot } from '@/lib/markets/snapshot';
 import { getDataset } from '@/lib/data-ops/registry';
 import { PUBLISHED_CONTENT, contentUrlPath } from '@/lib/content/registry';
-import { countryName, countryPath, getProfileByCode } from '@/lib/geo/registry';
+import { countryPath, getProfileByCode } from '@/lib/geo/registry';
 
 type Params = { params: Promise<{ commodity: string }> };
 
@@ -55,10 +60,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const c = commodityOf(commodity);
   const series = seriesForCommodity(commodity);
   if (!c || series.length === 0) return {};
-  const countries = new Set(series.map((s) => s.countryCode)).size;
   return buildMetadata({
-    title: `${c.title} Production, Trade and Price Statistics`,
-    description: `Production, area, yield, stocks and trade series for ${c.title.toLowerCase()} across ${countries} countries, from official statistical releases with the status each figure carries.`,
+    ...marketCopy(c.title, series),
     path: commodityMarketPath(commodity),
   });
 }
@@ -70,14 +73,15 @@ export default async function CommodityMarketPage({ params }: Params) {
   if (!c || series.length === 0) notFound();
 
   const byDataset = seriesByDataset(series);
-  const title = `${c.title} production, trade and price statistics`;
+  const { title, description } = marketCopy(c.title, series);
+  const summary = marketAnswer(commodity, c.title);
 
   return (
     <Container className="py-8 lg:py-10">
       <JsonLd
         data={webPageSchema({
           name: title,
-          description: `Official market series for ${c.title.toLowerCase()}.`,
+          description,
           path: commodityMarketPath(commodity),
         })}
       />
@@ -108,6 +112,38 @@ export default async function CommodityMarketPage({ params }: Params) {
         . Every figure carries the status its source gives it, in the unit its
         source publishes.
       </p>
+
+      {summary && (
+        <section
+          className="mt-6 max-w-3xl border-l-4 border-olive-500 pl-4"
+          aria-labelledby="market-summary"
+        >
+          <h2
+            className="font-serif text-xl font-bold text-forest-950"
+            id="market-summary"
+          >
+            {summary.heading}
+          </h2>
+          <p className="mt-2 leading-7 text-ink-800">{summary.answer}</p>
+          <p className="mt-2 text-sm leading-6 text-ink-600">
+            Coverage is limited to countries in the{' '}
+            <a
+              className="underline underline-offset-2"
+              href={'#' + summary.anchor}
+            >
+              comparison table
+            </a>
+            . Other countries may have higher values.{' '}
+            <a
+              className="text-forest-800 underline underline-offset-2"
+              href={summary.source}
+            >
+              FAOSTAT release {summary.release}
+            </a>
+            .
+          </p>
+        </section>
+      )}
 
       <aside
         className="mt-6 rounded-lg border border-olive-200 bg-olive-50/60 p-4 text-sm text-ink-700"
@@ -155,11 +191,27 @@ export default async function CommodityMarketPage({ params }: Params) {
                 currency,
               );
               if (!ranked.length) return null;
+              const available = dsSeries.filter(
+                (s) => s.metric === metric && s.currency === currency,
+              ).length;
+              // LCU represents different currencies. Do not rank their face values.
+              if (currency === 'LCU')
+                ranked.sort((a, b) =>
+                  reportingArea(a.countryCode, datasetId).localeCompare(
+                    reportingArea(b.countryCode, datasetId),
+                    'en',
+                  ),
+                );
               const unit = ranked[0]!.observation.unit;
               const year = ranked[0]!.observation.period.year;
-              const charted = ranked.slice(0, CHARTED);
+              const charted =
+                currency === 'LCU' ? [] : ranked.slice(0, CHARTED);
               return (
-                <div key={`${metric}-${currency ?? ''}`} className="mt-8">
+                <div
+                  id={[datasetId, metric, currency].filter(Boolean).join('-')}
+                  key={`${metric}-${currency ?? ''}`}
+                  className="mt-8 scroll-mt-24"
+                >
                   <h3 className="font-medium text-ink-900">
                     {METRIC_LABEL[metric]}{' '}
                     <span className="text-sm font-normal text-ink-500">
@@ -167,19 +219,27 @@ export default async function CommodityMarketPage({ params }: Params) {
                       {currency ? ` · ${currency}` : ''}
                     </span>
                   </h3>
-                  {currency && (
+                  {metric === 'producerPrice' && (
                     <p className="mt-1 max-w-2xl text-sm text-ink-600">
                       A producer price is what farmers receive at the farm gate.
                       It is not a wholesale, retail or export price, and this
                       series is never converted into another currency.
+                      {currency === 'LCU' &&
+                        ' Local currencies differ. Rows are alphabetical because values cannot be compared directly across currencies.'}
                     </p>
                   )}
 
                   <div className="mt-3 overflow-x-auto">
                     <table className="w-full min-w-[28rem] border-collapse text-sm">
                       <caption className="mb-2 text-left text-xs uppercase tracking-wide text-ink-500">
-                        {METRIC_LABEL[metric]} by country, {year} — the latest
-                        period every country below has in common
+                        {METRIC_LABEL[metric]} by country,{' '}
+                        {snap?.periodBasis === 'marketing-year'
+                          ? 'marketing year starting in '
+                          : 'calendar year '}
+                        {year} · {ranked.length} of {available} countries with
+                        series in this dataset
+                        {ranked.length < available &&
+                          '. Countries without a value for this period are omitted.'}
                       </caption>
                       <thead>
                         <tr className="border-b border-ink-200 text-left text-xs uppercase tracking-wide text-ink-500">
@@ -210,8 +270,10 @@ export default async function CommodityMarketPage({ params }: Params) {
                                 // named in plain text rather than linked to a
                                 // route that does not exist.
                                 const profile = getProfileByCode(countryCode);
-                                const name =
-                                  countryName(countryCode) ?? countryCode;
+                                const name = reportingArea(
+                                  countryCode,
+                                  datasetId,
+                                );
                                 return profile ? (
                                   <Link
                                     href={countryPath(profile.slug)}
@@ -250,7 +312,7 @@ export default async function CommodityMarketPage({ params }: Params) {
                       return (
                         <div key={s.id} className="mt-6">
                           <h4 className="text-sm font-medium text-ink-800">
-                            {countryName(countryCode) ?? countryCode}
+                            {reportingArea(countryCode, datasetId)}
                           </h4>
                           <MarketSeriesChart series={s} />
                         </div>

@@ -16,6 +16,7 @@ import { join, relative, sep } from 'node:path';
 import { SITE, SECTIONS } from '../lib/site';
 import { PUBLISHED_CONTENT, contentUrlPath } from '../lib/content/registry';
 import { sitemapPaths } from '../lib/seo/routes';
+import { usableCalendars, cropCalendarPath } from '../lib/calendars/registry';
 import { FAO_CROP_MATCHES } from '../data/calendars/fao';
 import {
   CALENDAR_FORM_SCOPE_MARKER,
@@ -462,6 +463,43 @@ function main(): void {
    * much as the positive one — a marker pasted onto every calendar page would
    * pass a presence check and disclose nothing.
    */
+  // Check real table rows, not a count in a heading or in a hydration payload.
+  // A missing season label used to exclude 92 state records on mixed calendars.
+  const expectedRows = new Map<string, Set<string>>();
+  for (const entry of usableCalendars()) {
+    const path = cropCalendarPath(entry.cropRef);
+    if (!expectedRows.has(path)) expectedRows.set(path, new Set());
+    expectedRows.get(path)!.add(entry.id);
+  }
+  const calendarDefects: string[] = [];
+  for (const [path, ids] of expectedRows) {
+    const page = byPath.get(path);
+    const html = page ? readFileSync(page.file, 'utf8') : '';
+    const rendered = Array.from(
+      html.matchAll(/<tr\b[^>]*\bid="([^"]+)"/g),
+      (match) => match[1]!,
+    );
+    const unique = new Set(rendered);
+    const missing = [...ids].filter((id) => !unique.has(id));
+    if (missing.length || rendered.length !== ids.size)
+      calendarDefects.push(
+        path +
+          ' expected ' +
+          ids.size +
+          ' calendar rows, found ' +
+          rendered.length +
+          ' (' +
+          missing.length +
+          ' missing)',
+      );
+  }
+  say(
+    '  Calendar record checks: ' +
+      expectedRows.size +
+      ' calendars, ' +
+      calendarDefects.length +
+      ' mismatches',
+  );
   const calendarScope: string[] = [];
   {
     /*
@@ -534,13 +572,17 @@ function main(): void {
    * that reports a 404 without failing is a report, not a gate, and the
    * difference is the whole reason the links survived.
    *
-   * Only the two unambiguous classes fail. A link to a dynamic or noindex
+   * A link to a dynamic or noindex
    * route resolves for a reader (`/explore` → `/search`), and a proxied
    * `/journal` URL is served by another deployment; neither is broken. The
-   * orphan and depth figures above stay reports, because "no inbound anchor"
-   * is an editorial judgement rather than a broken promise.
+   * depth figures stay diagnostic. All published sitemap pages in this
+   * project should have an actual link path from the homepage.
    */
   const fatal = [
+    ...calendarDefects,
+    ...unreachable
+      .filter((p) => sm.has(p))
+      .map((p) => 'no path from the homepage to sitemap page ' + p),
     ...calendarScope,
     ...brokenLinks.map((b) => `broken internal link: ${b.from} → ${b.to}`),
     ...redirectLinks.map(

@@ -219,8 +219,8 @@ export default function HomePage() {
       <Container id="explore" className="scroll-mt-20 py-16 lg:py-20">
         <SectionHeading
           eyebrow="Explore key topics"
-          title="Structured agriculture, not a flat blog"
-          description="The knowledge base is organized by domain, with each section connected through typed relationships and source-backed entries."
+          title="Explore agriculture by topic"
+          description="Start with a crop, soil or farming system, then follow its connections to pests, plant diseases and field conditions."
         />
         <div className="mt-9 grid grid-cols-1 gap-4 lg:grid-cols-12">
           {topics.map((topic) => (
@@ -255,6 +255,70 @@ export default function HomePage() {
           ))}
         </div>
       </Container>
+
+      <section
+        className="border-t border-ink-100 bg-white"
+        aria-labelledby="questions-heading"
+      >
+        <Container className="py-10">
+          <h2
+            id="questions-heading"
+            className="font-serif text-2xl font-bold text-forest-950 sm:text-3xl"
+          >
+            Questions from the field
+          </h2>
+          <div className="mt-5 grid gap-x-8 lg:grid-cols-2">
+            {(
+              [
+                [
+                  '/tools/irrigation-volume-calculator',
+                  'How much water is 25 mm over two hectares?',
+                ],
+                [
+                  '/tools/grain-moisture-shrink',
+                  'How much weight does grain lose as it dries?',
+                ],
+                [
+                  '/tools/plant-density-calculator',
+                  'How many plants fit per acre at a given spacing?',
+                ],
+                [
+                  '/crop-calendars/wheat',
+                  'When is wheat planted and harvested by region?',
+                ],
+                [
+                  '/agricultural-markets/wheat-grain',
+                  'How does wheat production vary by country?',
+                ],
+                [
+                  '/agricultural-markets/maize-grain',
+                  'Which countries produce the most maize in the data?',
+                ],
+              ] as const
+            ).map(([href, question]) => (
+              <Link
+                key={href}
+                href={href}
+                className="flex items-center justify-between gap-4 border-b border-ink-100 py-4 font-medium text-forest-800 hover:underline"
+              >
+                {question}
+                <span aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-olive-800">
+            <Link href="/tools" className="hover:underline">
+              All calculators
+            </Link>
+            <Link href="/crop-calendars" className="hover:underline">
+              Crop calendars
+            </Link>
+            <Link href="/agricultural-markets" className="hover:underline">
+              Commodity statistics
+            </Link>
+          </div>
+        </Container>
+      </section>
 
       {wheat && (
         <section className="border-y border-ink-100 bg-[#FAFAF7]">

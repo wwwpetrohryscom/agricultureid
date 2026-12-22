@@ -5,6 +5,7 @@ import { Container } from '@/components/ui/Container';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { webPageSchema, breadcrumbSchema } from '@/lib/schema/jsonld';
 import { buildMetadata } from '@/lib/seo/metadata';
+import { countryName } from '@/lib/geo/registry';
 import { getSource } from '@/lib/sources/registry';
 import {
   CALENDAR_CAVEAT,
@@ -14,7 +15,8 @@ import {
 import {
   cropsWithCalendars,
   calendarsForCrop,
-  seasonsForCrop,
+  calendarCoverage,
+  calendarCountries,
   cropCalendarPath,
   formatWindow,
   CALENDARS_HUB_PATH,
@@ -64,7 +66,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!c || entries.length === 0) return {};
   return buildMetadata({
     title: `${c.title} Planting and Harvest Calendar`,
-    description: `Usual sowing and harvest windows for ${c.title.toLowerCase()} across ${entries.length} jurisdictions, transcribed from official agricultural statistics.`,
+    description: `Usual sowing and harvest windows for ${c.title.toLowerCase()} with ${calendarCoverage(entries)}. Find the region, season and source for each window.`,
     path: cropCalendarPath(crop),
   });
 }
@@ -75,8 +77,9 @@ export default async function CropCalendarPage({ params }: Params) {
   const entries = calendarsForCrop(crop);
   if (!c || entries.length === 0) notFound();
 
-  const seasons = seasonsForCrop(crop);
-  const groups = seasons.length > 0 ? seasons : [null];
+  const groups = [...calendarCountries(entries)].sort(([a], [b]) =>
+    countryName(a).localeCompare(countryName(b), 'en'),
+  );
   const sources = [...new Set(entries.flatMap((e) => e.sourceReferences))];
   const conceptNames = conceptLevelFaoNames(crop);
   const formMatches = formLevelMatches(crop);
@@ -110,9 +113,8 @@ export default async function CropCalendarPage({ params }: Params) {
           {c.title} planting and harvest calendar
         </h1>
         <p className="mt-4 max-w-3xl text-ink-700">
-          Usual sowing and harvest windows across {entries.length}{' '}
-          jurisdictions, transcribed at the granularity the official source
-          publishes.{' '}
+          This calendar covers {calendarCoverage(entries)}. Find the usual
+          sowing and harvest windows for a state or growing zone.{' '}
           <Link
             href={contentUrlPath(c)}
             className="text-forest-700 hover:underline"
@@ -149,7 +151,7 @@ export default async function CropCalendarPage({ params }: Params) {
           The source records{' '}
           {formMatches.map((m) => `"${m.faoName}" (${m.form})`).join(' and ')}{' '}
           as {formMatches.length === 1 ? 'an item' : 'items'} of its own. Those
-          rows describe that form, and the season column names which item each
+          rows describe that form, and the season label shows which item each
           window came from.
         </aside>
       )}
@@ -161,83 +163,123 @@ export default async function CropCalendarPage({ params }: Params) {
         {CALENDAR_CAVEAT}
       </aside>
 
-      {groups.map((season) => {
-        const rows = entries.filter((e) =>
-          season ? e.seasonType === season : true,
-        );
-        if (rows.length === 0) return null;
-        return (
-          <section key={season ?? 'all'} className="mt-10">
-            {season && (
-              <h2 className="font-serif text-xl text-forest-900">
-                {season}
-                <span className="ml-2 text-sm font-normal text-ink-500">
-                  {rows.length}
-                </span>
-              </h2>
+      {groups.length > 1 && (
+        <nav
+          className="mt-8 scroll-mt-24"
+          aria-labelledby="locations"
+          id="country-index"
+        >
+          <h2
+            id="locations"
+            className="font-serif text-xl font-bold text-forest-950"
+          >
+            Find a country
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {groups.map(([code]) => (
+              <li key={code}>
+                <a
+                  href={'#country-' + code}
+                  className="inline-block rounded-full border border-ink-200 bg-white px-3 py-1.5 text-sm text-forest-800 hover:border-olive-500 hover:underline"
+                >
+                  {countryName(code)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      {groups.map(([code, rows]) => (
+        <section
+          key={code}
+          id={'country-' + code}
+          className="mt-10 scroll-mt-24"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="font-serif text-xl font-bold text-forest-950">
+              {countryName(code)}
+            </h2>
+            {groups.length > 1 && (
+              <a
+                className="text-sm text-forest-800 hover:underline"
+                href="#country-index"
+              >
+                All countries ↑
+              </a>
             )}
-            {/* Wide data table scrolls inside its own container so the page
-                body never scrolls horizontally on small screens. */}
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full min-w-[36rem] border-collapse text-sm">
-                <caption className="sr-only">
-                  Usual sowing and harvest windows for {c.title}
-                  {season ? ` (${season})` : ''} by jurisdiction
-                </caption>
-                <thead>
-                  <tr className="border-b border-ink-200 text-left">
+          </div>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full table-fixed border-collapse text-sm">
+              <caption className="sr-only">
+                {c.title} sowing and harvest windows in {countryName(code)}
+              </caption>
+              <thead>
+                <tr className="border-b border-ink-200 text-left text-ink-700">
+                  <th scope="col" className="w-[42%] py-2 pr-2 font-semibold">
+                    Region and season
+                  </th>
+                  <th scope="col" className="py-2 pr-2 font-semibold">
+                    Usual sowing
+                  </th>
+                  <th scope="col" className="py-2 font-semibold">
+                    Usual harvest
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((e) => (
+                  <tr
+                    id={e.id}
+                    key={e.id}
+                    className="scroll-mt-24 border-b border-ink-100 align-top [overflow-wrap:anywhere]"
+                  >
                     <th
-                      scope="col"
-                      className="py-2 pr-4 font-semibold text-ink-700"
+                      scope="row"
+                      className="py-3 pr-2 text-left font-medium text-ink-900"
                     >
-                      Jurisdiction
+                      {e.jurisdictionName}
+                      {e.seasonType && (
+                        <span className="mt-1 block text-xs font-normal text-ink-700">
+                          {e.seasonType}
+                        </span>
+                      )}
+                      {e.sourceReferences.map((id) => (
+                        <a
+                          key={id}
+                          href={'#source-' + id}
+                          className="mt-1 block text-xs font-normal text-forest-700 underline underline-offset-2"
+                        >
+                          {id === 'fao-crop-calendar'
+                            ? 'FAO · ' + e.lastVerifiedAt
+                            : id === 'usda-usual-planting-dates'
+                              ? 'USDA NASS · 2010'
+                              : (getSource(id)?.title ?? id)}
+                        </a>
+                      ))}
                     </th>
-                    <th
-                      scope="col"
-                      className="py-2 pr-4 font-semibold text-ink-700"
-                    >
-                      Usual sowing
-                    </th>
-                    <th scope="col" className="py-2 font-semibold text-ink-700">
-                      Usual harvest
-                    </th>
+                    <td className="py-3 pr-2 text-ink-700">
+                      {formatWindow(e.sowingWindow) ?? '—'}
+                    </td>
+                    <td className="py-3 text-ink-700">
+                      {formatWindow(e.harvestWindow) ?? '—'}
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {rows.map((e) => (
-                    <tr
-                      key={e.id}
-                      className="border-b border-ink-100 align-top"
-                    >
-                      <th
-                        scope="row"
-                        className="py-2 pr-4 text-left font-medium text-ink-900"
-                      >
-                        {e.jurisdictionName}
-                      </th>
-                      <td className="py-2 pr-4 text-ink-700">
-                        {formatWindow(e.sowingWindow) ?? '—'}
-                      </td>
-                      <td className="py-2 text-ink-700">
-                        {formatWindow(e.harvestWindow) ?? '—'}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        );
-      })}
-
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
       <section className="mt-10">
-        <h2 className="font-serif text-xl text-forest-900">Source</h2>
+        <h2 className="font-serif text-xl text-forest-900">
+          Sources and dates
+        </h2>
         <ul className="mt-3 space-y-2 text-sm">
           {sources.map((sid) => {
             const s = getSource(sid);
             if (!s) return null;
             return (
-              <li key={sid}>
+              <li key={sid} className="scroll-mt-24" id={'source-' + sid}>
                 <a
                   href={s.url}
                   target="_blank"
@@ -251,7 +293,12 @@ export default async function CropCalendarPage({ params }: Params) {
           })}
         </ul>
         <p className="mt-3 text-sm text-ink-600">
-          {entries[0]?.limitations[0]}
+          {sources.includes('fao-crop-calendar') &&
+            'The date beside each FAO record shows when the source updated that zone. '}
+          {sources.includes('usda-usual-planting-dates') &&
+            'US dates come from the October 2010 USDA NASS publication. '}
+          These dates describe usual practice. Check current conditions and
+          local guidance before making field decisions.
         </p>
       </section>
 

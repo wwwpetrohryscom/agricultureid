@@ -12,6 +12,7 @@ import type { CropCalendarEntry } from '@/types/calendar';
 
 export { CROP_CALENDARS };
 
+export const CALENDAR_PAGE_UPDATED = '2026-12-22';
 export const CALENDARS_HUB_PATH = '/crop-calendars';
 
 export function cropCalendarPath(cropSlug: string): string {
@@ -70,4 +71,27 @@ export function formatWindow(w?: {
       ? ` (most active ${w.mostActiveStart} – ${w.mostActiveEnd})`
       : '';
   return `${span}${active}`;
+}
+
+// A zone may have several seasons. A US state may have no season label at
+// all. Neither the number of records nor the labels are a set of jurisdictions.
+export function calendarCoverage(entries: CropCalendarEntry[]) {
+  const count = new Set(entries.map((e) => e.countryCode)).size;
+  return (
+    entries.length +
+    (entries.length === 1 ? ' record' : ' records') +
+    ' across ' +
+    count +
+    (count === 1 ? ' country' : ' countries')
+  );
+}
+
+export function calendarCountries(entries: CropCalendarEntry[]) {
+  const groups = new Map<string, CropCalendarEntry[]>();
+  for (const row of entries) {
+    const group = groups.get(row.countryCode);
+    if (group) group.push(row);
+    else groups.set(row.countryCode, [row]);
+  }
+  return groups;
 }

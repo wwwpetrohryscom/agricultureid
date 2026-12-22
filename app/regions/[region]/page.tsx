@@ -27,11 +27,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!r) return {};
   return buildMetadata({
     title: `${r.name} — agriculture`,
-    description:
-      `${r.name}: regional agriculture overview and the country profiles AgricultureID covers in this World Bank region.`.slice(
-        0,
-        160,
-      ),
+    description: `Explore agriculture in ${r.name} and find the country profiles AgricultureID covers in this World Bank region.`,
     path: regionPath(r.slug),
   });
 }
