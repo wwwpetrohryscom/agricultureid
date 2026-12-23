@@ -1,3 +1,4 @@
+import { listingPageCount, listingPageSlug } from '@/lib/inputs/registry';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
@@ -135,6 +136,22 @@ export default function ProductsPage() {
                     <span className="ml-2 text-sm text-ink-500">
                       {l.count.toLocaleString('en')} products
                     </span>
+                    {Array.from(
+                      { length: listingPageCount(l.slug) - 1 },
+                      (_, n) => n + 2,
+                    ).map((page) => (
+                      <Link
+                        key={page}
+                        className="ml-3 text-sm text-forest-800 underline"
+                        href={productListingPath(listingPageSlug(l.slug, page))}
+                        prefetch={false}
+                        aria-label={
+                          j.label + ' ' + l.familyLabel + ', page ' + page
+                        }
+                      >
+                        Page {page}
+                      </Link>
+                    ))}
                   </li>
                 ))}
               </ul>

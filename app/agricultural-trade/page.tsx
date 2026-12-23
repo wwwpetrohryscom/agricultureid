@@ -1,3 +1,4 @@
+import { ReferenceGuide } from '@/components/navigation/ReferenceLinks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
@@ -265,6 +266,7 @@ export default function AgriculturalTradePage() {
         <p>{TRADE_CAVEAT}</p>
         <p className="mt-2">{TREATMENT_CAVEAT}</p>
       </aside>
+      <ReferenceGuide section="agricultural-trade" />
     </Container>
   );
 }

@@ -1,3 +1,10 @@
+import { CountryRegions } from '@/components/geo/GeographyLinks';
+import {
+  OfficialPaths,
+  CountryProducts,
+} from '@/components/registries/ReferencePaths';
+import { CerealHarvest } from './CerealHarvest';
+import { harvestDescription, HARVEST_REVIEWED } from '@/lib/geo/cereal-harvest';
 import { RelatedComparisons } from '@/components/comparison/RelatedComparisons';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs';
@@ -81,7 +88,7 @@ export function CountryProfileView({
       <JsonLd
         data={webPageSchema({
           name: `${profile.name} — agriculture profile`,
-          description: profile.overview.slice(0, 200),
+          description: harvestDescription(profile),
           path,
         })}
       />
@@ -108,11 +115,12 @@ export function CountryProfileView({
             </Link>
           )}
           <span className="text-xs text-ink-500">
-            Updated: {profile.updatedAt}
+            Harvest table updated {HARVEST_REVIEWED}
           </span>
         </div>
       </header>
 
+      <CerealHarvest profile={profile} />
       {/* 1. Stable overview */}
       <Section id="systems" heading="Farming systems (stable overview)">
         <div className="grid gap-6 sm:grid-cols-2">
@@ -150,6 +158,7 @@ export function CountryProfileView({
         </p>
       </Section>
 
+      <CountryRegions profile={profile} />
       {/* 2. Latest verified snapshot */}
       <Section id="latest-data" heading="Latest verified data">
         <p className="mb-3 text-sm text-ink-600">
@@ -161,7 +170,7 @@ export function CountryProfileView({
           iso3={profile.countryCode}
           indicatorIds={profile.highlightIndicators}
         />
-        <p className="mt-2">
+        <div className="mt-2">
           <ProvenanceNote
             sourceDataset="World Bank Open Data (World Development Indicators)"
             sourceVersion={
@@ -170,7 +179,7 @@ export function CountryProfileView({
             retrievedAt={getSnapshot('AG.LND.AGRI.ZS')?.retrievedAt ?? 'n/a'}
             sourceUrl="https://data.worldbank.org"
           />
-        </p>
+        </div>
       </Section>
 
       {/* Commodity market coverage. Renders nothing when the country has no
@@ -189,7 +198,7 @@ export function CountryProfileView({
             unit={seriesSnap.unit}
             label={`${profile.name} — ${INDICATOR_BY_ID.get(seriesIndicator)!.name}`}
           />
-          <p className="mt-1">
+          <div className="mt-1">
             <ProvenanceNote
               {...{
                 sourceDataset: seriesStat.sourceDataset,
@@ -199,7 +208,7 @@ export function CountryProfileView({
               }}
               sourceUrl={seriesSnap.sourceUrl}
             />
-          </p>
+          </div>
         </Section>
       )}
 
@@ -261,6 +270,8 @@ export function CountryProfileView({
           empty section or implies an authority exists where none is verified. */}
       <CountryAuthorities countryCode={profile.countryCode} />
 
+      <OfficialPaths type="country" id={profile.countryCode} />
+      <CountryProducts country={profile.name} />
       {/* 8. Limitations */}
       <Section id="limitations" heading="Data coverage & limitations">
         <p className="text-sm leading-7 text-ink-700">{profile.dataCoverage}</p>

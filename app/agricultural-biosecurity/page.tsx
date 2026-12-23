@@ -1,3 +1,4 @@
+import { ReferenceGuide } from '@/components/navigation/ReferenceLinks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
@@ -140,6 +141,7 @@ export default function BiosecurityPage() {
         {BIOSECURITY_STATUS.length} listings recorded across{' '}
         {new Set(BIOSECURITY_STATUS.map((s) => s.organismRef)).size} organisms.
       </p>
+      <ReferenceGuide section="agricultural-biosecurity" />
     </Container>
   );
 }

@@ -1,3 +1,4 @@
+import { harvestDescription } from '@/lib/geo/cereal-harvest';
 import {
   PUBLISHED_CONTENT,
   GLOSSARY,
@@ -347,9 +348,14 @@ export function buildSearchDocuments(): SearchDoc[] {
       type: 'country',
       route: countryPath(p.slug),
       title: p.name,
-      names: [p.name, p.countryCode],
+      names: [
+        p.name,
+        p.countryCode,
+        p.name + ' cereal production',
+        p.name + ' cereal yield',
+      ],
       category: 'Country agriculture profile',
-      summary: p.overview.slice(0, 200),
+      summary: harvestDescription(p),
       country: p.name,
       region: p.region,
       facets: {

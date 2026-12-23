@@ -1,3 +1,4 @@
+import { HARVEST_REVIEWED } from '@/lib/geo/cereal-harvest';
 import { PUBLISHED_CONTENT, contentUrlPath } from '@/lib/content/registry';
 import { INDICATORS, profilesSorted, regionProfiles } from '@/lib/geo/registry';
 import { allSnapshots } from '@/lib/geo/snapshots';
@@ -292,9 +293,9 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
   }
   const hubDates = new Map([
     ['/', '2026-12-22'],
-    ['/sources', EXAMPLES_UPDATED],
+    ['/sources', HARVEST_REVIEWED],
     [CLIMATE_RISK_PATH, '2026-12-22'],
-    ['/compare', '2026-12-22'],
+    ['/compare', HARVEST_REVIEWED],
     ['/agricultural-data', '2026-12-22'],
     [CALENDARS_HUB_PATH, CALENDAR_PAGE_UPDATED],
   ]);
@@ -353,7 +354,7 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
   const geoRoutes: RouteEntry[] = [
     ...profilesSorted().map((p) => ({
       path: countryPath(p.slug),
-      lastModified: p.updatedAt,
+      lastModified: [p.updatedAt, HARVEST_REVIEWED].sort().at(-1)!,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),

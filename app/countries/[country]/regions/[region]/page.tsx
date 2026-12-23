@@ -1,3 +1,4 @@
+import { NearbyProfiles } from '@/components/geo/GeographyLinks';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -210,6 +211,7 @@ export default async function RegionPage({ params }: Params) {
       <RegionClimate jurisdictionId={r.officialCode} regionName={r.name} />
 
       <SourceList references={r.sourceReferences} />
+      <NearbyProfiles region={r} />
     </Container>
   );
 }

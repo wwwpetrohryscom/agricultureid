@@ -1,3 +1,4 @@
+import { ReferenceGuide } from '@/components/navigation/ReferenceLinks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EntryGrid } from '@/components/content/EntryGrid';
@@ -100,6 +101,7 @@ export default function PostHarvestHubPage() {
           },
         ]}
       />
+      <ReferenceGuide section="post-harvest" />
     </Container>
   );
 }

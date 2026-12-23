@@ -1,3 +1,4 @@
+import { RegistryPaths } from '@/components/registries/ReferencePaths';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -218,6 +219,7 @@ export default async function RegistryPage({ params }: Params) {
           ← All agricultural registries
         </Link>
       </p>
+      <RegistryPaths slug={r.slug} id={r.id} />
     </Container>
   );
 }

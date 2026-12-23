@@ -1,3 +1,4 @@
+import { OfficialPaths } from '@/components/registries/ReferencePaths';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -272,6 +273,7 @@ export default async function AuthorityPage({ params }: Params) {
           ← All agricultural authorities
         </Link>
       </p>
+      <OfficialPaths type="authority" id={a.id} />
     </Container>
   );
 }

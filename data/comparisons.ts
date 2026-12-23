@@ -60,10 +60,25 @@ export const COMPARISONS: ComparisonSeed[] = [
     title: 'Warm-season cereals: maize vs sorghum vs rice vs millet',
     comparedEntityIds: ['maize', 'sorghum', 'rice', 'millet'],
     purpose:
-      'Compare major warm-season and tropical cereals and their agronomic associations.',
-    methodology: CROP_METHOD,
-    limitations: CROP_LIMITS,
-    sourceReferences: CROP_SRC,
+      'Compare maize, sorghum, paddy rice and millet in India and the US using 2024 yields, harvested area and grain output. See why water needs differ.',
+    reviewedAt: '2026-12-23',
+    methodology:
+      'Each national table uses the same FAOSTAT calendar year for production, harvested area and yield. The figures come from separate published series. Multiplying a rounded yield by area may differ slightly from the production figure. Crop traits come from the reference profiles.',
+    limitations: [
+      'These examples cover two countries. Weather, soils, varieties and production systems vary within each national average.',
+      'Mass per hectare alone cannot establish food value, processing returns or profitability.',
+    ],
+    sourceReferences: [
+      {
+        sourceId: 'faostat-qcl',
+        citedFor: '2024 crop production, harvested hectares and yield.',
+      },
+      {
+        sourceId: 'fao-water-needs',
+        citedFor: 'Crop water demand, growing period and climate.',
+      },
+      ...CROP_SRC,
+    ],
   },
   {
     slug: 'major-oilseeds',
@@ -71,30 +86,77 @@ export const COMPARISONS: ComparisonSeed[] = [
     title: 'Oilseeds: soybean vs sunflower vs oilseed rape vs groundnut',
     comparedEntityIds: ['soybean', 'sunflower', 'oilseed-rape', 'groundnut'],
     purpose:
-      'Compare the leading oilseed crops by classification and agronomic context.',
-    methodology: CROP_METHOD,
-    limitations: CROP_LIMITS,
-    sourceReferences: CROP_SRC,
+      'Compare soybean, sunflower seed, rapeseed and groundnut harvests in Brazil and the US in 2024. Separate seed yield from oil recovery.',
+    reviewedAt: '2026-12-23',
+    methodology:
+      'Each national table uses the same FAOSTAT calendar year for production, harvested area and yield. The figures come from separate published series. Multiplying a rounded yield by area may differ slightly from the production figure. Crop traits come from the reference profiles.',
+    limitations: [
+      'These examples cover two countries. Weather, soils, varieties and production systems vary within each national average.',
+      'Mass per hectare alone cannot establish food value, processing returns or profitability.',
+    ],
+    sourceReferences: [
+      {
+        sourceId: 'faostat-qcl',
+        citedFor: '2024 crop production, harvested hectares and yield.',
+      },
+      {
+        sourceId: 'fao-oil-crops',
+        citedFor: 'Oilseed crops and products of crushing.',
+      },
+      ...CROP_SRC,
+    ],
   },
   {
     slug: 'grain-legumes',
     entityType: 'crop',
     title: 'Grain legumes: common bean vs chickpea vs lentil vs pea',
     comparedEntityIds: ['common-bean', 'chickpea', 'lentil', 'pea'],
-    purpose: 'Compare cool- and warm-season pulse crops.',
-    methodology: CROP_METHOD,
-    limitations: CROP_LIMITS,
-    sourceReferences: CROP_SRC,
+    purpose:
+      'Compare dry beans, chickpeas, lentils and dry peas in Canada and Türkiye. See 2024 yields and why fresh vegetables are excluded from pulse statistics.',
+    reviewedAt: '2026-12-23',
+    methodology:
+      'Each national table uses the same FAOSTAT calendar year for production, harvested area and yield. The figures come from separate published series. Multiplying a rounded yield by area may differ slightly from the production figure. Crop traits come from the reference profiles.',
+    limitations: [
+      'These examples cover two countries. Weather, soils, varieties and production systems vary within each national average.',
+      'Mass per hectare alone cannot establish food value, processing returns or profitability.',
+    ],
+    sourceReferences: [
+      {
+        sourceId: 'faostat-qcl',
+        citedFor: '2024 crop production, harvested hectares and yield.',
+      },
+      {
+        sourceId: 'fao-pulses-dry',
+        citedFor: 'Dry seeds, fresh vegetables and the definition of pulses.',
+      },
+      ...CROP_SRC,
+    ],
   },
   {
     slug: 'root-and-tuber-staples',
     entityType: 'crop',
     title: 'Root & tuber staples: potato vs cassava vs sweet potato vs yam',
     comparedEntityIds: ['potato', 'cassava', 'sweet-potato', 'yam'],
-    purpose: 'Compare the principal starchy root and tuber staples.',
-    methodology: CROP_METHOD,
-    limitations: CROP_LIMITS,
-    sourceReferences: CROP_SRC,
+    purpose:
+      'Compare potato, cassava, sweet potato and yam harvests in Kenya and India. See why fresh tonnes and dry matter can give different answers.',
+    reviewedAt: '2026-12-23',
+    methodology:
+      'Each national table uses the same FAOSTAT calendar year for production, harvested area and yield. The figures come from separate published series. Multiplying a rounded yield by area may differ slightly from the production figure. Crop traits come from the reference profiles.',
+    limitations: [
+      'These examples cover two countries. Weather, soils, varieties and production systems vary within each national average.',
+      'Mass per hectare alone cannot establish food value, processing returns or profitability.',
+    ],
+    sourceReferences: [
+      {
+        sourceId: 'faostat-qcl',
+        citedFor: '2024 crop production, harvested hectares and yield.',
+      },
+      {
+        sourceId: 'fao-root-loss',
+        citedFor: 'Water content and losses after harvest.',
+      },
+      ...CROP_SRC,
+    ],
   },
   {
     slug: 'pome-fruits',
@@ -172,10 +234,26 @@ export const COMPARISONS: ComparisonSeed[] = [
     entityType: 'crop',
     title: 'Beverage crops: coffee vs cocoa vs tea',
     comparedEntityIds: ['coffee', 'cocoa', 'tea'],
-    purpose: 'Compare the major tropical/subtropical beverage crops.',
-    methodology: CROP_METHOD,
-    limitations: CROP_LIMITS,
-    sourceReferences: CROP_SRC,
+    purpose:
+      'Compare green coffee, cocoa beans and tea leaves in Brazil and Peru in 2024. See the crop forms and harvested areas behind each yield.',
+    reviewedAt: '2026-12-23',
+    methodology:
+      'Each national table uses the same FAOSTAT calendar year for production, harvested area and yield. The figures come from separate published series. Multiplying a rounded yield by area may differ slightly from the production figure. Crop traits come from the reference profiles.',
+    limitations: [
+      'These examples cover two countries. Weather, soils, varieties and production systems vary within each national average.',
+      'Mass per hectare alone cannot establish food value, processing returns or profitability.',
+    ],
+    sourceReferences: [
+      {
+        sourceId: 'faostat-qcl',
+        citedFor: '2024 crop production, harvested hectares and yield.',
+      },
+      {
+        sourceId: 'fao-primary-crops',
+        citedFor: 'Section 5, coffee, cocoa and tea.',
+      },
+      ...CROP_SRC,
+    ],
   },
   {
     slug: 'fibre-crops',
@@ -203,10 +281,25 @@ export const COMPARISONS: ComparisonSeed[] = [
     title: 'Sugar crops: sugarcane vs sugar beet',
     comparedEntityIds: ['sugarcane', 'sugar-beet'],
     purpose:
-      'Compare the two principal sugar crops (tropical grass vs temperate root).',
-    methodology: CROP_METHOD,
-    limitations: CROP_LIMITS,
-    sourceReferences: CROP_SRC,
+      'How do sugarcane and sugar beet compare? See hectares, crop tonnage and yield in the US and Pakistan in 2024, before sugar extraction.',
+    reviewedAt: '2026-12-23',
+    methodology:
+      'Each national table uses the same FAOSTAT calendar year for production, harvested area and yield. The figures come from separate published series. Multiplying a rounded yield by area may differ slightly from the production figure. Crop traits come from the reference profiles.',
+    limitations: [
+      'These examples cover two countries. Weather, soils, varieties and production systems vary within each national average.',
+      'Mass per hectare alone cannot establish food value, processing returns or profitability.',
+    ],
+    sourceReferences: [
+      {
+        sourceId: 'faostat-qcl',
+        citedFor: '2024 crop production, harvested hectares and yield.',
+      },
+      {
+        sourceId: 'fao-sugar-crops',
+        citedFor: 'Cane, beet and processed sugar.',
+      },
+      ...CROP_SRC,
+    ],
   },
   {
     slug: 'tropical-spices',
@@ -711,17 +804,29 @@ export const COMPARISONS: ComparisonSeed[] = [
     entityType: 'country',
     title: 'EU producers: France vs Germany vs Spain vs Italy vs Poland',
     comparedEntityIds: ['FRA', 'DEU', 'ESP', 'ITA', 'POL'],
+    reviewedAt: '2026-12-23',
     indicators: [
       'AG.YLD.CREL.KG',
+      'AG.PRD.CREL.MT',
       'AG.LND.AGRI.ZS',
       'NV.AGR.TOTL.ZS',
       'AG.CON.FERT.ZS',
     ],
     purpose:
-      'Compare major EU agricultural economies on yield, land, value added, and fertilizer use.',
+      'Compare cereal yields and production in France, Germany, Spain, Italy and Poland, alongside fertilizer use, land and value added.',
     methodology: 'Common-year comparison per indicator, same dataset/unit.',
     limitations: ['Compiled/revised figures; not an overall ranking.'],
-    sourceReferences: CTRY_SRC,
+    sourceReferences: [
+      ...CTRY_SRC,
+      {
+        sourceId: 'wdi-cereal-yield',
+        citedFor: 'Cereal yield per harvested hectare.',
+      },
+      {
+        sourceId: 'wdi-cereal-production',
+        citedFor: 'National cereal output for dry grain.',
+      },
+    ],
   },
   {
     slug: 'asia-rice-economies',
@@ -729,35 +834,60 @@ export const COMPARISONS: ComparisonSeed[] = [
     title:
       'Asian rice economies: China vs India vs Indonesia vs Vietnam vs Thailand',
     comparedEntityIds: ['CHN', 'IND', 'IDN', 'VNM', 'THA'],
+    reviewedAt: '2026-12-23',
     indicators: [
       'AG.YLD.CREL.KG',
+      'AG.PRD.CREL.MT',
       'AG.LND.ARBL.ZS',
       'SL.AGR.EMPL.ZS',
       'SP.RUR.TOTL.ZS',
     ],
     purpose:
-      'Compare major Asian agricultural economies on yield, arable land, agricultural employment, and rural population.',
+      'Compare all-cereal yield and output across five Asian rice economies. Check harvested grain, arable land and agricultural employment.',
     methodology:
       'Common-year comparison per indicator; employment is a modeled estimate (flagged).',
     limitations: ['Employment is a modeled estimate; not an overall ranking.'],
-    sourceReferences: CTRY_SRC,
+    sourceReferences: [
+      ...CTRY_SRC,
+      {
+        sourceId: 'wdi-cereal-yield',
+        citedFor: 'Cereal yield per harvested hectare.',
+      },
+      {
+        sourceId: 'wdi-cereal-production',
+        citedFor: 'National cereal output for dry grain.',
+      },
+    ],
   },
   {
     slug: 'sub-saharan-africa-producers',
     entityType: 'country',
     title: 'Sub-Saharan Africa: South Africa vs Kenya vs Ethiopia vs Nigeria',
     comparedEntityIds: ['ZAF', 'KEN', 'ETH', 'NGA'],
+    reviewedAt: '2026-12-23',
     indicators: [
+      'AG.YLD.CREL.KG',
+      'AG.PRD.CREL.MT',
       'AG.LND.AGRI.ZS',
       'SL.AGR.EMPL.ZS',
       'SP.RUR.TOTL.ZS',
       'NV.AGR.TOTL.ZS',
     ],
     purpose:
-      'Compare Sub-Saharan agricultural economies on land, employment, rural population, and value added.',
+      'Compare cereal output and yield in South Africa, Kenya, Ethiopia and Nigeria, alongside land, employment and rural population.',
     methodology: 'Common-year comparison per indicator.',
     limitations: ['Data coverage varies; employment is modeled.'],
-    sourceReferences: CTRY_SRC,
+    sourceReferences: [
+      ...CTRY_SRC,
+      {
+        sourceId: 'wdi-cereal-yield',
+        citedFor: 'Cereal yield per harvested hectare.',
+      },
+      {
+        sourceId: 'wdi-cereal-production',
+        citedFor: 'National cereal output for dry grain.',
+      },
+    ],
   },
   {
     slug: 'mena-water-limited',
@@ -765,103 +895,180 @@ export const COMPARISONS: ComparisonSeed[] = [
     title:
       'Water-limited agriculture: Egypt vs Morocco vs Saudi Arabia vs UAE vs Türkiye',
     comparedEntityIds: ['EGY', 'MAR', 'SAU', 'ARE', 'TUR'],
+    reviewedAt: '2026-12-23',
     indicators: [
+      'AG.YLD.CREL.KG',
+      'AG.PRD.CREL.MT',
       'AG.LND.AGRI.ZS',
       'AG.LND.IRIG.AG.ZS',
       'AG.LND.PRCP.MM',
       'SP.RUR.TOTL.ZS',
     ],
     purpose:
-      'Compare water-limited agricultural economies on agricultural land, irrigated share, precipitation, and rural population.',
+      'Compare cereal yields, production and irrigation indicators for Egypt, Morocco, Saudi Arabia, the UAE and Türkiye, with data gaps marked.',
     methodology:
       'Common-year comparison per indicator; irrigation coverage is sparse.',
     limitations: [
       'Irrigation data is sparse; some cells may be unavailable at a common year.',
     ],
-    sourceReferences: CTRY_SRC,
+    sourceReferences: [
+      ...CTRY_SRC,
+      {
+        sourceId: 'wdi-cereal-yield',
+        citedFor: 'Cereal yield per harvested hectare.',
+      },
+      {
+        sourceId: 'wdi-cereal-production',
+        citedFor: 'National cereal output for dry grain.',
+      },
+    ],
   },
   {
     slug: 'eastern-europe-producers',
     entityType: 'country',
     title: 'Eastern Europe: Ukraine vs Poland vs Romania vs Hungary vs Czechia',
     comparedEntityIds: ['UKR', 'POL', 'ROU', 'HUN', 'CZE'],
+    reviewedAt: '2026-12-23',
     indicators: [
       'AG.YLD.CREL.KG',
+      'AG.PRD.CREL.MT',
       'AG.LND.AGRI.ZS',
       'AG.CON.FERT.ZS',
       'NV.AGR.TOTL.ZS',
     ],
-    purpose: 'Compare Eastern European agricultural economies.',
+    purpose:
+      'Compare cereal yield and tonnes harvested in Ukraine, Poland, Romania, Hungary and Czechia using a common year and five annual yields.',
     methodology: 'Common-year comparison per indicator.',
     limitations: ['Compiled/revised figures; not an overall ranking.'],
-    sourceReferences: CTRY_SRC,
+    sourceReferences: [
+      ...CTRY_SRC,
+      {
+        sourceId: 'wdi-cereal-yield',
+        citedFor: 'Cereal yield per harvested hectare.',
+      },
+      {
+        sourceId: 'wdi-cereal-production',
+        citedFor: 'National cereal output for dry grain.',
+      },
+    ],
   },
   {
     slug: 'oceania-producers',
     entityType: 'country',
     title: 'Oceania: Australia vs New Zealand',
     comparedEntityIds: ['AUS', 'NZL'],
+    reviewedAt: '2026-12-23',
     indicators: [
-      'AG.LND.AGRI.ZS',
       'AG.YLD.CREL.KG',
+      'AG.PRD.CREL.MT',
+      'AG.LND.AGRI.ZS',
       'NV.AGR.TOTL.ZS',
       'AG.PRD.LVSK.XD',
     ],
-    purpose: 'Compare the two major Oceania agricultural economies.',
+    purpose:
+      'Australia and New Zealand compared by cereal production, yield per hectare, five annual harvests, land share and livestock production index.',
     methodology:
       'Common-year comparison per indicator; the livestock index is base-period relative (not cross-country absolute).',
     limitations: [
       'The livestock production index is an index, not an absolute quantity.',
     ],
-    sourceReferences: CTRY_SRC,
+    sourceReferences: [
+      ...CTRY_SRC,
+      {
+        sourceId: 'wdi-cereal-yield',
+        citedFor: 'Cereal yield per harvested hectare.',
+      },
+      {
+        sourceId: 'wdi-cereal-production',
+        citedFor: 'National cereal output for dry grain.',
+      },
+    ],
   },
   {
     slug: 'andean-producers',
     entityType: 'country',
     title: 'Andean economies: Chile vs Peru vs Colombia',
     comparedEntityIds: ['CHL', 'PER', 'COL'],
+    reviewedAt: '2026-12-23',
     indicators: [
-      'AG.LND.AGRI.ZS',
       'AG.YLD.CREL.KG',
+      'AG.PRD.CREL.MT',
+      'AG.LND.AGRI.ZS',
       'SL.AGR.EMPL.ZS',
       'NV.AGR.TOTL.ZS',
     ],
-    purpose: 'Compare Andean/Pacific South American agricultural economies.',
+    purpose:
+      'Compare cereal output and yield in Chile, Peru and Colombia with agricultural land, employment and value added for matched years.',
     methodology: 'Common-year comparison per indicator.',
     limitations: ['Employment is modeled; not an overall ranking.'],
-    sourceReferences: CTRY_SRC,
+    sourceReferences: [
+      ...CTRY_SRC,
+      {
+        sourceId: 'wdi-cereal-yield',
+        citedFor: 'Cereal yield per harvested hectare.',
+      },
+      {
+        sourceId: 'wdi-cereal-production',
+        citedFor: 'National cereal output for dry grain.',
+      },
+    ],
   },
   {
     slug: 'north-america-producers',
     entityType: 'country',
     title: 'North America: United States vs Canada vs Mexico',
     comparedEntityIds: ['USA', 'CAN', 'MEX'],
+    reviewedAt: '2026-12-23',
     indicators: [
       'AG.YLD.CREL.KG',
+      'AG.PRD.CREL.MT',
       'AG.LND.AGRI.ZS',
       'SL.AGR.EMPL.ZS',
       'NV.AGR.TOTL.ZS',
     ],
-    purpose: 'Compare the three North American agricultural economies.',
+    purpose:
+      'Compare cereal yields and total production in the United States, Canada and Mexico alongside rural population and agricultural employment.',
     methodology: 'Common-year comparison per indicator.',
     limitations: ['Employment is modeled; not an overall ranking.'],
-    sourceReferences: CTRY_SRC,
+    sourceReferences: [
+      ...CTRY_SRC,
+      {
+        sourceId: 'wdi-cereal-yield',
+        citedFor: 'Cereal yield per harvested hectare.',
+      },
+      {
+        sourceId: 'wdi-cereal-production',
+        citedFor: 'National cereal output for dry grain.',
+      },
+    ],
   },
   {
     slug: 'south-asia-vs-southeast-asia',
     entityType: 'country',
     title: 'India vs Pakistan vs Vietnam vs Thailand',
     comparedEntityIds: ['IND', 'PAK', 'VNM', 'THA'],
+    reviewedAt: '2026-12-23',
     indicators: [
       'AG.YLD.CREL.KG',
+      'AG.PRD.CREL.MT',
       'AG.LND.ARBL.ZS',
       'SL.AGR.EMPL.ZS',
       'SP.RUR.TOTL.ZS',
     ],
     purpose:
-      'Compare large monsoon-agriculture economies of South and Southeast Asia.',
+      'Compare cereal yields, production and arable land in India, Pakistan, Vietnam and Thailand with a five-year yield mean.',
     methodology: 'Common-year comparison per indicator.',
     limitations: ['Employment is modeled; not an overall ranking.'],
-    sourceReferences: CTRY_SRC,
+    sourceReferences: [
+      ...CTRY_SRC,
+      {
+        sourceId: 'wdi-cereal-yield',
+        citedFor: 'Cereal yield per harvested hectare.',
+      },
+      {
+        sourceId: 'wdi-cereal-production',
+        citedFor: 'National cereal output for dry grain.',
+      },
+    ],
   },
 ];

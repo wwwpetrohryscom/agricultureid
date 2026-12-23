@@ -1,3 +1,4 @@
+import { ReferenceGuide } from '@/components/navigation/ReferenceLinks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { IrrigationFlags } from '@/components/geo/IrrigationFlags';
@@ -355,6 +356,7 @@ export default function ClimateAndWaterPage() {
           is still current.
         </p>
       </section>
+      <ReferenceGuide section="climate-and-water" />
     </Container>
   );
 }

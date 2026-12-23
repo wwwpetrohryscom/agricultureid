@@ -1,3 +1,4 @@
+import { ZoneComparisons } from '@/components/geo/GeographyLinks';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
@@ -89,6 +90,7 @@ export default async function ZonePage({ params }: Params) {
           ))}
         </ul>
       </section>
+      <ZoneComparisons zone={z} />
       <SourceList references={z.sourceReferences} />
     </Container>
   );

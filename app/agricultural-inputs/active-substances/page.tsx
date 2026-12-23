@@ -1,3 +1,4 @@
+import { presentSubstancePages } from '@/lib/inputs/registry';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
@@ -88,6 +89,20 @@ export default function ActiveSubstancesPage() {
                 {j.count.toLocaleString('en')} substances
               </span>
               <span className="block text-sm text-ink-600">{j.instrument}</span>
+              <div className="mt-1 flex flex-wrap gap-3">
+                {presentSubstancePages()
+                  .filter((p) => p.slug === j.slug && p.page > 1)
+                  .map((p) => (
+                    <Link
+                      className="text-sm text-forest-800 underline"
+                      key={p.pageSlug}
+                      href={substanceListingPath(p.pageSlug)}
+                      prefetch={false}
+                    >
+                      {j.label} · page {p.page}
+                    </Link>
+                  ))}
+              </div>
             </li>
           ))}
         </ul>

@@ -1,3 +1,4 @@
+import { ReferenceGuide } from '@/components/navigation/ReferenceLinks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
@@ -104,6 +105,7 @@ export default function RegulationsPage() {
           </section>
         );
       })}
+      <ReferenceGuide section="agricultural-regulations" />
     </Container>
   );
 }

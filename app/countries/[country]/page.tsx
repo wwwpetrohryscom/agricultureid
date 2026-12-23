@@ -1,3 +1,4 @@
+import { harvestDescription } from '@/lib/geo/cereal-harvest';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CountryProfileView } from '@/components/geo/CountryProfileView';
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!profile) return {};
   return buildMetadata({
     title: `${profile.name} — agriculture profile`,
-    description: `${profile.name}: farming systems, climate zones, major crops and livestock, and dated agricultural statistics (with source and dataset version).`,
+    description: harvestDescription(profile),
     path: countryPath(profile.slug),
     ogType: 'article',
   });

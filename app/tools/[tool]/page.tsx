@@ -1,3 +1,4 @@
+import { NextCalculation } from '@/components/navigation/ReferenceLinks';
 import { FIELD_CHECKS } from '@/lib/tools/field-checks';
 import { FieldCheckPanel } from '@/components/tools/FieldCheckPanel';
 import { referenceTable } from '@/lib/tools/reference-tables';
@@ -118,6 +119,7 @@ export default async function ToolPage({ params }: Params) {
         </section>
       )}
 
+      <NextCalculation slug={t.slug} />
       <ToolDisclaimer safetyDisclosure={t.safetyDisclosure} />
     </Container>
   );

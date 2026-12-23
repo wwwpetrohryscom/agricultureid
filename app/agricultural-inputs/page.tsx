@@ -1,3 +1,4 @@
+import { ReferenceGuide } from '@/components/navigation/ReferenceLinks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
@@ -284,6 +285,7 @@ export default function InputsPage() {
           conditions is a hazard, not information.
         </p>
       </section>
+      <ReferenceGuide section="agricultural-inputs" />
     </Container>
   );
 }

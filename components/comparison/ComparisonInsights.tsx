@@ -1,3 +1,9 @@
+import {
+  supportProgramsForAuthority,
+  supportPath,
+} from '@/lib/support/registry';
+import { HarvestStudy } from './HarvestStudy';
+import { GRAIN_STUDY } from '@/lib/comparison/methods';
 import type { ReactNode } from 'react';
 import { SiteLink } from '@/components/navigation/SiteLink';
 import { ExternalLink } from '@/components/ui/ExternalLink';
@@ -205,10 +211,32 @@ function Dairy({ columns }: ResolvedComparison) {
   );
 }
 
+const COUNTRY_CONTEXT: Record<string, string> = {
+  'eastern-europe-producers':
+    'Compare the harvests below with the annual yields above. For Ukraine’s 2023 harvest, using 2021 or 2022 as the starting point changes the direction of the production comparison.',
+  'asia-rice-economies':
+    'The cereal indicator includes maize, wheat and other grains alongside rice. Use a rice-specific series to compare paddy harvests.',
+  'eu-major-producers':
+    'The fertilizer indicator uses arable land as its denominator. It cannot tell you the fertilizer applied to the cereal hectares measured here.',
+  'mena-water-limited':
+    'The share of agricultural land irrigated does not measure the water used for each tonne of cereals. An extreme yield can represent a very small area.',
+  'sub-saharan-africa-producers':
+    'The employment share includes workers in agriculture beyond cereals. Dividing cereal output by that percentage would give a misleading measure of labor productivity.',
+  'oceania-producers':
+    'The livestock index compares output with each country’s own base period. Its level cannot tell you which country produced more livestock products.',
+  'andean-producers':
+    'National averages include different crop and elevation mixes. Compare individual crops and growing areas before using either figure as a farm benchmark.',
+  'north-america-producers':
+    'Rural population includes people outside farming. The employment and population shares below use different denominators.',
+  'south-asia-vs-southeast-asia':
+    'Arable land is a land-use measure. Multiple harvests can occur on the same plot in one year, so arable hectares cannot substitute for harvested cereal hectares.',
+};
+
 function Yields(resolved: ResolvedComparison) {
   const view = yieldWindow(resolved);
   if (!view) return null;
   const { end, years, countries } = view;
+  const slug = resolved.comparison.slug;
   const missing = countries.filter((c) => !c.hasNextYear);
   return (
     <section aria-labelledby="yield-year" className={panel}>
@@ -304,29 +332,82 @@ function Yields(resolved: ResolvedComparison) {
           shows “Incomplete series”.
         </p>
       </details>
-      <h3 className="font-serif text-xl font-bold text-forest-900">
-        Do these figures show which country exports more?
-      </h3>
-      <p>
-        No. The word “exporters” in the page address identifies the group.{' '}
-        <SiteLink className={link} href="/agricultural-data/cereal-yield">
-          Yield
-        </SiteLink>{' '}
-        measures output per harvested hectare.{' '}
-        <SiteLink className={link} href="/agricultural-data/cereal-production">
-          Production
-        </SiteLink>{' '}
-        measures the whole harvest. Export comparisons require shipment data for
-        the same product and period, such as{' '}
-        <SiteLink className={link} href="/agricultural-markets/wheat-grain">
-          wheat grain
-        </SiteLink>{' '}
-        or{' '}
-        <SiteLink className={link} href="/agricultural-markets/maize-grain">
-          maize grain
-        </SiteLink>
-        .
-      </p>
+      {slug === 'americas-grain-exporters' ? (
+        <>
+          <h3 className="font-serif text-xl font-bold text-forest-900">
+            Do these figures show which country exports more?
+          </h3>
+          <p>
+            No. The word “exporters” in the page address identifies the group.{' '}
+            <SiteLink className={link} href="/agricultural-data/cereal-yield">
+              Yield
+            </SiteLink>{' '}
+            measures output per harvested hectare.{' '}
+            <SiteLink
+              className={link}
+              href="/agricultural-data/cereal-production"
+            >
+              Production
+            </SiteLink>{' '}
+            measures the whole harvest. Export comparisons require shipment data
+            for the same product and period, such as{' '}
+            <SiteLink className={link} href="/agricultural-markets/wheat-grain">
+              wheat grain
+            </SiteLink>{' '}
+            or{' '}
+            <SiteLink className={link} href="/agricultural-markets/maize-grain">
+              maize grain
+            </SiteLink>
+            .
+          </p>
+        </>
+      ) : (
+        <div className={detail}>
+          <h3 className="font-semibold text-forest-900">
+            How should I read these totals?
+          </h3>
+          <p className="mt-1">
+            {COUNTRY_CONTEXT[slug]} The{' '}
+            <SiteLink
+              className={link}
+              href="/agricultural-data/cereal-production"
+            >
+              harvest in tonnes
+            </SiteLink>{' '}
+            reflects both area and{' '}
+            <SiteLink className={link} href="/agricultural-data/cereal-yield">
+              yield per hectare
+            </SiteLink>
+            .
+          </p>
+          {slug === 'eastern-europe-producers' && (
+            <SiteLink className={link} href={GRAIN_STUDY}>
+              Why Ukraine harvested less grain despite higher yields
+            </SiteLink>
+          )}
+          {slug === 'south-asia-vs-southeast-asia' && (
+            <SiteLink className={link} href="/regions/south-asia">
+              Explore agriculture in South Asia
+            </SiteLink>
+          )}
+          {slug === 'eu-major-producers' && (
+            <ul className="mt-2 space-y-1">
+              {supportProgramsForAuthority('eu-dg-agri').map((p) => (
+                <li key={p.slug}>
+                  <SiteLink className={link} href={supportPath(p.slug)}>
+                    {p.officialName}
+                  </SiteLink>
+                </li>
+              ))}
+            </ul>
+          )}
+          {slug === 'asia-rice-economies' && (
+            <SiteLink className={link} href="/agricultural-markets/rice-paddy">
+              Compare paddy rice production separately
+            </SiteLink>
+          )}
+        </div>
+      )}
       <p>
         <SiteLink className={link} href={DATA_NOTE}>
           How to read estimates, revisions and forecasts in agricultural data
@@ -347,9 +428,9 @@ export function ComparisonInsights({
       return <Cereals {...resolved} />;
     case 'dairy-cattle-breeds':
       return <Dairy {...resolved} />;
-    case 'americas-grain-exporters':
-      return <Yields {...resolved} />;
     default:
-      return null;
+      if (resolved.comparison.entityType === 'country')
+        return <Yields {...resolved} />;
+      return <HarvestStudy slug={resolved.comparison.slug} />;
   }
 }

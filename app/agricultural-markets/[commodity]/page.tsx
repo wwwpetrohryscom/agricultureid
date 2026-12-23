@@ -1,3 +1,6 @@
+import { HARVEST_STUDIES } from '@/lib/comparison/harvests';
+import { getComparison, comparisonPath } from '@/lib/comparison/registry';
+import { SOY_STUDY } from '@/lib/comparison/methods';
 import { productionComparison } from '@/lib/markets/production-comparison';
 import { ProductionComparisonPanel } from '@/components/markets/ProductionComparisonPanel';
 import { SiteLink } from '@/components/navigation/SiteLink';
@@ -81,6 +84,10 @@ export default async function CommodityMarketPage({ params }: Params) {
 
   const byDataset = seriesByDataset(series);
   const comparison = productionComparison(commodity, series);
+  const studySlug = Object.entries(HARVEST_STUDIES).find(([, v]) =>
+    v.products.some(([id]) => id === commodity),
+  )?.[0];
+  const study = studySlug ? getComparison(studySlug) : undefined;
   const { title, description: baseDescription } = marketCopy(c.title, series);
   const description = comparison?.description ?? baseDescription;
   const summary = marketAnswer(commodity, c.title);
@@ -122,6 +129,19 @@ export default async function CommodityMarketPage({ params }: Params) {
         source publishes.
       </p>
 
+      {study && (
+        <nav
+          aria-label="Related harvest comparisons"
+          className="mt-4 flex flex-wrap gap-4 text-sm font-medium text-forest-800 underline underline-offset-2"
+        >
+          <SiteLink href={comparisonPath(study)}>{study.title}</SiteLink>
+          {commodity === 'soybeans' && (
+            <SiteLink href={SOY_STUDY}>
+              Brazil and US soybean harvests in 2024
+            </SiteLink>
+          )}
+        </nav>
+      )}
       {comparison && summary && (
         <nav
           aria-label="Production data"

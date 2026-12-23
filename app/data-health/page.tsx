@@ -1,3 +1,4 @@
+import { ReferenceGuide } from '@/components/navigation/ReferenceLinks';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Metadata } from 'next';
@@ -171,6 +172,7 @@ export default function DataHealthPage() {
         </Link>
         .
       </p>
+      <ReferenceGuide section="data-health" />
     </Container>
   );
 }
