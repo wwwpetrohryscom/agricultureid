@@ -59,6 +59,11 @@ export default function CompareCalendarPage() {
       </PageIntro>
       <CropComparisonExplorer choices={comparisonCrops} />
       <p className="mt-4">
+        <SiteLink href="/global-harvest-availability-explorer" className={link}>
+          Find countries harvesting a crop on specific dates →
+        </SiteLink>
+      </p>
+      <p className="mt-4">
         <SiteLink href="/global-crop-seasonality-matrix" className={link}>
           Compare all countries by month in the seasonality matrix →
         </SiteLink>

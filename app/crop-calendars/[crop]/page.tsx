@@ -178,6 +178,12 @@ export default async function CropCalendarPage({ params }: Params) {
         >
           View {c.title.toLowerCase()} by month in the global matrix →
         </Link>
+        <Link
+          href={'/global-harvest-availability-explorer#crop=' + crop}
+          className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
+        >
+          Find countries harvesting {c.title.toLowerCase()} on specific dates →
+        </Link>
       </header>
 
       {conceptNames.length > 0 && (

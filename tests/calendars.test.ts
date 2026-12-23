@@ -197,6 +197,7 @@ describe('calendars — pages are per crop, not per crop×jurisdiction', () => {
       '/harvest-calendar-explorer',
       '/crop-season-comparison-explorer',
       '/global-crop-seasonality-matrix',
+      '/global-harvest-availability-explorer',
     ]);
     const routes = new Set(allRoutes().map((r) => r.path));
     for (const d of CAL_DOCS) expect(routes.has(d.route), d.id).toBe(true);

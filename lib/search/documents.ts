@@ -1,4 +1,9 @@
 import {
+  availabilityPath,
+  availabilityTitle,
+  availabilityDescription,
+} from '@/lib/calendars/availability';
+import {
   matrixPath,
   matrixTitle,
   matrixDescription,
@@ -829,6 +834,22 @@ export function buildSearchDocuments(): SearchDoc[] {
       'harvest calendar heatmap',
     ],
     summary: matrixDescription,
+    category: 'Crop calendar',
+    facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
+  });
+  docs.push({
+    id: 'global-harvest-availability-explorer',
+    type: 'crop-calendar',
+    route: availabilityPath,
+    title: availabilityTitle,
+    names: [
+      'harvest availability',
+      'where is this crop harvested',
+      'harvest by date',
+      'global harvest dates',
+      'harvest window finder',
+    ],
+    summary: availabilityDescription,
     category: 'Crop calendar',
     facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
   });

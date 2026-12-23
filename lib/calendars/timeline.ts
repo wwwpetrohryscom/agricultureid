@@ -56,7 +56,11 @@ function csvCell(value?: string) {
   );
 }
 
-export function seasonsCsv(crop: string, records: SeasonRow[]) {
+export function seasonsCsv(
+  crop: string,
+  records: SeasonRow[],
+  extra?: { headers: string[]; values: (index: number) => string[] },
+) {
   const dates = (w?: SeasonalWindow) => [
     w?.begin,
     w?.end,
@@ -82,8 +86,8 @@ export function seasonsCsv(crop: string, records: SeasonRow[]) {
     'Record',
   ];
   return [
-    headers,
-    ...records.map((r) => [
+    [...headers, ...(extra?.headers ?? [])],
+    ...records.map((r, i) => [
       r.crop ?? crop,
       r.country,
       r.code,
@@ -97,6 +101,7 @@ export function seasonsCsv(crop: string, records: SeasonRow[]) {
         (r.crop ?? crop) +
         '#' +
         r.id,
+      ...(extra?.values(i) ?? []),
     ]),
   ]
     .map((row) => row.map(csvCell).join(','))

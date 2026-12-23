@@ -1,3 +1,4 @@
+import { availabilityTopics } from './availability-topics';
 import { matrixTopics } from './matrix-topics';
 import { seasonTopics } from './season-topics';
 import { calendarTopics } from './calendar-topics';
@@ -9,6 +10,7 @@ export const researchGroups = [
   ...calendarTopics,
   ...seasonTopics,
   ...matrixTopics,
+  ...availabilityTopics,
   {
     paths: [
       '/countries/australia/regions',

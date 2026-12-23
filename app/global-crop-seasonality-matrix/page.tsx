@@ -69,6 +69,11 @@ export default function GlobalMatrixPage() {
           })),
         }}
       />
+      <p className="mt-4">
+        <SiteLink href="/global-harvest-availability-explorer" className={link}>
+          Find countries harvesting a crop on specific dates →
+        </SiteLink>
+      </p>
       <noscript>
         Interactive filtering requires JavaScript.{' '}
         <SiteLink href="/crop-calendars" className={link}>
