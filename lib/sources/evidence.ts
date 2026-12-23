@@ -15,6 +15,16 @@ import type { EvidenceTier, UrlSpecificity } from '@/types/sources';
  *          treatment claims.
  */
 export const EVIDENCE_TIER: Record<string, EvidenceTier> = {
+  'essex-wheat-panel': 2,
+  'akure-cassava-2020': 1,
+  'rice-parent-panicles': 1,
+  'sorghum-post-flowering-field': 1,
+  'texas-sorghum-parents': 1,
+  'cornell-open-corn': 2,
+  'ndsu-irrigated-beans-2012': 2,
+  'cotton-fibre-2008': 1,
+  'uc-grape-fruiting': 2,
+  'usda-thomcord-parents': 1,
   'adga-dhir-2025': 1,
   'browning-goat-does': 1,
   'marc-calf-2002': 2,
@@ -315,6 +325,16 @@ export const EVIDENCE_TIER: Record<string, EvidenceTier> = {
  * specific locators to individual claims.
  */
 export const URL_SPECIFICITY: Record<string, UrlSpecificity> = {
+  'essex-wheat-panel': 'document',
+  'akure-cassava-2020': 'document',
+  'rice-parent-panicles': 'document',
+  'sorghum-post-flowering-field': 'document',
+  'texas-sorghum-parents': 'document',
+  'cornell-open-corn': 'document',
+  'ndsu-irrigated-beans-2012': 'document',
+  'cotton-fibre-2008': 'document',
+  'uc-grape-fruiting': 'document',
+  'usda-thomcord-parents': 'document',
   'adga-dhir-2025': 'document',
   'browning-goat-does': 'document',
   'marc-calf-2002': 'document',

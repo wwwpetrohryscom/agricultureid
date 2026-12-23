@@ -1,4 +1,5 @@
 import { calendarStudies } from '@/lib/calendars/studies';
+import { CultivarReading } from '@/components/content/CultivarReading';
 import { CalendarStudy } from '@/components/calendars/CalendarStudy';
 import { PeerCalendars } from '@/components/calendars/CalendarLinks';
 import { SEASON_PROGRESS } from '@/lib/calendars/season-progress';
@@ -193,6 +194,7 @@ export default async function CropCalendarPage({ params }: Params) {
 
       <CalendarStudy crop={crop} entries={entries} />
       <PeerCalendars crop={crop} />
+      <CultivarReading crop={crop} />
       {groups.length > 1 && (
         <nav
           className="mt-8 scroll-mt-24"

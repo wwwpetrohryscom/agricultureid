@@ -1,4 +1,4 @@
-import { BreedStudyIndex } from '@/components/comparison/ProductivityTable';
+import { StudyIndex } from '@/components/comparison/ProductivityTable';
 import type { Metadata } from 'next';
 import { HubIndex } from '@/components/content/HubIndex';
 import { breedsSorted } from '@/lib/content/registry';
@@ -23,7 +23,7 @@ export default function BreedsPage() {
       path={PATH}
       description={DESCRIPTION}
       items={breedsSorted()}
-      aside={<BreedStudyIndex />}
+      aside={<StudyIndex family="breeds" />}
       note="Breed characteristics vary with strain, management, and environment. Conservation/risk status is date-specific and reported per source (e.g. FAO DAD-IS); it is not a fixed property of the breed."
     />
   );

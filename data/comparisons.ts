@@ -1,3 +1,4 @@
+import { cultivarComparisons } from '@/lib/comparison/cultivar-studies';
 import { productivityComparisons } from '@/lib/comparison/productivity';
 import type { ComparisonSeed } from '@/types/comparison';
 
@@ -324,6 +325,7 @@ export const COMPARISONS: ComparisonSeed[] = [
   },
 
   /* ----------------------------- Cultivars ------------------------------ */
+  ...cultivarComparisons,
   {
     slug: 'historic-bread-wheats',
     entityType: 'cultivar',

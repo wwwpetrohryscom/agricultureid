@@ -99,6 +99,20 @@ export const tme419: CultivarContent = {
   ],
   sections: [
     {
+      id: 'trial-records',
+      heading: 'Did TME 419 yield more when planted in May or June?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'In the Akure experiment, roots from the May 2015 planting yielded 32.16 t/ha and the June planting yielded 28.71 t/ha. A year later May returned 29.35 t/ha and June 31.02 t/ha. The direction changed between years.',
+        },
+        {
+          type: 'paragraph',
+          text: 'The dates describe planting windows in southwestern Nigeria. The authors found no significant variety-by-month interaction. Keep the year and harvest age with the field record before using a month average to estimate the roots available to a processor.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-dissemination',
       heading: 'Origin and dissemination',
       body: [
@@ -153,9 +167,14 @@ export const tme419: CultivarContent = {
     'CMD resistance is a provenanced, source-backed claim, not a guarantee of immunity; it can be affected by virus strains, disease pressure, and location.',
     'TME 419 is landrace-derived and disseminated by IITA; it is not presented as a deliberate cross, and no breeder cross is asserted.',
     'The specific national variety-release record in Nigeria is administered by national authorities and is not linked here.',
-    'No release year or yield figures are asserted, as they are not independently verified in this record; cyanogenic potential and processing steps are practice-specific.',
+    'The release year is unverified. Yield values refer only to the Akure experiment; cyanogenic potential and processing steps are practice-specific.',
   ],
   sourceReferences: [
+    {
+      sourceId: 'akure-cassava-2020',
+      citedFor:
+        'Odedina, Ajayi and Awoyemi, 2020. Table 3 on page 10 gives May and June planting results by year, plus tests of the variety and month effects. DOI 10.26855/ijfsa.2020.03.002.',
+    },
     {
       sourceId: 'iita',
       citedFor:
@@ -168,12 +187,12 @@ export const tme419: CultivarContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'TME 419 (cassava cultivar)',
     description:
-      'TME 419 is an IITA-disseminated improved cassava variety associated with cassava mosaic disease resistance and widely grown by farmers in Nigeria.',
+      'Compare TME 419 cassava root yields for May and June plantings in Akure, Nigeria. See why the two trial years support different numerical comparisons.',
     keywords: [
       'TME 419',
       'IITA cassava',

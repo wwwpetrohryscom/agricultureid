@@ -68,6 +68,20 @@ export const reidsYellowDent: CultivarContent = {
   ],
   sections: [
     {
+      id: 'trial-records',
+      heading: 'How much did the seed source matter in the trial table?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Cornell reports 92 bu/acre for Reid’s Yellow Dent from Shumway and 79 for the Borries entry in the later-maturing group. The figures share a 15.5% moisture basis. Grain at harvest measured 30.7% and 32.5% moisture respectively.',
+        },
+        {
+          type: 'paragraph',
+          text: 'The grain arrived at different moisture levels even though the published yields use the same reporting basis. A drying calculation should start with the actual intake moisture. Applying the harvest adjustment again to the published yield would count it twice.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -124,6 +138,11 @@ export const reidsYellowDent: CultivarContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'cornell-open-corn',
+      citedFor:
+        'Smith, Mt. Pleasant and Seiter, 2007. The seed-source list and printed pages 4–6 document plot methods, moisture adjustment and later-maturing entries in New York.',
+    },
+    {
       sourceId: 'usda-ars',
       citedFor:
         "History of Reid's Yellow Dent and its role in the maize genetic base",
@@ -135,12 +154,12 @@ export const reidsYellowDent: CultivarContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: "Reid's Yellow Dent (maize variety)",
     description:
-      "Reid's Yellow Dent is a historic open-pollinated dent maize from 19th-century Illinois that dominated the U.S. Corn Belt and seeded much later hybrid germplasm.",
+      'Compare Reid’s Yellow Dent maize by seed source in the New York trials. Separate moisture-adjusted grain yield from the moisture measured at harvest.',
     keywords: [
       "Reid's Yellow Dent",
       'open-pollinated maize',

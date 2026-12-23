@@ -51,6 +51,20 @@ export const pintoBean: CultivarContent = {
   ],
   sections: [
     {
+      id: 'trial-records',
+      heading: 'How much did Lariat pinto seed weigh in the trial?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'North Dakota State University reported 42.5 g per 100 seeds and 1,070 seeds per pound for Lariat in the 2012 irrigated trial at Carrington. Maverick, another pinto entry, had 1,387 seeds per pound. A bag of the same weight would contain more Maverick seeds.',
+        },
+        {
+          type: 'paragraph',
+          text: 'For a cost comparison, divide the price per pound by the lot’s seed count per pound and multiply by a common count such as 1,000. Keep germination and stand establishment separate from the purchase calculation.',
+        },
+      ],
+    },
+    {
       id: 'a-market-class-not-a-cultivar',
       heading: 'A market class, not a single cultivar',
       body: [
@@ -117,6 +131,11 @@ export const pintoBean: CultivarContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'ndsu-irrigated-beans-2012',
+      citedFor:
+        'Carrington Research Extension Center, irrigated trial. Individual entries give seeds per pound, mass per 100 seeds, days to physiological maturity and 2012 seed yield.',
+    },
+    {
       sourceId: 'usda-grin',
       citedFor:
         'Common bean (Phaseolus vulgaris) germplasm and market-class documentation',
@@ -132,12 +151,12 @@ export const pintoBean: CultivarContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Pinto (common bean market class)',
     description:
-      'Pinto is a common bean market class with mottled beige-and-brown seed from the Mesoamerican gene pool, encompassing many individually named cultivars.',
+      'Read Lariat and Maverick pinto bean seed counts from the Carrington trial and see how to compare two lots on an equal number of seeds.',
     keywords: [
       'pinto bean',
       'common bean market class',

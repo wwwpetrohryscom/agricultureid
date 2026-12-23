@@ -72,6 +72,20 @@ export const btx623Sorghum: CultivarContent = {
   ],
   sections: [
     {
+      id: 'trial-records',
+      heading: 'How much earlier did BTx623 flower than BTx642?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'A Texas release report lists 64 days to anthesis for BTx623 at Lubbock and 78 at Corpus Christi. BTx642 took 71 and 80 days respectively. The difference between lines narrowed from seven days to two at the second site.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Plant height followed another pattern. BTx623 measured 101.6 cm at Lubbock and 106.7 cm at Corpus Christi. Keep the location attached to each pair of measurements and distinguish the parental line from hybrids that use it.',
+        },
+      ],
+    },
+    {
       id: 'background-and-development',
       heading: 'Background and development',
       body: [
@@ -114,6 +128,11 @@ export const btx623Sorghum: CultivarContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'texas-sorghum-parents',
+      citedFor:
+        'Rosenow and colleagues, International Sorghum and Millets Newsletter 43, 2002. Pages 24–27 describe B35 and its development. Table 3 on printed page 27 separates Lubbock from Corpus Christi.',
+    },
+    {
       sourceId: 'usda-grin',
       citedFor: 'Maintenance of BTx623 as a public sorghum inbred accession',
     },
@@ -124,12 +143,12 @@ export const btx623Sorghum: CultivarContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'BTx623 (sorghum inbred line)',
     description:
-      'BTx623 is a public grain sorghum inbred maintainer line (Texas A&M, 1977) derived from BTx3197 × SC170 and the source of the 2009 sorghum reference genome.',
+      'Read BTx623 sorghum flowering times and plant heights at Lubbock and Corpus Christi. Compare the parent line with BTx642, also known as B35.',
     keywords: [
       'BTx623',
       'sorghum inbred',

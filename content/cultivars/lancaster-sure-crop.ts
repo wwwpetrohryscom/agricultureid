@@ -68,6 +68,20 @@ export const lancasterSureCrop: CultivarContent = {
   ],
   sections: [
     {
+      id: 'trial-records',
+      heading: 'Why are there two Lancaster entries in the New York catalog?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'The Cornell catalog identifies Lancaster Sure Crop from Shumway and Lancaster Surecrop from Green Haven separately. In the later-maturing group, the entries recorded 71 and 43 bu/acre respectively. Harvest moisture was 32.7% and 33.3%.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Keep the supplier and original spelling in the source record. The catalog pools different numbers of environments and reports considerable yield variation. The two values describe the submitted populations, with no basis for attributing the entire difference to the supplier.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -120,6 +134,11 @@ export const lancasterSureCrop: CultivarContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'cornell-open-corn',
+      citedFor:
+        'Smith, Mt. Pleasant and Seiter, 2007. The seed-source list and printed pages 4–6 document plot methods, moisture adjustment and later-maturing entries in New York.',
+    },
+    {
       sourceId: 'usda-ars',
       citedFor:
         'History of Lancaster Sure Crop and the Lancaster heterotic pool',
@@ -131,12 +150,12 @@ export const lancasterSureCrop: CultivarContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Lancaster Sure Crop (maize variety)',
     description:
-      'Lancaster Sure Crop is a heritage open-pollinated dent maize from Lancaster County, Pennsylvania, and namesake of the Lancaster maize heterotic group.',
+      'Compare two Lancaster Sure Crop maize entries in the New York catalog. See how seed source, spelling and harvest moisture affect an open-pollinated record.',
     keywords: [
       'Lancaster Sure Crop',
       'open-pollinated maize',

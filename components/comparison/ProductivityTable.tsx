@@ -1,10 +1,11 @@
+import type { ComparisonStudy } from '@/lib/comparison/study';
+import {
+  cultivarStudies,
+  cropArticles,
+} from '@/lib/comparison/cultivar-studies';
 import { SiteLink } from '@/components/navigation/SiteLink';
 import { ExternalLink } from '@/components/ui/ExternalLink';
-import {
-  breedStudies,
-  livestockArticles,
-  type BreedStudy,
-} from '@/lib/comparison/productivity';
+import { breedStudies, livestockArticles } from '@/lib/comparison/productivity';
 import { requireSource } from '@/lib/sources/registry';
 
 const link =
@@ -12,21 +13,44 @@ const link =
 const panel = 'mt-7 rounded-card border border-ink-200 bg-[#FAFAF7] p-4 sm:p-6';
 const heading = 'font-serif text-2xl font-bold text-forest-950';
 
-export function BreedStudyIndex() {
+const sections = {
+  breeds: {
+    studies: breedStudies,
+    articles: livestockArticles,
+    desk: 'livestock',
+    heading: 'Compare breed productivity',
+    label: 'Breed',
+    caption: 'Breed productivity records',
+    description:
+      'Choose a production question. Each comparison includes the population, units, source and a downloadable table.',
+    more: 'Livestock analysis in the Journal',
+  },
+  cultivars: {
+    studies: cultivarStudies,
+    articles: cropArticles,
+    desk: 'crops',
+    heading: 'Compare crop varieties',
+    label: 'Entry',
+    caption: 'Cultivar comparison records',
+    description:
+      'Explore trials and product characteristics. Each table identifies the entries, measurement basis, sources and limitations. Download the data as CSV.',
+    more: 'Crop analysis in the Journal',
+  },
+};
+type Family = keyof typeof sections;
+export function StudyIndex({ family }: { family: Family }) {
+  const group = sections[family];
   return (
     <section className={panel} aria-labelledby="productivity">
       <h2 id="productivity" className={heading}>
-        Compare breed productivity
+        {group.heading}
       </h2>
-      <p className="mt-2 text-sm leading-6 text-ink-700">
-        Choose a production question. Each comparison includes the population,
-        units, source and a downloadable table.
-      </p>
+      <p className="mt-2 text-sm leading-6 text-ink-700">{group.description}</p>
       <ul className="my-4 grid gap-2 sm:grid-cols-2">
-        {Object.entries(breedStudies).map(([slug, study]) => (
+        {Object.entries(group.studies).map(([slug, study]) => (
           <li key={slug}>
             <SiteLink
-              href={'/compare/breeds/' + slug}
+              href={'/compare/' + family + '/' + slug}
               className="block h-full rounded-lg border border-ink-200 bg-white p-3 hover:border-olive-500"
             >
               <span className={link}>{study.title}</span>
@@ -37,19 +61,19 @@ export function BreedStudyIndex() {
           </li>
         ))}
       </ul>
-      <SiteLink className={link} href="/journal/livestock">
-        Livestock analysis in the Journal
+      <SiteLink className={link} href={'/journal/' + group.desk}>
+        {group.more}
       </SiteLink>
     </section>
   );
 }
 
-function download(study: BreedStudy) {
+function download(study: ComparisonStudy, label: string) {
   const source = study.sources
     .map((s) => requireSource(s.sourceId).url)
     .join(' | ');
   const csv = [
-    ['Breed', ...study.columns, 'Basis', 'Limitations', 'Sources'],
+    [label, ...study.columns, 'Basis', 'Limitations', 'Sources'],
     ...study.rows.map((row) => [
       row.name,
       ...row.values,
@@ -69,8 +93,15 @@ function download(study: BreedStudy) {
   );
 }
 
-export function ProductivityTable({ slug }: { slug: string }) {
-  const study = breedStudies[slug];
+export function ProductivityTable({
+  slug,
+  family = 'breeds',
+}: {
+  slug: string;
+  family?: Family;
+}) {
+  const group = sections[family];
+  const study = group.studies[slug];
   if (!study) return null;
   return (
     <section
@@ -82,7 +113,7 @@ export function ProductivityTable({ slug }: { slug: string }) {
       </h2>
       <div
         role="region"
-        aria-label="Breed productivity records"
+        aria-label={group.caption}
         tabIndex={0}
         className="overflow-x-auto rounded-lg border border-ink-200 bg-white"
       >
@@ -91,7 +122,7 @@ export function ProductivityTable({ slug }: { slug: string }) {
           <thead className="sr-only bg-forest-900 text-white md:not-sr-only">
             <tr>
               <th className="p-3 text-left" scope="col">
-                Breed
+                {group.label}
               </th>
               {study.columns.map((col) => (
                 <th className="min-w-24 p-3" scope="col" key={col}>
@@ -107,7 +138,7 @@ export function ProductivityTable({ slug }: { slug: string }) {
                   className="mb-1 block bg-ink-50 p-3 text-left md:table-cell md:bg-white"
                   scope="row"
                 >
-                  <SiteLink className={link} href={'/breeds/' + row.id}>
+                  <SiteLink className={link} href={'/' + family + '/' + row.id}>
                     {row.name}
                   </SiteLink>
                 </th>
@@ -147,7 +178,7 @@ export function ProductivityTable({ slug }: { slug: string }) {
           })}
         </ul>
         <a
-          href={download(study)}
+          href={download(study, group.label)}
           download={slug + '.csv'}
           className="inline-block rounded-lg bg-forest-900 px-4 py-2 font-semibold text-white hover:bg-forest-800"
         >
@@ -157,17 +188,24 @@ export function ProductivityTable({ slug }: { slug: string }) {
       <p className="max-w-prose leading-7">{study.read}</p>
       <p className="text-sm leading-6">
         Journal ·{' '}
-        <SiteLink href={'/journal/livestock/' + study.journal} className={link}>
-          {livestockArticles[study.journal]}
+        <SiteLink
+          href={'/journal/' + group.desk + '/' + study.journal}
+          className={link}
+        >
+          {group.articles[study.journal]}
         </SiteLink>
       </p>
       <h3 className="border-t border-ink-200 pt-3 font-semibold">
         Next comparison
       </h3>
-      {Object.entries(breedStudies)
+      {Object.entries(group.studies)
         .filter(([id, s]) => id !== slug && s.journal === study.journal)
         .map(([id, s]) => (
-          <SiteLink key={id} href={'/compare/breeds/' + id} className={link}>
+          <SiteLink
+            key={id}
+            href={'/compare/' + family + '/' + id}
+            className={link}
+          >
             {s.title}
           </SiteLink>
         ))}

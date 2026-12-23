@@ -432,6 +432,13 @@ export function ComparisonInsights({
     default:
       if (resolved.comparison.entityType === 'country')
         return <Yields {...resolved} />;
+      if (resolved.comparison.entityType === 'cultivar')
+        return (
+          <ProductivityTable
+            slug={resolved.comparison.slug}
+            family="cultivars"
+          />
+        );
       if (resolved.comparison.entityType === 'breed')
         return <ProductivityTable slug={resolved.comparison.slug} />;
       return <HarvestStudy slug={resolved.comparison.slug} />;

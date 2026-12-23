@@ -99,6 +99,20 @@ export const tms30572: CultivarContent = {
   ],
   sections: [
     {
+      id: 'trial-records',
+      heading: 'How close were TMS 30572 and TME 419 at Akure?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'In June 2016 plantings, TMS 30572 yielded 31.12 tonnes of roots per hectare and TME 419 yielded 31.02. In May 2015 the same two entries had been 6.91 t/ha apart. Each pair shares a significance letter within the relevant column of table 3.',
+        },
+        {
+          type: 'paragraph',
+          text: 'A processor buying for starch needs a measure of recoverable solids as well as root tonnage. Preserve the field lot identity through weighing and sampling. The Akure root-yield table alone cannot determine finished starch output.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-breeding',
       heading: 'Origin and breeding',
       body: [
@@ -152,10 +166,15 @@ export const tms30572: CultivarContent = {
   limitations: [
     'CMD resistance is a provenanced, source-backed claim, not a guarantee of immunity; it can be affected by virus strains, disease pressure, and location, and may erode over time.',
     'The specific national variety-release record in Nigeria is administered by national authorities and is not linked here; this record names IITA as the breeding institution.',
-    'No release year or yield figures are asserted, as they are not independently verified in this record.',
+    'The release year is unverified. Yield values refer only to the Akure experiment.',
     'Cyanogenic potential and required processing steps are variety- and practice-specific and are not detailed here.',
   ],
   sourceReferences: [
+    {
+      sourceId: 'akure-cassava-2020',
+      citedFor:
+        'Odedina, Ajayi and Awoyemi, 2020. Table 3 on page 10 gives May and June planting results by year, plus tests of the variety and month effects. DOI 10.26855/ijfsa.2020.03.002.',
+    },
     {
       sourceId: 'iita',
       citedFor:
@@ -168,12 +187,12 @@ export const tms30572: CultivarContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'TMS 30572 (cassava cultivar)',
     description:
-      'TMS 30572 is an IITA-bred improved cassava variety, selected for cassava mosaic disease resistance and widely disseminated in Nigeria and West Africa.',
+      'Read TMS 30572 cassava trial results from Akure alongside TME 419. Compare root tonnage by planting month and distinguish it from finished starch output.',
     keywords: [
       'TMS 30572',
       'IITA cassava',

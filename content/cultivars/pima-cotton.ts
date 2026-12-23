@@ -58,6 +58,20 @@ export const pimaCotton: CultivarContent = {
   ],
   sections: [
     {
+      id: 'trial-records',
+      heading: 'How far apart were the Pima and Acala length ranges?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Pima samples in the Israeli fibre study had an upper length of 1.30–1.35 inches. The Acala range ended at 1.16 inches. The gap between those nearest endpoints was 0.14 inches, or about 3.6 mm.',
+        },
+        {
+          type: 'paragraph',
+          text: 'The Pima strength interval was 30–33 g/tex. A spinner comparing offers would need actual lot values and test methods. Neither the distribution within that range nor a price premium can be recovered from the endpoints.',
+        },
+      ],
+    },
+    {
       id: 'a-type-not-a-single-cultivar',
       heading: 'A type, not a single cultivar',
       body: [
@@ -112,6 +126,11 @@ export const pimaCotton: CultivarContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'cotton-fibre-2008',
+      citedFor:
+        'Ioelovich and Leykin, 2008. Table 1 compares upper length, length uniformity and tensile strength for Israeli cotton samples grouped by type.',
+    },
+    {
       sourceId: 'usda-ars',
       citedFor:
         'USDA development of American Pima and extra-long-staple cotton research',
@@ -122,12 +141,12 @@ export const pimaCotton: CultivarContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Pima (extra-long-staple cotton type)',
     description:
-      'Pima (American Pima) is an extra-long-staple cotton type of Gossypium barbadense, developed by USDA and grown in the U.S. Southwest for fine, strong fiber.',
+      'Check Pima cotton fibre length and tensile strength in a published sample study. Compare the closest Acala and Pima endpoints in inches and millimetres.',
     keywords: [
       'Pima cotton',
       'American Pima',

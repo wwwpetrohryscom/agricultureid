@@ -388,6 +388,38 @@ export function buildSearchDocuments(): SearchDoc[] {
       'small grains growing conditions',
       'winter cereals soil pH',
     ],
+    'maris-huntsman-cadenza': [
+      'Maris Huntsman vs Cadenza',
+      'wheat dry wet yields',
+    ],
+    'tme-419-tms-30572': [
+      'TME419 vs TMS30572',
+      'cassava root yield by planting month',
+    ],
+    'swarna-ir64-pusa-basmati': [
+      'Swarna vs IR64',
+      'Pusa Basmati 1 filled grains per panicle',
+    ],
+    'btx623-btx642-sorghum': [
+      'B35 sorghum',
+      'BTx623 vs BTx642 days to flowering',
+    ],
+    'reids-yellow-dent-lancaster': [
+      "Reid's Yellow Dent vs Lancaster Sure Crop",
+      'open pollinated maize yields',
+    ],
+    'navy-pinto-kidney-seed-size': [
+      'bean seeds per pound',
+      'HMS Medalist Lariat Majesty',
+    ],
+    'acala-pima-fibre': [
+      'Acala vs Pima cotton fiber length',
+      'cotton fibre strength',
+    ],
+    'concord-thompson-seedless': [
+      'Concord vs Thompson Seedless',
+      'grape pruning group',
+    ],
     'shorthorn-jersey-milk-solids': [
       'Dairy Shorthorn milk yield',
       'milk fat and protein per lactation',

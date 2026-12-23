@@ -66,6 +66,20 @@ export const thompsonSeedless: CultivarContent = {
   ],
   sections: [
     {
+      id: 'trial-records',
+      heading: 'How should a Thompson Seedless harvest be counted?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'The same variety can enter a fresh market or a drying operation. For fresh grapes, record packed bunch weight and rejects. For raisins, record incoming fruit and finished weight at an agreed moisture content. Express each result per tonne received.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Thompson Seedless and Concord share a cane-pruning group in UC guidance. That common feature tells a buyer little about packout or drying recovery. USDA identifies Thompson Seedless as the milder-flavoured parent of the separate cultivar Thomcord.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-names',
       heading: 'Origin and names',
       body: [
@@ -132,6 +146,16 @@ export const thompsonSeedless: CultivarContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'uc-grape-fruiting',
+      citedFor:
+        'The pruning discussion places both varieties in the cane-pruned group and describes the position of fruitful buds.',
+    },
+    {
+      sourceId: 'usda-thomcord-parents',
+      citedFor:
+        'The 2006 report on Thomcord identifies the parents and describes their contrasting fruit characteristics.',
+    },
+    {
       sourceId: 'usda-grin',
       citedFor: 'Cultivar/germplasm records and taxonomy for Vitis vinifera',
     },
@@ -143,12 +167,12 @@ export const thompsonSeedless: CultivarContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Thompson Seedless (grape cultivar)',
     description:
-      'Thompson Seedless (Sultana / Sultanina): a seedless grape for raisins, table use, and juice grown in hot irrigated regions — origin, names, and cultivation.',
+      'Explore Thompson Seedless, also called Sultana, and compare fresh grape packout with raisin recovery. See how Concord and Thomcord relate to the variety.',
     keywords: [
       'Thompson Seedless',
       'Sultana',

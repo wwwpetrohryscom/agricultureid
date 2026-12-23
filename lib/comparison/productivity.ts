@@ -1,19 +1,7 @@
+import type { ComparisonStudy } from './study';
 import type { ComparisonSeed } from '@/types/comparison';
 
 export const PRODUCTIVITY_REVIEWED = '2026-12-23';
-
-export interface BreedStudy {
-  title: string;
-  question: string;
-  answer: string;
-  method: string;
-  limit: string;
-  read: string;
-  columns: string[];
-  rows: { id: string; name: string; values: (string | number)[] }[];
-  sources: { sourceId: string; citedFor: string }[];
-  journal: string;
-}
 
 export const livestockArticles: Record<string, string> = {
   'milk-volume-and-component-yield':
@@ -27,7 +15,7 @@ export const livestockArticles: Record<string, string> = {
 
 // Keep the source precision, including trailing zeros and approximate ranges.
 // Each study is independent. Data columns and units are local to its source.
-export const breedStudies: Record<string, BreedStudy> = {
+export const breedStudies: Record<string, ComparisonStudy> = {
   'shorthorn-jersey-milk-solids': {
     title: 'Milking Shorthorn vs Jersey vs Brown Swiss',
     question: 'Which breed produced more fat and protein per lactation?',

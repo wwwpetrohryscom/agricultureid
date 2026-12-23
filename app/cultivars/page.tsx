@@ -1,3 +1,4 @@
+import { StudyIndex } from '@/components/comparison/ProductivityTable';
 import type { Metadata } from 'next';
 import { HubIndex } from '@/components/content/HubIndex';
 import { cultivarsSorted } from '@/lib/content/registry';
@@ -11,7 +12,7 @@ const DESCRIPTION =
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
   description:
-    'Structured cultivar and variety records — parent species, origin, breeding type, registry status, adaptation, and documented traits, each sourced.',
+    'Explore crop cultivars, historic varieties, inbred lines and market classes. Compare field trials, seed size, fibre quality and flowering with cited data.',
   path: PATH,
 });
 
@@ -22,6 +23,7 @@ export default function CultivarsPage() {
       path={PATH}
       description={DESCRIPTION}
       items={cultivarsSorted()}
+      aside={<StudyIndex family="cultivars" />}
       note="Registry listing or variety protection is jurisdiction- and date-specific, and does not by itself indicate current commercial availability, universal cultivation approval, or a recommendation. Trait and adaptation notes are region-specific."
     />
   );

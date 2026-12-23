@@ -7,6 +7,7 @@ import { bintje } from './bintje';
 import { braeburn } from './braeburn';
 import { bramleysSeedling } from './bramleys-seedling';
 import { brandywine } from './brandywine';
+import { btx642Sorghum } from './btx642-sorghum';
 import { btx623Sorghum } from './btx623-sorghum';
 import { cabernetSauvignon } from './cabernet-sauvignon';
 import { cadenzaWheat } from './cadenza-wheat';
@@ -87,6 +88,7 @@ export const cultivars: CultivarContent[] = [
   bramleysSeedling,
   brandywine,
   btx623Sorghum,
+  btx642Sorghum,
   cabernetSauvignon,
   cadenzaWheat,
   carmelAlmond,

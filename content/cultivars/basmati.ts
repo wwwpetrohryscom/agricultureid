@@ -43,6 +43,20 @@ export const basmati: CultivarContent = {
   ],
   sections: [
     {
+      id: 'trial-records',
+      heading: 'Which Basmati rice does the field table describe?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'The entry labelled Pusa Basmati 1 in an Indian rice study averaged 137.5 filled grains per panicle, with 89.0% spikelet fertility. The authors also list Pusa Basmati 1121 as a separate parent. A data file that shortened both labels to Basmati would merge distinct entries.',
+        },
+        {
+          type: 'paragraph',
+          text: 'For an agronomic comparison, preserve the complete variety name and the trial site. For a lot sold by grain quality, keep the buyer’s length, aroma and cooking assessments in separate fields. A filled-grain count cannot establish those qualities.',
+        },
+      ],
+    },
+    {
       id: 'a-group-not-a-single-cultivar',
       heading: 'A group, not a single cultivar',
       body: [
@@ -151,6 +165,11 @@ export const basmati: CultivarContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'rice-parent-panicles',
+      citedFor:
+        'Singh and colleagues, 2018. Table 1, original parent rows only. Columns PT, TG, FG and SF describe productive tillers, total and filled grains and spikelet fertility.',
+    },
+    {
       sourceId: 'irri',
       citedFor:
         'Aromatic rice classification and grain-quality characterization',
@@ -163,12 +182,12 @@ export const basmati: CultivarContent = {
     { sourceId: 'gbif', citedFor: 'Species classification (Oryza sativa)' },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Basmati (aromatic rice group)',
     description:
-      'Basmati, a group of aromatic long-grain rices from the Indian subcontinent, not a single cultivar: traditional and improved varieties, and GI protection.',
+      'Distinguish Basmati as a rice group from Pusa Basmati 1 and Pusa Basmati 1121. Read filled grain counts for a named parent without generalizing to all Basmati.',
     keywords: [
       'basmati',
       'aromatic rice',

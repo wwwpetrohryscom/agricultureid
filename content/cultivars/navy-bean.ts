@@ -56,6 +56,20 @@ export const navyBean: CultivarContent = {
   ],
   sections: [
     {
+      id: 'trial-records',
+      heading: 'How many navy bean seeds were there per pound?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'At Carrington in 2012, the irrigated HMS Medalist navy entry recorded 2,301 seeds per pound and 19.7 g per 100 seeds. Another navy entry, Avalanche, had 2,030 seeds per pound. The market class alone leaves the seed count uncertain.',
+        },
+        {
+          type: 'paragraph',
+          text: 'For an illustrative order of 100,000 seeds, divide by the measured count per pound. The two lots would require about 43.5 and 49.3 lb respectively. A purchase based on a current seed tag should use the lot’s own count and test date.',
+        },
+      ],
+    },
+    {
       id: 'a-market-class-not-a-cultivar',
       heading: 'A market class, not a single cultivar',
       body: [
@@ -122,6 +136,11 @@ export const navyBean: CultivarContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'ndsu-irrigated-beans-2012',
+      citedFor:
+        'Carrington Research Extension Center, irrigated trial. Individual entries give seeds per pound, mass per 100 seeds, days to physiological maturity and 2012 seed yield.',
+    },
+    {
       sourceId: 'usda-grin',
       citedFor:
         'Common bean (Phaseolus vulgaris) germplasm and market-class documentation',
@@ -136,12 +155,12 @@ export const navyBean: CultivarContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Navy bean (common bean market class)',
     description:
-      'Navy (pea) bean is a small white common bean market class of the Mesoamerican gene pool, used for canning and baked beans; the class spans many cultivars.',
+      'Compare HMS Medalist and Avalanche navy bean seed counts from Carrington and calculate the weight of an equal number of seeds for each entry.',
     keywords: [
       'navy bean',
       'pea bean',

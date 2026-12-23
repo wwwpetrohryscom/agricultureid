@@ -1,3 +1,4 @@
+import { CultivarReading } from './CultivarReading';
 import { BreedReading } from './BreedReading';
 import { RelatedComparisons } from '@/components/comparison/RelatedComparisons';
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs';
@@ -195,6 +196,9 @@ export function ContentArticle({ item }: { item: AnyContent }) {
               nothing is prefilled, so context cannot change the maths. */}
           <RelatedTools contentType={item.contentType} />
           {item.contentType === 'breed' && <BreedReading slug={item.slug} />}
+          {item.contentType === 'cultivar' && (
+            <CultivarReading crop={item.parentCrop.slug} current={item.slug} />
+          )}
           <RelatedComparisons type={item.contentType} entityId={item.slug} />
 
           <RelationPanels item={item} />

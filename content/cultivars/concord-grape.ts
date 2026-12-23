@@ -74,6 +74,20 @@ export const concordGrape: CultivarContent = {
   ],
   sections: [
     {
+      id: 'trial-records',
+      heading: 'What does Concord share with Thompson Seedless?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'University of California guidance lists both among cane-pruned grapes, where fruitful buds commonly lie farther along the cane. USDA also identifies the pair as parents of Thomcord. The three names represent distinct cultivars with different fruit characteristics.',
+        },
+        {
+          type: 'paragraph',
+          text: 'For Concord intended for juice, record both accepted grape weight and usable juice from the same lot. A higher field weight need not give more saleable juice if rejected berries or extraction losses differ. Keep colour and flavour assessments separate from juice recovery.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-species',
       heading: 'Origin and species',
       body: [
@@ -141,6 +155,16 @@ export const concordGrape: CultivarContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'uc-grape-fruiting',
+      citedFor:
+        'The pruning discussion places both varieties in the cane-pruned group and describes the position of fruitful buds.',
+    },
+    {
+      sourceId: 'usda-thomcord-parents',
+      citedFor:
+        'The 2006 report on Thomcord identifies the parents and describes their contrasting fruit characteristics.',
+    },
+    {
       sourceId: 'usda-grin',
       citedFor: 'Cultivar/germplasm records and taxonomy for Vitis labrusca',
     },
@@ -155,12 +179,12 @@ export const concordGrape: CultivarContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Concord (grape cultivar)',
     description:
-      'Concord: a cold-hardy American Vitis labrusca grape from Massachusetts, used for juice, jelly, and table grapes — origin, species, and growing traits.',
+      'Compare Concord and Thompson Seedless grape fruiting habits, identify the parents of Thomcord and distinguish field yield from usable juice recovery.',
     keywords: [
       'Concord grape',
       'Vitis labrusca',

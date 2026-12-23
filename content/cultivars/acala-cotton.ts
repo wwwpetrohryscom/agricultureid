@@ -66,6 +66,20 @@ export const acalaCotton: CultivarContent = {
   ],
   sections: [
     {
+      id: 'trial-records',
+      heading: 'Which fibre measurements describe the Acala samples?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'In a 2008 study of Israeli cotton, the Acala group had upper fibre lengths of 1.05–1.16 inches, length uniformity of 80–82% and tensile strength of 24–28 g/tex. The study treats hybrid and coloured cotton as separate groups.',
+        },
+        {
+          type: 'paragraph',
+          text: 'For a lot comparison, keep the length measurement and its method together. A range of lengths cannot substitute for uniformity. Match the buyer’s required test and units before interpreting how much material fits a specification.',
+        },
+      ],
+    },
+    {
       id: 'a-type-not-a-single-cultivar',
       heading: 'A type, not a single cultivar',
       body: [
@@ -120,6 +134,11 @@ export const acalaCotton: CultivarContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'cotton-fibre-2008',
+      citedFor:
+        'Ioelovich and Leykin, 2008. Table 1 compares upper length, length uniformity and tensile strength for Israeli cotton samples grouped by type.',
+    },
+    {
       sourceId: 'usda-ars',
       citedFor:
         'Cotton research and the history of U.S. cotton germplasm and types',
@@ -130,12 +149,12 @@ export const acalaCotton: CultivarContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Acala (upland cotton type)',
     description:
-      'Acala is a group of upland (Gossypium hirsutum) cottons known for stronger, longer staple — historically the standard fiber type of California cotton.',
+      'Explore Acala upland cotton and compare upper fibre length, uniformity and tensile strength with Pima using measured ranges from an Israeli sample study.',
     keywords: [
       'Acala cotton',
       'upland cotton',

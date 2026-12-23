@@ -49,6 +49,20 @@ export const marisHuntsman: CultivarContent = {
   ],
   sections: [
     {
+      id: 'trial-records',
+      heading: 'How did Maris Huntsman yield under two water treatments?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Table 2.3 of an Essex wheat thesis lists Maris Huntsman at 11.8 t/ha in the wet treatment and 6.9 t/ha in the dry treatment in 2009. The dry value was 4.9 t/ha lower. As a share of the wet figure the difference was 41.5%.',
+        },
+        {
+          type: 'paragraph',
+          text: 'The same table lists 11.9 t/ha for 2008. Using that as the baseline for the 2009 dry treatment would mix year and water effects. Keep the two 2009 columns together when comparing Maris Huntsman with Cadenza.',
+        },
+      ],
+    },
+    {
       id: 'history-and-development',
       heading: 'History and development',
       body: [
@@ -88,7 +102,7 @@ export const marisHuntsman: CultivarContent = {
         {
           type: 'callout',
           tone: 'note',
-          text: 'This page summarizes documented history and classification. It does not restate the disease-resistance or yield characteristics attributed to the variety in its era, and it makes no agronomic-performance claims.',
+          text: 'The Essex compilation provides a historical comparison under defined water treatments. Its values cannot predict performance under present-day growing conditions.',
         },
       ],
     },
@@ -107,6 +121,11 @@ export const marisHuntsman: CultivarContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'essex-wheat-panel',
+      citedFor:
+        'Joanna C. Scales, 2015. Table 2.3 compiles ERYCC panel yields from Ober et al. and Clarke et al. The 2009 columns separate wet and dry treatments.',
+    },
+    {
       sourceId: 'ahdb',
       citedFor: 'United Kingdom winter wheat variety and agronomy context',
     },
@@ -116,12 +135,12 @@ export const marisHuntsman: CultivarContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Maris Huntsman (winter wheat cultivar)',
     description:
-      'Maris Huntsman, a British winter bread wheat introduced in 1972 by the Plant Breeding Institute, Cambridge, and widely grown across the UK in the 1970s.',
+      'See how Maris Huntsman winter wheat performed in wet and dry treatments in 2009. Compare historical grain yields with Cadenza on the same basis.',
     keywords: [
       'Maris Huntsman wheat',
       'winter wheat cultivar',

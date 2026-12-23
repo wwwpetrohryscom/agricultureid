@@ -54,6 +54,20 @@ export const redKidneyBean: CultivarContent = {
   ],
   sections: [
     {
+      id: 'trial-records',
+      heading: 'How does a dark red kidney entry compare with navy seed?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Majesty, a dark red kidney bean in the 2012 Carrington trial, recorded 674 seeds per pound. HMS Medalist navy had 2,301. Equal seed counts would therefore weigh about 3.4 times as much for Majesty as for HMS Medalist.',
+        },
+        {
+          type: 'paragraph',
+          text: 'The Majesty entry also recorded 67.4 g per 100 seeds. Keep the dark red designation and cultivar name beside the measurement. Substituting a light red kidney lot would require a fresh seed count and a separate row.',
+        },
+      ],
+    },
+    {
       id: 'a-market-class-not-a-cultivar',
       heading: 'A market class, not a single cultivar',
       body: [
@@ -120,6 +134,11 @@ export const redKidneyBean: CultivarContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'ndsu-irrigated-beans-2012',
+      citedFor:
+        'Carrington Research Extension Center, irrigated trial. Individual entries give seeds per pound, mass per 100 seeds, days to physiological maturity and 2012 seed yield.',
+    },
+    {
       sourceId: 'usda-grin',
       citedFor:
         'Common bean (Phaseolus vulgaris) germplasm and market-class documentation',
@@ -135,12 +154,12 @@ export const redKidneyBean: CultivarContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Red kidney (common bean market class)',
     description:
-      'Red kidney is a common bean market class: large, kidney-shaped red seed from the Andean gene pool, spanning dark and light red types and many cultivars.',
+      'Compare Majesty dark red kidney beans with navy and pinto entries from an irrigated trial. Check seed mass, count per pound and the meaning of market class.',
     keywords: [
       'red kidney bean',
       'common bean market class',

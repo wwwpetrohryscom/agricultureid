@@ -35,6 +35,20 @@ export const swarnaRice: CultivarContent = {
   ],
   sections: [
     {
+      id: 'trial-records',
+      heading: 'How many filled grains did a Swarna panicle carry?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Singh and colleagues report an adjusted mean of 174.5 filled grains out of 197.9 total grains per panicle for the original Swarna parent. Spikelet fertility was 88.2%. In the same table, IR64 had a smaller count of filled grains and a higher fertility percentage.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Use the original Swarna row for this comparison. Rows with an added designation describe other research entries. A panicle count still leaves two important measurements open for a field estimate, the number of panicles per unit area and the weight per grain.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-breeding-history',
       heading: 'Origin and breeding history',
       body: [
@@ -159,6 +173,11 @@ export const swarnaRice: CultivarContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'rice-parent-panicles',
+      citedFor:
+        'Singh and colleagues, 2018. Table 1, original parent rows only. Columns PT, TG, FG and SF describe productive tillers, total and filled grains and spikelet fertility.',
+    },
+    {
       sourceId: 'icar',
       citedFor:
         'Swarna (MTU 7029) origin at Maruteru, parentage, and release/notification in India',
@@ -171,12 +190,12 @@ export const swarnaRice: CultivarContent = {
     { sourceId: 'gbif', citedFor: 'Species classification (Oryza sativa)' },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Swarna / MTU 7029 (rice cultivar)',
     description:
-      'Swarna (MTU 7029), a long-duration semi-dwarf indica rice from Maruteru, India: origin, parentage, lowland adaptation, and the Swarna-Sub1 line.',
+      'Check Swarna rice against IR64 and Pusa Basmati 1 using filled grains per panicle and spikelet fertility from the original parents in a published rice study.',
     keywords: [
       'Swarna',
       'MTU 7029',

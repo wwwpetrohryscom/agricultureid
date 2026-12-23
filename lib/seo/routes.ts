@@ -1,3 +1,4 @@
+import { CULTIVAR_REVIEWED } from '@/lib/comparison/cultivar-studies';
 import { PRODUCTIVITY_REVIEWED } from '@/lib/comparison/productivity';
 import { HARVEST_REVIEWED } from '@/lib/geo/cereal-harvest';
 import { PUBLISHED_CONTENT, contentUrlPath } from '@/lib/content/registry';
@@ -294,6 +295,7 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
   }
   const hubDates = new Map([
     ['/breeds', PRODUCTIVITY_REVIEWED],
+    ['/cultivars', CULTIVAR_REVIEWED],
     ['/', '2026-12-22'],
     ['/sources', HARVEST_REVIEWED],
     [CLIMATE_RISK_PATH, '2026-12-22'],
@@ -328,12 +330,21 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
     'market-term',
     'supply-chain-risk',
   ]);
+  const cropsWithProfiles = new Set(
+    PUBLISHED_CONTENT.flatMap((item) =>
+      item.contentType === 'cultivar' ? [item.parentCrop.slug] : [],
+    ),
+  );
   const allContentRoutes = PUBLISHED_CONTENT.map((item) => ({
     path: contentUrlPath(item),
     lastModified:
-      item.contentType === 'breed' && item.updatedAt < PRODUCTIVITY_REVIEWED
-        ? PRODUCTIVITY_REVIEWED
-        : item.updatedAt,
+      (item.contentType === 'cultivar' ||
+        (item.contentType === 'crop' && item.slug === 'sorghum')) &&
+      item.updatedAt < CULTIVAR_REVIEWED
+        ? CULTIVAR_REVIEWED
+        : item.contentType === 'breed' && item.updatedAt < PRODUCTIVITY_REVIEWED
+          ? PRODUCTIVITY_REVIEWED
+          : item.updatedAt,
     changeFrequency: 'monthly' as const,
     priority: 0.8,
     isCommodity: COMMODITY_TYPES.has(item.contentType),
@@ -457,7 +468,12 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
     // those pages, never routes of their own.
     ...cropsWithCalendars().map((crop) => ({
       path: cropCalendarPath(crop),
-      lastModified: calendars.get(crop) ?? CALENDAR_PAGE_UPDATED,
+      lastModified: [
+        calendars.get(crop) ?? CALENDAR_PAGE_UPDATED,
+        cropsWithProfiles.has(crop) ? CULTIVAR_REVIEWED : '',
+      ]
+        .sort()
+        .at(-1)!,
       changeFrequency: 'yearly' as const,
       priority: 0.5,
     })),
