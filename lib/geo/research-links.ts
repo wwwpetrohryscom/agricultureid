@@ -1,4 +1,6 @@
+import { relatedTopics } from './related-topics';
 export const researchGroups = [
+  ...relatedTopics,
   {
     paths: [
       '/countries/australia/regions',

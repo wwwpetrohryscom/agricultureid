@@ -12,7 +12,7 @@ import {
   regionalCsv,
   regionalSources,
   regionalPath,
-  regionalProfile,
+  regionalProfiles,
   periodRange,
   type RegionalStudy,
   type RegionalRow,
@@ -84,6 +84,13 @@ function EvidenceSource({ study }: { study: RegionalStudy }) {
   const source = regionalSources[study.ref];
   return (
     <div className="mt-4 max-w-3xl space-y-2 text-sm leading-6 text-ink-700">
+      {study.harvest && (
+        <p>
+          Each row uses acres harvested for this crop. Area and total output are
+          in thousands. Yield is per acre. The January 2026 release includes all
+          three harvest years.
+        </p>
+      )}
       {study.specialization && (
         <p>
           <strong>Area share.</strong> Divide the crop area by{' '}
@@ -220,7 +227,7 @@ function Observations({
   );
 }
 export function RegionalEvidence({ path }: { path: string }) {
-  const entry = regionalProfile(path);
+  const [entry, ...others] = regionalProfiles(path);
   if (!entry) return null;
   const { study, row } = entry;
   return (
@@ -253,6 +260,60 @@ export function RegionalEvidence({ path }: { path: string }) {
         </SiteLink>
       </p>
       <JournalLink study={study} />
+      {others.length > 0 && (
+        <div className="mt-5 border-t border-olive-200 pt-4">
+          <h3 className="font-serif text-xl text-forest-950">
+            Other harvests in {row.label}
+          </h3>
+          <p className="mt-1 text-sm text-ink-700">
+            Open a crop to see the full series. Each comparison uses its own
+            harvest units.
+          </p>
+          {others.map(({ study: other, row: item }) => (
+            <details
+              key={other.slug}
+              className="mt-3 rounded-card bg-white px-3 text-sm text-ink-800"
+            >
+              <summary className="cursor-pointer py-3 font-semibold text-forest-900">
+                {other.crop} · {item.values.at(-1)!.period} ·{' '}
+                {number.format(item.values.at(-1)!.figures[1]!)}{' '}
+                {other.columns[1]!.replace(/^Yield [(](.+)[)]$/, '$1')}
+              </summary>
+              <div className="grid gap-3 pb-3 lg:grid-cols-2">
+                <div className="min-w-0">
+                  <Observations study={other} row={item} />
+                </div>
+                <div className="space-y-2 leading-6">
+                  <p>{item.insight}</p>
+                  <p>
+                    <strong>Local check. </strong>
+                    {item.check}
+                  </p>
+                </div>
+              </div>
+              <EvidenceSource study={other} />
+            </details>
+          ))}
+          <ul className="mt-3 space-y-2 text-sm">
+            {others.map(({ study: other }) => (
+              <li key={other.slug}>
+                <SiteLink className={link} href={regionalPath(other)}>
+                  {other.title}
+                </SiteLink>
+              </li>
+            ))}
+          </ul>
+          {others
+            .filter(
+              ({ study: s }, i) =>
+                s.journal !== study.journal &&
+                others.findIndex((x) => x.study.journal === s.journal) === i,
+            )
+            .map(({ study: other }) => (
+              <JournalLink key={other.journal} study={other} />
+            ))}
+        </div>
+      )}
     </section>
   );
 }
@@ -320,53 +381,56 @@ export function RegionalComparison({ study }: { study: RegionalStudy }) {
         </div>
         <div
           className={
-            'mt-4 grid gap-3 ' + (study.specialization ? 'lg:grid-cols-2' : '')
+            'mt-4 grid gap-3 ' +
+            (study.specialization || study.harvest ? 'lg:grid-cols-2' : '')
           }
         >
-          {(study.specialization ? [1, 2] : [index]).map((metric) => {
-            const output = (row: RegionalRow) =>
-              row.values.at(-1)!.figures[metric]!;
-            const share = metric === 2;
-            const max = share ? 100 : Math.max(...study.rows.map(output));
-            return (
-              <figure key={metric} className="rounded-card bg-olive-50 p-4">
-                <figcaption className="font-semibold text-forest-950">
-                  {study.columns[metric]} ·{' '}
-                  {study.rows[0].values.at(-1)?.period}
-                </figcaption>
-                {study.rows.map((r) => (
-                  <div
-                    key={r.path}
-                    className="mt-3 grid items-center gap-x-4 gap-y-1 text-sm sm:grid-cols-[12.5rem_1fr_5rem]"
-                  >
-                    <span>{r.label}</span>
+          {(study.specialization || study.harvest ? [1, 2] : [index]).map(
+            (metric) => {
+              const output = (row: RegionalRow) =>
+                row.values.at(-1)!.figures[metric]!;
+              const share = !!study.specialization && metric === 2;
+              const max = share ? 100 : Math.max(...study.rows.map(output));
+              return (
+                <figure key={metric} className="rounded-card bg-olive-50 p-4">
+                  <figcaption className="font-semibold text-forest-950">
+                    {study.columns[metric]} ·{' '}
+                    {study.rows[0].values.at(-1)?.period}
+                  </figcaption>
+                  {study.rows.map((r) => (
                     <div
-                      aria-hidden="true"
-                      className="h-2.5 rounded-full bg-olive-100"
+                      key={r.path}
+                      className="mt-3 grid items-center gap-x-4 gap-y-1 text-sm sm:grid-cols-[12.5rem_1fr_5rem]"
                     >
+                      <span>{r.label}</span>
                       <div
-                        className={
-                          'h-full rounded-full ' +
-                          (share ? 'bg-olive-700' : 'bg-forest-800')
-                        }
-                        style={{ width: (100 * output(r)) / max + '%' }}
-                      />
+                        aria-hidden="true"
+                        className="h-2.5 rounded-full bg-olive-100"
+                      >
+                        <div
+                          className={
+                            'h-full rounded-full ' +
+                            (share ? 'bg-olive-700' : 'bg-forest-800')
+                          }
+                          style={{ width: (100 * output(r)) / max + '%' }}
+                        />
+                      </div>
+                      <span className="font-semibold tabular-nums sm:text-right">
+                        {number.format(output(r))}
+                        {share ? '%' : ''}
+                      </span>
                     </div>
-                    <span className="font-semibold tabular-nums sm:text-right">
-                      {number.format(output(r))}
-                      {share ? '%' : ''}
-                    </span>
-                  </div>
-                ))}
-                {share && (
-                  <p className="mt-3 text-xs leading-5 text-ink-700">
-                    Share of {study.specialization?.basis}. The full bar
-                    represents 100%.
-                  </p>
-                )}
-              </figure>
-            );
-          })}
+                  ))}
+                  {share && (
+                    <p className="mt-3 text-xs leading-5 text-ink-700">
+                      Share of {study.specialization?.basis}. The full bar
+                      represents 100%.
+                    </p>
+                  )}
+                </figure>
+              );
+            },
+          )}
         </div>
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           {study.rows.map((r) => (

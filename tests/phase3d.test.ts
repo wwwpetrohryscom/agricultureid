@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { buildSearchDocuments } from '@/lib/search/documents';
+import {
+  buildSearchDocuments,
+  compactSearchDocuments,
+} from '@/lib/search/documents';
 import {
   buildIndex,
   search,
@@ -98,6 +101,22 @@ describe('phase 3D — facets & benchmark', () => {
   });
 });
 
+describe('Browser search index', () => {
+  it('passes all queries after summary truncation and retains specific harvest searches', () => {
+    const client = buildIndex(compactSearchDocuments(docs), SYNONYMS);
+    expect(
+      runBenchmark(client)
+        .filter((r) => !r.pass)
+        .map((r) => r.query),
+    ).toEqual([]);
+    expect(search(client, 'kansas wheat yield').results[0]?.doc.route).toBe(
+      '/compare/regions/winter-wheat-kansas-texas-nebraska',
+    );
+    expect(
+      search(client, 'corn yield Iowa Illinois').results[0]?.doc.route,
+    ).toBe('/compare/regions/corn-grain-iowa-illinois-indiana');
+  });
+});
 describe('phase 3D — tokenizer', () => {
   it('normalizes accents and splits on non-alphanumerics', () => {
     expect(tokenize('Désirée potato')).toEqual(['desiree', 'potato']);

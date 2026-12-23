@@ -40,7 +40,7 @@ export const florida: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Florida are published by USDA NASS and the Florida Department of Agriculture and Consumer Services and are not reproduced numerically here.',
+    'USDA NASS reports harvested acres, yield and production for peanuts and upland cotton in Florida. The tables use the 2023 to 2025 estimates published together in January 2026.',
   sourceReferences: [
     {
       sourceId: 'usda-nass',
@@ -57,9 +57,9 @@ export const florida: RegionProfile = {
   ],
   limitations: [
     'Boundaries and administrative classification follow the ISO 3166-2 subdivision system and USDA/state reporting units.',
-    'No subnational statistics are reproduced here; any official figures are dated, versioned, and periodically revised — read them with their year and source.',
+    'State averages combine farms with different soils, growing conditions and management. Compare local results for the same crop and year before applying these figures.',
     'Florida citrus output has fallen sharply since the mid-2000s owing to citrus greening (HLB), disease-management costs, and hurricanes; longstanding rankings can overstate current production.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

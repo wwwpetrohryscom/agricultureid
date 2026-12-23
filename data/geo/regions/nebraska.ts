@@ -40,7 +40,7 @@ export const nebraska: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Nebraska are published by USDA NASS and the Nebraska Department of Agriculture and are not reproduced numerically here.',
+    'USDA NASS reports harvested acres, yield and production for corn silage, winter wheat, grain sorghum and sugarbeets in Nebraska. The tables use the 2023 to 2025 estimates published together in January 2026.',
   sourceReferences: [
     {
       sourceId: 'usda-nass',
@@ -57,9 +57,9 @@ export const nebraska: RegionProfile = {
   ],
   limitations: [
     'Boundaries and administrative classification follow the ISO 3166-2 subdivision system and USDA/state reporting units.',
-    'No subnational statistics are reproduced here; any official figures are dated, versioned, and periodically revised — read them with their year and source.',
+    'State averages combine farms with different soils, growing conditions and management. Compare local results for the same crop and year before applying these figures.',
     'Groundwater irrigation from the High Plains (Ogallala) Aquifer is central to western production but is subject to long-term drawdown concerns that a snapshot profile does not capture.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

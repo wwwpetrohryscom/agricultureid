@@ -19,6 +19,11 @@ for (const s of regionalStudies)
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(320);
+    if (s.harvest) {
+      await expect(panel.locator('figure')).toHaveCount(2);
+      await expect(panel.locator('figure').last()).toContainText('Output');
+      await expect(panel.locator('figure').last()).not.toContainText('%');
+    }
     if (s.specialization) {
       await expect(panel.locator('figure')).toHaveCount(2);
       const details = panel.locator('article details').first();

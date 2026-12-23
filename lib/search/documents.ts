@@ -500,7 +500,11 @@ export function buildSearchDocuments(): SearchDoc[] {
       type: 'comparison',
       route: regionalPath(s),
       title: s.title,
-      names: [s.title, s.question, s.crop, ...s.rows.map((r) => r.label)],
+      // Titles and answers are indexed separately. Repeating them in the
+      // name field displaces crop data and calendars on short queries.
+      names: [s.crop, ...s.rows.map((r) => r.label)].filter(
+        (name) => !s.title.toLowerCase().includes(name.toLowerCase()),
+      ),
       category: 'Comparison · Regional agriculture',
       summary: s.answer,
       facets: { entityType: ['comparison'], category: ['regions'] },
@@ -1628,4 +1632,9 @@ const ENTITY_TYPE_LABEL: Record<string, string> = {
 
 export function entityTypeLabel(type: string): string {
   return ENTITY_TYPE_LABEL[type] ?? type;
+}
+
+/** The browser index keeps enough context for queries about crop uses and storage. */
+export function compactSearchDocuments(docs: SearchDoc[]) {
+  return docs.map((doc) => ({ ...doc, summary: doc.summary.slice(0, 200) }));
 }

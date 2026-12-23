@@ -1,6 +1,8 @@
+import { usArticles, usSources, usHarvests } from './us-harvests';
 import { yieldArticles, yieldSources, yieldStudies } from './specialization';
 export const REGIONAL_REVIEWED = '2026-12-23';
 export const regionalArticles = {
+  ...usArticles,
   ...yieldArticles,
   'wheat-output-and-sales-on-the-prairies-and-in-australia':
     'What a wheat buyer can learn from two close sales totals',
@@ -12,6 +14,7 @@ export const regionalArticles = {
     'How one harvest changes the case for a grain supplier',
 } as const;
 export const regionalSources = {
+  ...usSources,
   ...yieldSources,
   abs: {
     organization: 'Australian Bureau of Statistics',
@@ -93,9 +96,11 @@ export interface RegionalStudy {
   ref: keyof typeof regionalSources;
   crop: string;
   columns: string[];
+  harvest?: true;
   specialization?: { basis: string; method: string };
 }
 export const regionalStudies: RegionalStudy[] = [
+  ...usHarvests,
   ...yieldStudies,
   {
     slug: 'new-south-wales-western-australia-wheat',
@@ -592,17 +597,32 @@ export const regionalStudies: RegionalStudy[] = [
 ];
 export const regionalPath = (study: RegionalStudy) =>
   '/compare/regions/' + study.slug;
+export function regionalProfiles(path: string) {
+  return regionalStudies.flatMap((study) => {
+    const row = study.rows.find((r) => r.path === path);
+    return row ? [{ study, row }] : [];
+  });
+}
 export function regionalProfile(path: string) {
-  const study = regionalStudies.find((s) =>
-    s.rows.some((r) => r.path === path),
-  );
-  const row = study?.rows.find((r) => r.path === path);
-  if (study && row) return { study, row };
+  return regionalProfiles(path)[0];
 }
 export function regionalDescription(path: string) {
   const entry = regionalProfile(path);
   if (!entry) return;
   const { row, study } = entry;
+  if (study.harvest) {
+    const crops = regionalProfiles(path).map(({ study: s }) =>
+      s.crop.toLowerCase(),
+    );
+    return (
+      row.label +
+      ' crop yields, harvested acres and production for ' +
+      periodRange(row) +
+      '. Compare ' +
+      new Intl.ListFormat('en').format(crops) +
+      ' using USDA NASS data.'
+    );
+  }
   if (study.specialization)
     return (
       row.label +

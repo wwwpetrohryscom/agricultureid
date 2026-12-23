@@ -39,7 +39,7 @@ export const northDakota: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for North Dakota are published by USDA NASS and the North Dakota Department of Agriculture and are not reproduced numerically here.',
+    'USDA NASS reports harvested acres, yield and production for other spring wheat, barley, oil sunflower and sugarbeets in North Dakota. The tables use the 2023 to 2025 estimates published together in January 2026.',
   sourceReferences: [
     {
       sourceId: 'usda-nass',
@@ -56,10 +56,10 @@ export const northDakota: RegionProfile = {
   ],
   limitations: [
     'Boundaries and administrative classification follow the ISO 3166-2 subdivision system and USDA/state reporting units.',
-    'No subnational statistics are reproduced here; any official figures are dated, versioned, and periodically revised — read them with their year and source.',
+    'State averages combine farms with different soils, growing conditions and management. Compare local results for the same crop and year before applying these figures.',
     'Canola is grown and reported as the oilseed brassica linked here under the crop "oilseed-rape"; the two names refer to the same crop group.',
     'The short frost-free season and the wet east / semi-arid west divide strongly shape which crops are grown where, which a statewide profile cannot fully convey.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

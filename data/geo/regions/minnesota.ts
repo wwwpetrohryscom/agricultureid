@@ -40,7 +40,7 @@ export const minnesota: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Minnesota are published by USDA NASS and the Minnesota Department of Agriculture and are not reproduced numerically here.',
+    'USDA NASS reports harvested acres, yield and production for corn silage, other spring wheat, barley, oats and sugarbeets in Minnesota. The tables use the 2023 to 2025 estimates published together in January 2026.',
   sourceReferences: [
     {
       sourceId: 'usda-nass',
@@ -61,9 +61,9 @@ export const minnesota: RegionProfile = {
   ],
   limitations: [
     'Boundaries and administrative classification follow the ISO 3166-2 subdivision system and USDA/state reporting units.',
-    'No subnational statistics are reproduced here; any official figures are dated, versioned, and periodically revised — read them with their year and source.',
+    'State averages combine farms with different soils, growing conditions and management. Compare local results for the same crop and year before applying these figures.',
     'A statewide profile masks the divide between the intensively farmed south and Red River Valley and the forested, minimally cropped northeast.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

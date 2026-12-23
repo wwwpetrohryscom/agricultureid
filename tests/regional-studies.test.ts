@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   regionalStudies,
   regionalPath,
-  regionalProfile,
+  regionalProfiles,
   regionalCsv,
   regionalArticles,
   regionalSources,
@@ -14,14 +14,16 @@ describe('Regional agricultural potential', () => {
   const routes = sitemapPaths();
   const profiles = new Map(allRegions().map((r) => [regionPath(r), r.name]));
   it('links all regional profiles to comparisons, articles and official series', () => {
-    expect(new Set(regionalStudies.map(regionalPath)).size).toBe(20);
+    expect(new Set(regionalStudies.map(regionalPath)).size).toBe(32);
     expect(
       new Set(regionalStudies.flatMap((s) => s.rows.map((r) => r.path))).size,
-    ).toBe(52);
-    expect(Object.keys(regionalArticles)).toHaveLength(8);
+    ).toBe(62);
+    expect(Object.keys(regionalArticles)).toHaveLength(12);
     for (const article of Object.keys(regionalArticles)) {
       const studies = regionalStudies.filter((s) => s.journal === article);
-      expect(studies).toHaveLength(studies[0]?.specialization ? 3 : 2);
+      expect(studies).toHaveLength(
+        studies[0]?.specialization || studies[0]?.harvest ? 3 : 2,
+      );
     }
   });
   it('retains the two-year area base and harvest observations for each specialization study', () => {
@@ -38,6 +40,28 @@ describe('Regional agricultural potential', () => {
         expect(csv).toContain(regionalSources.barley21.url);
     }
   });
+  it('reconciles USDA harvests with their stated units and published rounding', () => {
+    const us = regionalStudies.filter((s) => s.harvest);
+    expect(us).toHaveLength(12);
+    expect(new Set(us.flatMap((s) => s.rows.map((r) => r.path))).size).toBe(10);
+    expect(us.flatMap((s) => s.rows.flatMap((r) => r.values))).toHaveLength(99);
+    for (const s of us)
+      for (const row of s.rows) {
+        expect(row.values.map((r) => r.period)).toEqual([
+          '2023',
+          '2024',
+          '2025',
+        ]);
+        for (const { figures } of row.values) {
+          const [area, yieldPerAcre, output] = figures;
+          const lint = s.crop === 'Upland cotton';
+          const calculated = (output! * (lint ? 480 : 1)) / area!;
+          expect(Math.abs(calculated - yieldPerAcre!)).toBeLessThanOrEqual(
+            lint ? 0.51 : 0.051,
+          );
+        }
+      }
+  });
   it('keeps research links on published routes without self-links', () => {
     for (const g of researchGroups)
       for (const path of g.paths) {
@@ -48,6 +72,9 @@ describe('Regional agricultural potential', () => {
             // Journal is published separately and has its own sitemap.
             if (l.href.startsWith('/journal/')) {
               expect([
+                '/journal/guides/verified-partial-and-not-yet-indexed',
+                '/journal/regulations/bixlozone-approved-in-the-eu',
+                '/journal/research/a-variety-name-is-not-a-variety-identity',
                 '/journal/agricultureid/how-agricultureid-handles-conflicting-official-sources',
                 '/journal/agricultureid/how-agricultureid-verifies-agricultural-data',
                 '/journal/agricultureid/welcome-to-agricultureid-journal',
@@ -64,7 +91,7 @@ describe('Regional agricultural potential', () => {
       expect(csv).toHaveLength(1 + s.rows.flatMap((r) => r.values).length);
       for (const r of s.rows) {
         expect(profiles.get(r.path)).toBe(r.label);
-        expect(regionalProfile(r.path)?.study).toBe(s);
+        expect(regionalProfiles(r.path).map((x) => x.study)).toContain(s);
         expect(r.values.map((v) => v.period)).toEqual(
           s.rows[0].values.map((v) => v.period),
         );

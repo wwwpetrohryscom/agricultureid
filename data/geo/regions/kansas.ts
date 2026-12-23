@@ -39,7 +39,7 @@ export const kansas: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Kansas are published by USDA NASS and the Kansas Department of Agriculture and are not reproduced numerically here.',
+    'USDA NASS reports harvested acres, yield and production for winter wheat, grain sorghum and upland cotton in Kansas. The tables use the 2023 to 2025 estimates published together in January 2026.',
   sourceReferences: [
     {
       sourceId: 'usda-nass',
@@ -56,9 +56,9 @@ export const kansas: RegionProfile = {
   ],
   limitations: [
     'Boundaries and administrative classification follow the ISO 3166-2 subdivision system and USDA/state reporting units.',
-    'No subnational statistics are reproduced here; any official figures are dated, versioned, and periodically revised — read them with their year and source.',
+    'State averages combine farms with different soils, growing conditions and management. Compare local results for the same crop and year before applying these figures.',
     'The state profile spans very different systems — dryland winter wheat and rangeland in the semi-arid west versus irrigated and rainfed row crops in the east — that averages obscure.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

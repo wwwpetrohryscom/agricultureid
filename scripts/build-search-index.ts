@@ -8,17 +8,15 @@
 import { gzipSync } from 'node:zlib';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { buildSearchDocuments } from '../lib/search/documents';
+import {
+  buildSearchDocuments,
+  compactSearchDocuments,
+} from '../lib/search/documents';
 import { docsChecksum } from '../lib/search/checksum';
 import { SYNONYMS } from '../data/search/synonyms';
 
-function trimDocs(docs: ReturnType<typeof buildSearchDocuments>) {
-  // Keep summaries short — the index is for matching, not reading.
-  return docs.map((d) => ({ ...d, summary: d.summary.slice(0, 160) }));
-}
-
 function main() {
-  const docs = trimDocs(buildSearchDocuments());
+  const docs = compactSearchDocuments(buildSearchDocuments());
   const payload = {
     version: 1,
     count: docs.length,

@@ -40,7 +40,7 @@ export const southDakota: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for South Dakota are published by USDA NASS and the South Dakota Department of Agriculture and Natural Resources and are not reproduced numerically here.',
+    'USDA NASS reports harvested acres, yield and production for corn silage, other spring wheat, oats and oil sunflower in South Dakota. The tables use the 2023 to 2025 estimates published together in January 2026.',
   sourceReferences: [
     {
       sourceId: 'usda-nass',
@@ -57,9 +57,9 @@ export const southDakota: RegionProfile = {
   ],
   limitations: [
     'Boundaries and administrative classification follow the ISO 3166-2 subdivision system and USDA/state reporting units.',
-    'No subnational statistics are reproduced here; any official figures are dated, versioned, and periodically revised — read them with their year and source.',
+    'State averages combine farms with different soils, growing conditions and management. Compare local results for the same crop and year before applying these figures.',
     'A statewide profile masks the sharp Missouri-River divide between the cropped, glaciated east and the semi-arid grazing country of the west.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };
