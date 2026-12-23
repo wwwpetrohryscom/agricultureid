@@ -1,4 +1,10 @@
 import {
+  registryStudies,
+  registryStudyPath,
+  studiesForRegistry,
+  REGISTRY_REVIEWED,
+} from '@/lib/registries/studies';
+import {
   authorityStudies,
   studyPath,
   studiesFor,
@@ -309,6 +315,7 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
     [CLIMATE_RISK_PATH, '2026-12-22'],
     ['/compare', SERVICE_REVIEWED],
     ['/agricultural-authorities', SERVICE_REVIEWED],
+    ['/agricultural-registries', REGISTRY_REVIEWED],
     ['/agricultural-data', '2026-12-22'],
     [CALENDARS_HUB_PATH, CALENDAR_PAGE_UPDATED],
   ]);
@@ -423,7 +430,12 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
   // Phase 3C — calculator tools.
   const toolRoutes: RouteEntry[] = TOOLS.map((t) => ({
     path: `/tools/${t.slug}`,
-    lastModified: EXAMPLES.has(t.slug) ? EXAMPLES_UPDATED : SITE_LAST_UPDATED,
+    lastModified:
+      t.slug === 'packaging-quantity-estimator'
+        ? REGISTRY_REVIEWED
+        : EXAMPLES.has(t.slug)
+          ? EXAMPLES_UPDATED
+          : SITE_LAST_UPDATED,
     changeFrequency: 'monthly' as const,
     priority: 0.6,
   }));
@@ -438,6 +450,12 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
   }));
 
   comparisonRoutes.push(
+    ...registryStudies.map((study) => ({
+      path: registryStudyPath(study),
+      lastModified: REGISTRY_REVIEWED,
+      changeFrequency: 'monthly' as const,
+      priority: 0.5,
+    })),
     ...authorityStudies.map((study) => ({
       path: studyPath(study),
       lastModified: SERVICE_REVIEWED,
@@ -455,7 +473,8 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
     },
     ...zonesSorted().map((z) => ({
       path: zonePath(z),
-      lastModified: z.updatedAt,
+      lastModified:
+        z.classification === 'Dsb' ? REGISTRY_REVIEWED : z.updatedAt,
       changeFrequency: 'yearly' as const,
       priority: 0.4,
     })),
@@ -483,7 +502,7 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
     // crawl path for jurisdictions that have no RegionProfile page.
     ...AUTHORITY_VIEW_COUNTRIES.map((c) => ({
       path: countryAuthoritiesPath(c.slug),
-      lastModified: SITE_LAST_UPDATED,
+      lastModified: REGISTRY_REVIEWED,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
@@ -526,7 +545,9 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
     })),
     ...publishedRegistries().map((r) => ({
       path: registryPath(r.slug),
-      lastModified: r.lastVerifiedAt,
+      lastModified: studiesForRegistry(r.slug).length
+        ? [REGISTRY_REVIEWED, r.lastVerifiedAt].sort().at(-1)!
+        : r.lastVerifiedAt,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),

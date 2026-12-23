@@ -14,6 +14,23 @@ export type WorkedExample = {
 export const EXAMPLES_UPDATED = '2026-12-22';
 export const EXAMPLES = new Map<string, WorkedExample>([
   [
+    'packaging-quantity-estimator',
+    {
+      snippet:
+        'Packing 1,020 kg into 25 kg bags at 96% fill takes 43 bags. With a 5% reserve the order rises to 45. Check the last bag and compare sizes.',
+      question: 'How many 25 kg bags will hold 1,020 kg at 96% fill?',
+      answer:
+        'You need 43 bags for the product. With a 5% reserve, order 45 bags. The last filled bag contains 12 kg.',
+      method:
+        'Each bag holds 25 × 0.96 = 24 kg. Divide 1,020 by 24 to get 42.5 bag equivalents. The first 42 hold 1,008 kg. Multiply 42.5 by 1.05 and round 44.625 up to 45 for the order.',
+      caveat:
+        'The estimate assumes a uniform lot. The allowance is applied before rounding. Spare bags leave the last filled bag unchanged.',
+      inputs: { total: '1020', capacity: '25', fill: '96', reserve: '5' },
+      source: 'nist',
+      next: 'bulk-density-calculator',
+    },
+  ],
+  [
     'irrigation-volume-calculator',
     {
       snippet:

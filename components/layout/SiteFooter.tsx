@@ -1,3 +1,4 @@
+import { ReaderTools } from '@/components/ui/ReaderTools';
 import { SiteLink } from '@/components/navigation/SiteLink';
 import { Container } from '@/components/ui/Container';
 import { BrandMark } from '@/components/ui/Logo';
@@ -15,6 +16,7 @@ export function SiteFooter() {
   return (
     <footer className="bg-forest-950 text-parchment-100">
       <Container className="py-12">
+        <ReaderTools />
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
           <div className="col-span-2 lg:col-span-2">
             <div className="flex items-center gap-2.5">

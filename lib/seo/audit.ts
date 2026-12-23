@@ -1,3 +1,4 @@
+import { registryStudies, registryStudyPath } from '@/lib/registries/studies';
 import { authorityStudies, studyPath } from '@/lib/authorities/studies';
 import {
   PUBLISHED_CONTENT,
@@ -431,6 +432,15 @@ export function registryNavModel(): Map<string, Set<string>> {
     }
   }
 
+  for (const study of registryStudies) {
+    const path = registryStudyPath(study);
+    add('/compare', path);
+    add('/agricultural-registries', path);
+    for (const row of study.rows) {
+      add(path, registryPath(row.slug));
+      add(registryPath(row.slug), path);
+    }
+  }
   // Tools hub → each tool.
   for (const t of TOOLS) add('/tools', `/tools/${t.slug}`);
 

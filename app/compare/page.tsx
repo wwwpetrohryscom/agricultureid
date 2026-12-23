@@ -1,3 +1,4 @@
+import { RegistryDirectory } from '@/components/registries/RegistryStudies';
 import { AuthorityDirectory } from '@/components/authorities/AuthorityStudies';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -41,7 +42,7 @@ export default function ComparePage() {
       <PageIntro
         eyebrow="Compare"
         title="Agricultural comparisons"
-        lead="Compare crops, varieties, breeds, fertilizers, countries and regulatory systems. Each comparison explains what the sources establish and where their coverage ends."
+        lead="Compare crops, varieties, breeds, fertilizers, countries, official registries and regulatory systems. Each comparison explains what the sources establish and where their coverage ends."
         crumbs={pageBreadcrumbs(TITLE, PATH)}
       />
       <div className="mt-8 space-y-8">
@@ -77,6 +78,7 @@ export default function ComparePage() {
           );
         })}
       </div>
+      <RegistryDirectory />
       <AuthorityDirectory />
     </Container>
   );

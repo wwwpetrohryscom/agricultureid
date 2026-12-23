@@ -1,3 +1,5 @@
+import { RegistryComparison } from '@/components/registries/RegistryStudies';
+import { registryStudies, registryStudyPath } from '@/lib/registries/studies';
 import { AuthorityComparison } from '@/components/authorities/AuthorityStudies';
 import { authorityStudies, studyPath } from '@/lib/authorities/studies';
 import { countryStudies } from '@/lib/comparison/international';
@@ -26,6 +28,7 @@ type Params = { params: Promise<{ type: string; slug: string }> };
 
 export function generateStaticParams() {
   return [
+    ...registryStudies.map(({ slug }) => ({ type: 'registries', slug })),
     ...authorityStudies.map(({ slug }) => ({ type: 'authorities', slug })),
     ...COMPARISONS.map((c) => ({
       type: COMPARE_ROUTE[c.entityType],
@@ -36,6 +39,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { type, slug } = await params;
+  if (type === 'registries') {
+    const study = registryStudies.find((s) => s.slug === slug);
+    return study
+      ? buildMetadata({
+          title: study.title,
+          description: study.answer,
+          path: registryStudyPath(study),
+        })
+      : {};
+  }
   if (type === 'authorities') {
     const study = authorityStudies.find((s) => s.slug === slug);
     return study
@@ -57,6 +70,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function ComparisonPage({ params }: Params) {
   const { type, slug } = await params;
+  if (type === 'registries') {
+    const study = registryStudies.find((s) => s.slug === slug);
+    if (!study) notFound();
+    return <RegistryComparison study={study} />;
+  }
   if (type === 'authorities') {
     const study = authorityStudies.find((s) => s.slug === slug);
     if (!study) notFound();

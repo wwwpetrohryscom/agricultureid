@@ -1,3 +1,7 @@
+import {
+  GuidePanel,
+  guideDescriptions,
+} from '@/components/registries/GuidePanel';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -42,7 +46,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const total = authoritiesForCountry(c.iso3).length;
   return buildMetadata({
     title: `Agricultural Authorities in ${c.name}`,
-    description: `Verified official agricultural authorities across ${c.name} — ${total} bodies listed by jurisdiction, each with its official website and the evidence it was verified against.`,
+    description:
+      guideDescriptions[countryAuthoritiesPath(c.slug)] ??
+      `Verified official agricultural authorities across ${c.name} — ${total} bodies listed by jurisdiction, each with its official website and the evidence it was verified against.`,
     path: countryAuthoritiesPath(c.slug),
   });
 }
@@ -72,7 +78,9 @@ export default async function CountryAuthoritiesPage({ params }: Params) {
         data={[
           webPageSchema({
             name: `Agricultural Authorities in ${c.name}`,
-            description: `Official agricultural authorities across ${c.name}, by jurisdiction.`,
+            description:
+              guideDescriptions[countryAuthoritiesPath(c.slug)] ??
+              `Official agricultural authorities across ${c.name}, by jurisdiction.`,
             path: countryAuthoritiesPath(c.slug),
           }),
           breadcrumbSchema([
@@ -104,6 +112,7 @@ export default async function CountryAuthoritiesPage({ params }: Params) {
         </p>
       </header>
 
+      <GuidePanel path={countryAuthoritiesPath(c.slug)} />
       <AuthorityNonAffiliationNotice />
 
       {national.length > 0 && (

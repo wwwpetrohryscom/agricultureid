@@ -1,3 +1,7 @@
+import {
+  GuidePanel,
+  guideDescriptions,
+} from '@/components/registries/GuidePanel';
 import { ZoneComparisons } from '@/components/geo/GeographyLinks';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -22,7 +26,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!z) return {};
   return buildMetadata({
     title: `${z.classification} — ${z.name}`,
-    description: `How does the ${z.name.toLowerCase()} climate (Köppen ${z.classification}) affect agriculture? Explore growing seasons, soils, vegetation and geographic range.`,
+    description:
+      guideDescriptions[zonePath(z)] ??
+      `How does the ${z.name.toLowerCase()} climate (Köppen ${z.classification}) affect agriculture? Explore growing seasons, soils, vegetation and geographic range.`,
     path: zonePath(z),
   });
 }
@@ -53,7 +59,7 @@ export default async function ZonePage({ params }: Params) {
       <JsonLd
         data={webPageSchema({
           name: `${z.classification} — ${z.name}`,
-          description: z.climateCharacteristics,
+          description: guideDescriptions[path] ?? z.climateCharacteristics,
           path,
         })}
       />
@@ -90,6 +96,7 @@ export default async function ZonePage({ params }: Params) {
           ))}
         </ul>
       </section>
+      <GuidePanel path={path} />
       <ZoneComparisons zone={z} />
       <SourceList references={z.sourceReferences} />
     </Container>

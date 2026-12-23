@@ -1,3 +1,4 @@
+import { registryStudies, registryStudyPath } from '@/lib/registries/studies';
 import {
   authorityStudies,
   studyPath,
@@ -488,6 +489,17 @@ export function buildSearchDocuments(): SearchDoc[] {
       'cereal yield kg per hectare',
     ],
   };
+  for (const s of registryStudies)
+    docs.push({
+      id: 'comparison:' + s.slug,
+      type: 'comparison',
+      route: registryStudyPath(s),
+      title: s.title,
+      names: [s.title, s.question, ...s.rows.map((r) => r.label)],
+      category: 'Comparison · Agricultural registries',
+      summary: s.answer,
+      facets: { entityType: ['comparison'], category: ['registries'] },
+    });
   for (const s of authorityStudies) {
     docs.push({
       id: 'comparison:' + s.slug,
@@ -539,7 +551,11 @@ export function buildSearchDocuments(): SearchDoc[] {
       type: 'agroecological-zone',
       route: zonePath(z),
       title: `${z.classification} — ${z.name}`,
-      names: [z.name, z.classification],
+      names: [
+        z.name,
+        z.classification,
+        ...(z.classification === 'Dsb' ? ['Dsb climate crop planning'] : []),
+      ],
       category: `Agroecological zone · ${z.group}`,
       summary: z.agriculturalRelevance,
       facets: { entityType: ['agroecological-zone'] },
@@ -576,6 +592,9 @@ export function buildSearchDocuments(): SearchDoc[] {
     // body rather than a generic national one.
     const names = [
       a.officialName,
+      ...(!hasProfile && countryView
+        ? [`Agricultural authorities in ${countryView.name}`]
+        : []),
       ...serviceGuides(a.slug).flatMap((r) => [r.heading, r.record, r.office]),
       ...(a.shortName ? [a.shortName] : []),
       ...(a.alternativeNames ?? []),

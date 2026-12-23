@@ -1,3 +1,8 @@
+import { RegistryConnections } from '@/components/registries/RegistryStudies';
+import {
+  GuidePanel,
+  guideDescriptions,
+} from '@/components/registries/GuidePanel';
 import { RegistryPaths } from '@/components/registries/ReferencePaths';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -36,6 +41,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     // Official name first, then a plain type + jurisdiction qualifier.
     title: `${r.officialName} — ${humanizeToken(r.registryType)} in ${r.jurisdictionName}`,
     description:
+      guideDescriptions[registryPath(slug)] ??
       r.seo?.description ??
       `${r.officialName} is an official ${humanizeToken(r.registryType).toLowerCase()} for ${r.jurisdictionName}. ${r.scope[0] ?? ''}`,
     path: registryPath(r.slug),
@@ -59,7 +65,10 @@ export default async function RegistryPage({ params }: Params) {
         data={[
           webPageSchema({
             name: r.officialName,
-            description: r.scope[0] ?? r.officialName,
+            description:
+              guideDescriptions[registryPath(slug)] ??
+              r.scope[0] ??
+              r.officialName,
             path: registryPath(r.slug),
           }),
           breadcrumbSchema([
@@ -124,6 +133,8 @@ export default async function RegistryPage({ params }: Params) {
         </span>
       </p>
 
+      <GuidePanel path={registryPath(slug)} />
+      <RegistryConnections slug={slug} />
       <Section heading="What this system contains">
         <ul className="list-disc space-y-1.5 pl-5 text-ink-700">
           {r.scope.map((s) => (

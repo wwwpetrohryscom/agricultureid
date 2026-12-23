@@ -1,3 +1,4 @@
+import { RegistryDirectory } from '@/components/registries/RegistryStudies';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
@@ -94,6 +95,7 @@ export default function RegistriesPage() {
           that register, not as three.
         </p>
       </PageIntro>
+      <RegistryDirectory />
 
       <AuthorityNonAffiliationNotice />
 

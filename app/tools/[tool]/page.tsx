@@ -1,3 +1,4 @@
+import { GuidePanel } from '@/components/registries/GuidePanel';
 import { NextCalculation } from '@/components/navigation/ReferenceLinks';
 import { FIELD_CHECKS } from '@/lib/tools/field-checks';
 import { FieldCheckPanel } from '@/components/tools/FieldCheckPanel';
@@ -62,7 +63,11 @@ export default async function ToolPage({ params }: Params) {
     <Container className="py-8 lg:py-10">
       <JsonLd
         data={[
-          webPageSchema({ name: t.title, description: t.purpose, path }),
+          webPageSchema({
+            name: t.title,
+            description: example?.snippet ?? t.purpose,
+            path,
+          }),
           appSchema,
         ]}
       />
@@ -100,6 +105,7 @@ export default async function ToolPage({ params }: Params) {
         {example && <WorkedExamplePanel example={example} />}
       </CalculatorClient>
 
+      <GuidePanel path={path} />
       <FieldCheckPanel slug={t.slug} />
       <FormulaPanel formulaIds={t.formulaIds} />
 

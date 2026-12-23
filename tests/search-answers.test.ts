@@ -33,6 +33,7 @@ describe('Worked examples', () => {
     'irrigation-volume-calculator': ['500', '625'],
     'irrigation-flow-time-calculator': ['5', '90'],
     'grain-moisture-shrink': ['6.977'],
+    'packaging-quantity-estimator': ['45', '12'],
     'water-removal-calculator': ['69.77', '930.23'],
     'dry-matter-calculator': ['800', '200'],
     'moisture-content-converter': ['20', '25'],
@@ -67,7 +68,11 @@ describe('Market coverage and sitemap', () => {
   it('keeps dates tied to the changed routes', () => {
     const dates = new Map(allRoutes().map((r) => [r.path, r.lastModified]));
     for (const slug of EXAMPLES.keys())
-      expect(dates.get('/tools/' + slug)).toBe(EXAMPLES_UPDATED);
+      expect(dates.get('/tools/' + slug)).toBe(
+        slug === 'packaging-quantity-estimator'
+          ? '2026-12-23'
+          : EXAMPLES_UPDATED,
+      );
     expect(dates.get('/privacy')).not.toBe(EXAMPLES_UPDATED);
     expect(
       dates.get('/agricultural-markets/maize-grain')! >= MARKET_PAGE_UPDATED,
