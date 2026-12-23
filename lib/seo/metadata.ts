@@ -1,3 +1,4 @@
+import { socialImage } from '@/lib/seo/social';
 import type { Metadata } from 'next';
 import { SITE } from '@/lib/site';
 
@@ -28,8 +29,7 @@ export interface BuildMetadataOptions {
 
 /**
  * Deterministic per-page metadata: canonical URL, Open Graph, and Twitter
- * cards. The site-wide branded image (app/opengraph-image.png) is applied by
- * the App Router automatically, so we do not repeat it here.
+ * cards. The static export renders one social image per canonical URL.
  */
 export function buildMetadata(options: BuildMetadataOptions): Metadata {
   const {
@@ -42,6 +42,14 @@ export function buildMetadata(options: BuildMetadataOptions): Metadata {
   } = options;
 
   const resolvedTitle = fullTitle(title);
+  const image = index
+    ? socialImage(path, title)
+    : {
+        url: absoluteUrl('/opengraph-image.png'),
+        width: 1200,
+        height: 630,
+        alt: SITE.name,
+      };
 
   return {
     title,
@@ -58,22 +66,13 @@ export function buildMetadata(options: BuildMetadataOptions): Metadata {
       title: resolvedTitle,
       description,
       locale: 'en_US',
-      // Explicitly carry the branded image so per-page openGraph does not drop
-      // the site-wide file-based Open Graph image.
-      images: [
-        {
-          url: '/opengraph-image.png',
-          width: 1200,
-          height: 630,
-          alt: SITE.name,
-        },
-      ],
+      images: [image],
     },
     twitter: {
       card: 'summary_large_image',
       title: resolvedTitle,
       description,
-      images: ['/twitter-image.png'],
+      images: [image],
     },
   };
 }

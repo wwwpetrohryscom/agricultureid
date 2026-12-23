@@ -1,3 +1,5 @@
+import { seasonStudies, seasonPath } from '@/lib/calendars/season-studies';
+import { studyRows } from '@/lib/calendars/season-comparison';
 import { regionalPath, regionalStudies } from '@/lib/geo/potential';
 import { registryStudies, registryStudyPath } from '@/lib/registries/studies';
 import { authorityStudies, studyPath } from '@/lib/authorities/studies';
@@ -430,6 +432,16 @@ export function registryNavModel(): Map<string, Set<string>> {
     for (const row of study.rows) {
       add(path, authorityPath(row.slug));
       add(authorityPath(row.slug), path);
+    }
+  }
+
+  for (const study of seasonStudies) {
+    const path = seasonPath(study);
+    add('/compare', path);
+    add(CALENDARS_HUB_PATH, path);
+    for (const crop of new Set(studyRows(study).map((r) => r.crop))) {
+      add(path, cropCalendarPath(crop));
+      add(cropCalendarPath(crop), path);
     }
   }
 

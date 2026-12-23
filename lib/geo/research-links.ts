@@ -1,6 +1,8 @@
+import { additionalTopics } from './additional-topics';
 import { relatedTopics } from './related-topics';
 export const researchGroups = [
   ...relatedTopics,
+  ...additionalTopics,
   {
     paths: [
       '/countries/australia/regions',

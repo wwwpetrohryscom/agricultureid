@@ -1,3 +1,4 @@
+import { socialImage } from '@/lib/seo/social';
 import type { Metadata } from 'next';
 import '@/styles/globals.css';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -8,6 +9,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { organizationSchema, websiteSchema } from '@/lib/schema/jsonld';
 import { SITE } from '@/lib/site';
 
+const image = socialImage('/', SITE.tagline);
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
@@ -36,20 +38,13 @@ export const metadata: Metadata = {
     description: SITE.description,
     url: SITE.url,
     locale: 'en_US',
-    images: [
-      {
-        url: '/opengraph-image.png',
-        width: 1200,
-        height: 630,
-        alt: `${SITE.name} — Global Agriculture Knowledge`,
-      },
-    ],
+    images: [image],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${SITE.name} — ${SITE.tagline}`,
     description: SITE.description,
-    images: ['/twitter-image.png'],
+    images: [image],
   },
   category: 'Agriculture',
   formatDetection: { telephone: false },

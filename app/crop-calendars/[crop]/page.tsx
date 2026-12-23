@@ -1,3 +1,4 @@
+import { seasonalCalendars } from '@/lib/calendars/season-studies';
 import { calendarStudies } from '@/lib/calendars/studies';
 import { CultivarReading } from '@/components/content/CultivarReading';
 import { CalendarStudy } from '@/components/calendars/CalendarStudy';
@@ -74,6 +75,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return buildMetadata({
     title: `${c.title} Planting and Harvest Calendar`,
     description:
+      seasonalCalendars.get(crop)?.description ??
       calendarStudies.get(crop)?.description ??
       SEASON_PROGRESS.get(crop)?.description ??
       `Usual sowing and harvest windows for ${c.title.toLowerCase()} with ${calendarCoverage(entries)}. Find the region, season and source for each window.`,
@@ -102,6 +104,7 @@ export default async function CropCalendarPage({ params }: Params) {
           webPageSchema({
             name: `${c.title} planting and harvest calendar`,
             description:
+              seasonalCalendars.get(crop)?.description ??
               calendarStudies.get(crop)?.description ??
               SEASON_PROGRESS.get(crop)?.description ??
               `Usual sowing and harvest windows for ${c.title.toLowerCase()} by jurisdiction.`,
@@ -136,7 +139,7 @@ export default async function CropCalendarPage({ params }: Params) {
             About {c.title.toLowerCase()}
           </Link>
         </p>
-        {calendarStudies.has(crop) && (
+        {(calendarStudies.has(crop) || seasonalCalendars.has(crop)) && (
           <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-forest-800 underline underline-offset-4">
             <a href="#compare-seasons">Compare regions and seasons</a>
             <a href="#country-index">Browse all countries</a>

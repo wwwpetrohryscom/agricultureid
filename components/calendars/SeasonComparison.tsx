@@ -1,0 +1,249 @@
+import { Container } from '@/components/ui/Container';
+import { Breadcrumbs } from '@/components/navigation/Breadcrumbs';
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
+import { SiteLink } from '@/components/navigation/SiteLink';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { webPageSchema } from '@/lib/schema/jsonld';
+import { pageBreadcrumbs } from '@/lib/seo/breadcrumbs';
+import { requireSource } from '@/lib/sources/registry';
+import { FAO_CALENDAR_SNAPSHOT } from '@/data/calendars/fao';
+import {
+  seasonStudies,
+  seasonPath,
+  seasonReviewed,
+  seasonArticles,
+  type SeasonStudy,
+} from '@/lib/calendars/season-studies';
+import { sharedDates, studyRows } from '@/lib/calendars/season-comparison';
+import { months, seasonsCsv } from '@/lib/calendars/timeline';
+import { Band } from './SeasonBand';
+
+const link =
+  'font-medium text-forest-800 underline decoration-olive-400 underline-offset-4 hover:decoration-forest-800';
+const heading = 'font-serif text-2xl font-bold leading-tight text-forest-950';
+
+export function SeasonDirectory() {
+  return (
+    <section
+      id="season-directory"
+      aria-labelledby="crop-season-title"
+      className="mt-8 scroll-mt-24"
+    >
+      <h2 className={heading} id="crop-season-title">
+        Seasonal comparisons
+      </h2>
+      <p className="mt-2 max-w-3xl leading-7 text-ink-700">
+        See which planting and harvest dates coincide. Each comparison includes
+        local records, a timeline and a CSV download.
+      </p>
+      <ul className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        {seasonStudies.map((s) => (
+          <li key={s.slug} className="rounded-card border border-ink-200 p-4">
+            <SiteLink className={link} href={seasonPath(s)}>
+              {s.title}
+            </SiteLink>
+            <p className="mt-2 text-sm leading-6 text-ink-700">{s.question}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+function total(value: ReturnType<typeof sharedDates>) {
+  if (!value) return 'Unknown';
+  return String(value.count) + (value.annual ? ' *' : '');
+}
+export function SeasonComparison({ study }: { study: SeasonStudy }) {
+  const path = seasonPath(study);
+  const source = requireSource('fao-crop-calendar');
+  const rows = studyRows(study);
+  const journal = '/journal/data/' + study.journal;
+  const annual = study.pairs.some(([a, b]) =>
+    ['sow', 'harvest'].some((k) => {
+      const op = k === 'sow' ? 'sow' : 'harvest';
+      return sharedDates(rows[a]![op], rows[b]![op])?.annual;
+    }),
+  );
+  return (
+    <Container className="py-8 lg:py-10">
+      <JsonLd
+        data={{
+          ...webPageSchema({
+            name: study.title,
+            description: study.answer,
+            path,
+          }),
+          dateModified: seasonReviewed,
+          citation: [source.url],
+          about: Array.from(new Set(rows.map((r) => r.name)), (name) => ({
+            '@type': 'Thing',
+            name,
+          })),
+        }}
+      />
+      <Breadcrumbs
+        items={[
+          ...pageBreadcrumbs('Compare', '/compare'),
+          { name: study.title, path },
+        ]}
+      />
+      <header className="mt-6 max-w-3xl">
+        <p className="text-sm font-semibold uppercase tracking-wide text-olive-700">
+          Crop calendars · {rows[0]!.country}
+        </p>
+        <h1 className="mt-2 break-words font-serif text-3xl font-bold leading-tight text-forest-950 sm:text-4xl">
+          {study.title}
+        </h1>
+        <h2 className="mt-6 text-lg font-semibold text-forest-950">
+          {study.question}
+        </h2>
+        <p className="mt-2 text-lg leading-8 text-ink-700">{study.answer}</p>
+      </header>
+      <section className="mt-7" aria-labelledby="dates-title">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className={heading} id="dates-title">
+            Planting and harvest windows
+          </h2>
+          <a
+            className="rounded-md bg-forest-800 px-4 py-2 text-sm font-semibold text-white hover:bg-forest-950"
+            href={
+              'data:text/csv;charset=utf-8,' +
+              encodeURIComponent('\uFEFF' + seasonsCsv('', rows))
+            }
+            download={study.slug + '.csv'}
+          >
+            Download {rows.length} records (CSV)
+          </a>
+        </div>
+        <ol className="mt-4 grid gap-4 md:grid-cols-2" id="season-records">
+          {rows.map((r, i) => (
+            <li
+              className="min-w-0 rounded-card border border-ink-200 bg-[#FAFAF7] p-4"
+              key={r.id}
+            >
+              <h3 className="font-serif text-xl font-bold text-forest-950">
+                {i + 1}. {r.label}
+              </h3>
+              <p className="mt-1 text-sm leading-6 text-ink-700">{r.place}</p>
+              <div
+                aria-hidden="true"
+                className="mt-4 grid grid-cols-12 text-center text-xs text-ink-600"
+              >
+                {months.map((m) => (
+                  <span key={m}>{m[0]}</span>
+                ))}
+              </div>
+              <Band label="Planting" window={r.sow} />
+              <Band label="Harvest" window={r.harvest} />
+              <p className="mt-4 text-sm leading-6 text-ink-700">
+                <SiteLink
+                  className={link}
+                  href={'/crop-calendars/' + r.crop + '#' + r.id}
+                >
+                  {r.name} calendar
+                </SiteLink>{' '}
+                · FAO <time dateTime={r.vintage}>{r.vintage}</time>
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="mt-8 max-w-3xl" aria-labelledby="shared-dates">
+        <h2 className={heading} id="shared-dates">
+          How many dates coincide?
+        </h2>
+        <p className="mt-2 leading-7 text-ink-700">
+          Each pair refers to the numbered records above. Counts include the
+          first and last date on a 365-day calendar. A period that crosses New
+          Year continues in January.
+        </p>
+        <table className="mt-4 w-full text-left text-sm sm:text-base">
+          <caption className="sr-only">
+            Number of common calendar dates for each operation
+          </caption>
+          <thead className="bg-olive-50 text-forest-950">
+            <tr>
+              <th scope="col" className="p-2">
+                Records
+              </th>
+              <th scope="col" className="p-2 text-right">
+                Planting
+              </th>
+              <th scope="col" className="p-2 text-right">
+                Harvest
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {study.pairs.map(([a, b]) => (
+              <tr
+                key={a + '-' + b}
+                className="border-b border-ink-100 tabular-nums"
+              >
+                <th scope="row" className="p-2">
+                  {a + 1} and {b + 1}
+                </th>
+                {(['sow', 'harvest'] as const).map((k) => (
+                  <td key={k} className="p-2 text-right">
+                    {total(sharedDates(rows[a]![k], rows[b]![k]))}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {annual && (
+          <p className="mt-2 text-sm leading-6">
+            * At least one record covers the whole year. This count cannot
+            identify a peak.
+          </p>
+        )}
+        {rows.some((r) => !r.harvest || !r.sow) && (
+          <p className="mt-2 text-sm leading-6">
+            Unknown means at least one operation is missing. Zero means the two
+            reported periods have no dates in common.
+          </p>
+        )}
+        <p className="mt-4 leading-7">{study.note}</p>
+        <p className="mt-4 text-sm leading-6 text-ink-700">
+          Source ·{' '}
+          <a className={link} href={source.url}>
+            FAO Crop Calendar
+          </a>
+          . AgricultureID calculated the overlaps from the{' '}
+          {FAO_CALENDAR_SNAPSHOT.retrievedAt} extract. Dates beside the records
+          show the original zone updates. These seasonal windows describe usual
+          practice and cannot predict individual field dates or crop volumes.
+        </p>
+      </section>
+      <nav
+        className="mt-8 rounded-card border border-olive-200 bg-olive-50 p-4"
+        aria-label="Related seasonal analysis"
+      >
+        <h2 className={heading}>Explore the evidence</h2>
+        <ul className="mt-2 space-y-3">
+          <li>
+            <SiteLink className={link} href={journal}>
+              Journal · {seasonArticles.get(journal)}
+            </SiteLink>
+          </li>
+          {seasonStudies
+            .filter((s) => s.journal === study.journal && s.slug !== study.slug)
+            .map((s) => (
+              <li key={s.slug}>
+                <SiteLink className={link} href={seasonPath(s)}>
+                  {s.title}
+                </SiteLink>
+              </li>
+            ))}
+          <li>
+            <SiteLink className={link} href="/crop-calendars">
+              All crop calendars
+            </SiteLink>
+          </li>
+        </ul>
+      </nav>
+      <ResearchLinks path={path} />
+    </Container>
+  );
+}

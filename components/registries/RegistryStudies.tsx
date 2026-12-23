@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import { SiteLink } from '@/components/navigation/SiteLink';
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -267,6 +268,7 @@ export function RegistryComparison({ study }: { study: RegistryStudy }) {
         </div>
       </section>
       <AuthorityNonAffiliationNotice />
+      <ResearchLinks path={path} />
     </Container>
   );
 }

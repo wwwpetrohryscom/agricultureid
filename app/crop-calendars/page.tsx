@@ -1,3 +1,5 @@
+import { seasonalCalendars } from '@/lib/calendars/season-studies';
+import { SeasonDirectory } from '@/components/calendars/SeasonComparison';
 import { SeasonArticles } from '@/components/calendars/CalendarLinks';
 import { calendarStudies } from '@/lib/calendars/studies';
 import type { Metadata } from 'next';
@@ -69,6 +71,7 @@ export default function CropCalendarsPage() {
       </aside>
 
       <SeasonArticles />
+      <SeasonDirectory />
       <h2 className="mt-8 font-serif text-2xl font-bold text-forest-950">
         Compare two seasonal records
       </h2>
@@ -77,17 +80,20 @@ export default function CropCalendarsPage() {
         table as CSV.
       </p>
       <ul className="mt-3 flex flex-wrap gap-2">
-        {Array.from(calendarStudies.keys(), (slug) => (
-          <li key={slug}>
-            <Link
-              prefetch={false}
-              href={cropCalendarPath(slug) + '#compare-seasons'}
-              className="inline-block rounded-full border border-olive-300 bg-olive-50 px-3 py-2 text-sm text-forest-800 hover:underline"
-            >
-              {titleOf(slug)}
-            </Link>
-          </li>
-        ))}
+        {Array.from(
+          [...calendarStudies.keys(), ...seasonalCalendars.keys()],
+          (slug) => (
+            <li key={slug}>
+              <Link
+                prefetch={false}
+                href={cropCalendarPath(slug) + '#compare-seasons'}
+                className="inline-block rounded-full border border-olive-300 bg-olive-50 px-3 py-2 text-sm text-forest-800 hover:underline"
+              >
+                {titleOf(slug)}
+              </Link>
+            </li>
+          ),
+        )}
       </ul>
       <h2 className="mt-8 font-serif text-2xl font-bold text-forest-950">
         All crop calendars

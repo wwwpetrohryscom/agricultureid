@@ -72,6 +72,13 @@ describe('Regional agricultural potential', () => {
             // Journal is published separately and has its own sitemap.
             if (l.href.startsWith('/journal/')) {
               expect([
+                '/journal/crops/sunflower-rapeseed-zimbabwe-zambia',
+                '/journal/data/crop-food-livestock-index-gaps',
+                '/journal/data/egypt-potato-sugar-beet-seasons',
+                '/journal/data/iowa-corn-soybean-fieldwork',
+                '/journal/data/rural-residents-agricultural-employment-gdp',
+                '/journal/features/reading-a-pesticide-register',
+                '/journal/inputs/a-product-name-is-not-an-authorisation',
                 '/journal/guides/verified-partial-and-not-yet-indexed',
                 '/journal/regulations/bixlozone-approved-in-the-eu',
                 '/journal/research/a-variety-name-is-not-a-variety-identity',

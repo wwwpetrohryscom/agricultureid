@@ -3,6 +3,7 @@ import type { SeasonalWindow } from '@/types/calendar';
 // This module also runs in the browser. Keep the full calendar registry on the server.
 export type SeasonRow = {
   id: string;
+  crop?: string;
   country: string;
   code: string;
   place: string;
@@ -15,7 +16,7 @@ export type SeasonRow = {
 export const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(
   ' ',
 );
-const days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+export const days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 // A month takes one column. Endpoints include the complete last day. Never
 // convert this recurring month/day pair to a Date in the visitor's time zone.
@@ -83,7 +84,7 @@ export function seasonsCsv(crop: string, records: SeasonRow[]) {
   return [
     headers,
     ...records.map((r) => [
-      crop,
+      r.crop ?? crop,
       r.country,
       r.code,
       r.place,
@@ -92,7 +93,10 @@ export function seasonsCsv(crop: string, records: SeasonRow[]) {
       ...dates(r.harvest),
       r.agency,
       r.vintage,
-      'https://agricultureid.com/crop-calendars/' + crop + '#' + r.id,
+      'https://agricultureid.com/crop-calendars/' +
+        (r.crop ?? crop) +
+        '#' +
+        r.id,
     ]),
   ]
     .map((row) => row.map(csvCell).join(','))

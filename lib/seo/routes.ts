@@ -1,4 +1,9 @@
 import {
+  seasonReviewed,
+  seasonPath,
+  seasonStudies,
+} from '@/lib/calendars/season-studies';
+import {
   REGIONAL_REVIEWED,
   regionalPath,
   regionalStudies,
@@ -455,6 +460,12 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
   }));
 
   comparisonRoutes.push(
+    ...seasonStudies.map((study) => ({
+      path: seasonPath(study),
+      lastModified: seasonReviewed,
+      changeFrequency: 'monthly' as const,
+      priority: 0.5,
+    })),
     ...regionalStudies.map((study) => ({
       path: regionalPath(study),
       lastModified: REGIONAL_REVIEWED,

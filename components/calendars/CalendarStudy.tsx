@@ -1,3 +1,9 @@
+import {
+  seasonStudies,
+  seasonArticles,
+  seasonPath,
+  seasonalCalendars,
+} from '@/lib/calendars/season-studies';
 import { calendarStudies, analyses } from '@/lib/calendars/studies';
 import { countryName } from '@/lib/geo/registry';
 import { requireSource } from '@/lib/sources/registry';
@@ -13,7 +19,11 @@ export function CalendarStudy({
   crop: string;
   entries: CropCalendarEntry[];
 }) {
-  const study = calendarStudies.get(crop);
+  const study = calendarStudies.get(crop) ?? seasonalCalendars.get(crop);
+  const related = seasonStudies.filter((s) =>
+    s.records.some((id) => entries.some((e) => e.id === id)),
+  );
+
   if (!study) return null;
   const rows: SeasonRow[] = entries.map((e) => {
     const usda = e.sourceReferences.includes('usda-usual-planting-dates');
@@ -52,9 +62,17 @@ export function CalendarStudy({
       <p className="mt-3 max-w-4xl leading-7">{study.answer}</p>
       <p className="mt-2 text-sm">
         <SiteLink className={link} href={study.article}>
-          Journal · {analyses.get(study.article)}
+          Journal ·{' '}
+          {analyses.get(study.article) ?? seasonArticles.get(study.article)}
         </SiteLink>
       </p>
+      {related.map((s) => (
+        <p key={s.slug} className="mt-2 text-sm">
+          <SiteLink className={link} href={seasonPath(s)}>
+            Compare · {s.title}
+          </SiteLink>
+        </p>
+      ))}
       <SeasonExplorer
         key={crop}
         examples={study.examples}
@@ -86,12 +104,14 @@ export function CalendarStudy({
             </>
           )}
         </p>
-        <SiteLink
-          className={link}
-          href={'/agricultural-markets/' + study.market}
-        >
-          Compare annual production and market data
-        </SiteLink>
+        {'market' in study && (
+          <SiteLink
+            className={link}
+            href={'/agricultural-markets/' + study.market}
+          >
+            Compare annual production and market data
+          </SiteLink>
+        )}
       </div>
     </section>
   );

@@ -1,3 +1,5 @@
+import { SeasonComparison } from '@/components/calendars/SeasonComparison';
+import { seasonPath, seasonStudies } from '@/lib/calendars/season-studies';
 import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import { regionalPath, regionalStudies } from '@/lib/geo/potential';
 import { RegionalComparison } from '@/components/geo/RegionalStudies';
@@ -31,6 +33,7 @@ type Params = { params: Promise<{ type: string; slug: string }> };
 
 export function generateStaticParams() {
   return [
+    ...seasonStudies.map(({ slug }) => ({ type: 'seasons', slug })),
     ...regionalStudies.map(({ slug }) => ({ type: 'regions', slug })),
     ...registryStudies.map(({ slug }) => ({ type: 'registries', slug })),
     ...authorityStudies.map(({ slug }) => ({ type: 'authorities', slug })),
@@ -43,6 +46,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { type, slug } = await params;
+  if (type === 'seasons') {
+    const study = seasonStudies.find((s) => s.slug === slug);
+    return study
+      ? buildMetadata({
+          title: study.title,
+          description: study.answer,
+          path: seasonPath(study),
+        })
+      : {};
+  }
   if (type === 'regions') {
     const study = regionalStudies.find((s) => s.slug === slug);
     return study
@@ -84,6 +97,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function ComparisonPage({ params }: Params) {
   const { type, slug } = await params;
+  if (type === 'seasons') {
+    const study = seasonStudies.find((s) => s.slug === slug);
+    if (!study) notFound();
+    return <SeasonComparison study={study} />;
+  }
   if (type === 'regions') {
     const study = regionalStudies.find((s) => s.slug === slug);
     if (!study) notFound();

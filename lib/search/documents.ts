@@ -1,3 +1,4 @@
+import { seasonPath, seasonStudies } from '@/lib/calendars/season-studies';
 import {
   regionalDescription,
   regionalPath,
@@ -494,6 +495,17 @@ export function buildSearchDocuments(): SearchDoc[] {
       'cereal yield kg per hectare',
     ],
   };
+  for (const s of seasonStudies)
+    docs.push({
+      id: 'comparison:' + s.slug,
+      type: 'comparison',
+      route: seasonPath(s),
+      title: s.title,
+      names: ['seasonal comparison'],
+      category: 'Comparison · Crop seasons',
+      summary: s.answer,
+      facets: { entityType: ['comparison'], category: ['seasons'] },
+    });
   for (const s of regionalStudies)
     docs.push({
       id: 'comparison:' + s.slug,

@@ -1,3 +1,4 @@
+import { SeasonDirectory } from '@/components/calendars/SeasonComparison';
 import { RegionalDirectory } from '@/components/geo/RegionalStudies';
 import { RegistryDirectory } from '@/components/registries/RegistryStudies';
 import { AuthorityDirectory } from '@/components/authorities/AuthorityStudies';
@@ -43,10 +44,16 @@ export default function ComparePage() {
       <PageIntro
         eyebrow="Compare"
         title="Agricultural comparisons"
-        lead="Compare crops, varieties, breeds, fertilizers, regional yields, countries, official registries and regulatory systems. Each comparison explains what the sources establish and where their coverage ends."
+        lead="Compare crops, varieties, breeds, fertilizers, regional yields, seasonal windows, countries, official registries and regulatory systems. Each comparison explains what the sources establish and where their coverage ends."
         crumbs={pageBreadcrumbs(TITLE, PATH)}
       />
-      <p className="mt-4">
+      <p className="mt-4 flex flex-wrap gap-4">
+        <a
+          className="font-medium text-forest-800 underline underline-offset-4"
+          href="#season-directory"
+        >
+          Compare planting and harvest dates
+        </a>
         <a
           className="font-medium text-forest-800 underline underline-offset-4"
           href="#regional-directory"
@@ -87,6 +94,7 @@ export default function ComparePage() {
           );
         })}
       </div>
+      <SeasonDirectory />
       <RegionalDirectory />
       <RegistryDirectory />
       <AuthorityDirectory />
