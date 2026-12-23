@@ -43,7 +43,7 @@ export const badenWurttemberg: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Baden-Württemberg are published by the State Statistical Office (Statistisches Landesamt) and Destatis and are not reproduced numerically here.',
+    'Subnational statistics for Baden-Württemberg are published by the State Statistical Office (Statistisches Landesamt) and Destatis. The figures above refer only to the stated crop and reporting period.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -67,6 +67,6 @@ export const badenWurttemberg: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'The Land’s agriculture is strongly differentiated by altitude, so warm-valley cropping and cool-upland grassland systems should not be averaged into a single representative pattern.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

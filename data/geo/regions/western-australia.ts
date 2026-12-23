@@ -41,7 +41,7 @@ export const westernAustralia: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics are published by ABARES and the Australian Bureau of Statistics and are not reproduced numerically here.',
+    'Subnational statistics are published by ABARES and the Australian Bureau of Statistics. The figures above refer only to the stated crop and reporting period.',
   sourceReferences: [
     { sourceId: 'fao', citedFor: 'Crop and livestock system context' },
     {
@@ -57,10 +57,10 @@ export const westernAustralia: RegionProfile = {
   ],
   limitations: [
     'Boundaries and administrative classification follow the official ISO 3166-2 system (AU-WA).',
-    'Any statistics from official bodies are dated and source-specific; none are reproduced here.',
+    'When updating the comparison, use the same statistical release for both regions.',
     'Canola is the commercial oilseed-rape crop.',
     'Cropping is winter-rainfall dependent, and dryland salinity constrains parts of the wheatbelt.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

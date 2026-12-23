@@ -40,7 +40,7 @@ export const alberta: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics are published by Statistics Canada and Agriculture and Agri-Food Canada and are not reproduced numerically here.',
+    'Subnational statistics are published by Statistics Canada and Agriculture and Agri-Food Canada. The figures above refer only to the stated crop and reporting period.',
   sourceReferences: [
     { sourceId: 'fao', citedFor: 'Crop and livestock system context' },
     {
@@ -56,10 +56,10 @@ export const alberta: RegionProfile = {
   ],
   limitations: [
     'Boundaries and administrative classification follow the official ISO 3166-2 system (CA-AB).',
-    'Any statistics from official bodies are dated and source-specific; none are reproduced here.',
+    'When updating the comparison, use the same statistical release for both regions.',
     'Canola is the commercial oilseed-rape crop; beef cattle numbers concentrate in the south.',
     'The semi-arid southeast (Palliser Triangle) is markedly drier than the central parkland.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

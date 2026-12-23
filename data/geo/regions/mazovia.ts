@@ -43,7 +43,7 @@ export const mazovia: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Mazovia are published by Statistics Poland (GUS) and its regional office and are not reproduced numerically here.',
+    'Subnational statistics for Mazovia are published by Statistics Poland (GUS) and its regional office. The figures above refer only to the stated crop and reporting period.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -67,6 +67,6 @@ export const mazovia: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'Farm structure is dominated by small holdings, and the intensive Grójec fruit belt is atypical of the wider voivodeship, so regional averages mask that concentration.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

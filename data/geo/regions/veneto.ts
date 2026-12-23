@@ -42,7 +42,7 @@ export const veneto: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Veneto are published by the Regione, ISTAT and CREA and are not reproduced numerically here.',
+    'Subnational statistics for Veneto are published by the Regione, ISTAT and CREA. The figures above refer only to the stated crop and reporting period.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -66,6 +66,6 @@ export const veneto: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'High-value viticulture on the hills and intensive arable and livestock farming on the plain follow very different economics, so region-wide aggregates blur that distinction.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

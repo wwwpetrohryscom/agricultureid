@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import { AuthorityRecords } from '@/components/authorities/AuthorityStudies';
 import { serviceDescription } from '@/lib/authorities/studies';
 import { OfficialPaths } from '@/components/registries/ReferencePaths';
@@ -278,6 +279,7 @@ export default async function AuthorityPage({ params }: Params) {
         </Link>
       </p>
       <OfficialPaths type="authority" id={a.id} />
+      <ResearchLinks path={authorityPath(slug)} />
     </Container>
   );
 }

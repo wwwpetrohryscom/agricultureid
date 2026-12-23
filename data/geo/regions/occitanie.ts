@@ -40,7 +40,7 @@ export const occitanie: RegionProfile = {
     },
   ],
   dataCoverage:
-    "Descriptive profile; subnational statistics for Occitanie are published by Agreste (Ministère de l'Agriculture) and are not reproduced numerically here.",
+    "Subnational statistics for Occitanie are published by Agreste (Ministère de l'Agriculture). The figures above refer only to the stated crop and reporting period.",
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -60,6 +60,6 @@ export const occitanie: RegionProfile = {
     'Any production statistics are dated, source-specific and periodically revised; read them with their year and dataset version.',
     'The region spans Mediterranean, oceanic and mountain zones, so regional totals blend distinct farming systems.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

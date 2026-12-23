@@ -45,7 +45,7 @@ export const saoPaulo: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for São Paulo are published by IBGE, CONAB, IAC/IEA and Embrapa and are not reproduced numerically here.',
+    'Subnational statistics for São Paulo are published by IBGE, CONAB, IAC/IEA and Embrapa. The figures above refer only to the stated crop and reporting period.',
   sourceReferences: [
     { sourceId: 'embrapa', citedFor: 'Sugarcane, citrus and coffee agronomy' },
     { sourceId: 'faostat', citedFor: 'National production and yield context' },
@@ -61,6 +61,6 @@ export const saoPaulo: RegionProfile = {
     'Any production statistics are dated, source-specific and periodically revised; read them with their year and dataset version.',
     'Sugar–ethanol and citrus output is tied to processing capacity, so cropping patterns shift with mill and juice-industry demand.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

@@ -1,3 +1,5 @@
+import { RegionalEvidence } from '@/components/geo/RegionalStudies';
+import { regionalDescription } from '@/lib/geo/potential';
 import { NearbyProfiles } from '@/components/geo/GeographyLinks';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -35,7 +37,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!r) return {};
   return buildMetadata({
     title: `${r.name} agriculture`,
-    description: `Explore farming in ${r.name} (${r.officialCode}), including local climate, agricultural land, crop systems and livestock.`,
+    description:
+      regionalDescription(regionPath(r)) ??
+      `Explore farming in ${r.name} (${r.officialCode}), including local climate, agricultural land, crop systems and livestock.`,
     path: regionPath(r),
   });
 }
@@ -65,7 +69,7 @@ export default async function RegionPage({ params }: Params) {
       <JsonLd
         data={webPageSchema({
           name: `${r.name} agriculture`,
-          description: r.agriculturalLandContext,
+          description: regionalDescription(path) ?? r.agriculturalLandContext,
           path,
         })}
       />
@@ -137,6 +141,7 @@ export default async function RegionPage({ params }: Params) {
         </p>
       )}
 
+      <RegionalEvidence path={path} />
       {r.statistic && (
         <p className="mt-3 rounded-card border border-ink-100 bg-white p-3 text-sm">
           <span className="font-semibold">{r.statistic.label}:</span>{' '}

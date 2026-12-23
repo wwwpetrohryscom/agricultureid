@@ -42,7 +42,7 @@ export const saskatchewan: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics are published by Statistics Canada and Agriculture and Agri-Food Canada and are not reproduced numerically here.',
+    'Subnational statistics are published by Statistics Canada and Agriculture and Agri-Food Canada. The figures above refer only to the stated crop and reporting period.',
   sourceReferences: [
     { sourceId: 'fao', citedFor: 'Crop and livestock system context' },
     {
@@ -59,10 +59,10 @@ export const saskatchewan: RegionProfile = {
   ],
   limitations: [
     'Boundaries and administrative classification follow the official ISO 3166-2 system (CA-SK).',
-    'Any statistics from official bodies are dated and source-specific; none are reproduced here.',
+    'When updating the comparison, use the same statistical release for both regions.',
     'Canola is the commercial oilseed-rape crop; durum is reported under the general wheat entry.',
     'Cropping is strongly moisture-limited, so year-to-year area and yield vary with precipitation.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

@@ -1,3 +1,5 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
+import { RegionalDirectory } from '@/components/geo/RegionalStudies';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -82,6 +84,8 @@ export default async function CountryRegionsPage({ params }: Params) {
           </li>
         ))}
       </ul>
+      <RegionalDirectory country={country} />
+      <ResearchLinks path={path} />
     </Container>
   );
 }

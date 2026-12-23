@@ -1,3 +1,4 @@
+import { regionalPath, regionalStudies } from '@/lib/geo/potential';
 import { registryStudies, registryStudyPath } from '@/lib/registries/studies';
 import { authorityStudies, studyPath } from '@/lib/authorities/studies';
 import {
@@ -432,6 +433,16 @@ export function registryNavModel(): Map<string, Set<string>> {
     }
   }
 
+  for (const study of regionalStudies) {
+    const path = regionalPath(study);
+    add('/compare', path);
+    for (const row of study.rows) {
+      add('/compare', row.path);
+      add(row.path.split('/regions/')[0] + '/regions', path);
+      add(row.path, path);
+      add(path, row.path);
+    }
+  }
   for (const study of registryStudies) {
     const path = registryStudyPath(study);
     add('/compare', path);

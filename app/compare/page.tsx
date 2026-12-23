@@ -1,3 +1,4 @@
+import { RegionalDirectory } from '@/components/geo/RegionalStudies';
 import { RegistryDirectory } from '@/components/registries/RegistryStudies';
 import { AuthorityDirectory } from '@/components/authorities/AuthorityStudies';
 import type { Metadata } from 'next';
@@ -78,6 +79,7 @@ export default function ComparePage() {
           );
         })}
       </div>
+      <RegionalDirectory />
       <RegistryDirectory />
       <AuthorityDirectory />
     </Container>

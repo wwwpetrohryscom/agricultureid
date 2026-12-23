@@ -44,7 +44,7 @@ export const bahia: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Bahia are published by IBGE, CONAB, Embrapa and CEPLAC and are not reproduced numerically here.',
+    'Subnational statistics for Bahia are published by IBGE, CONAB, Embrapa and CEPLAC. The figures above refer only to the stated crop and reporting period.',
   sourceReferences: [
     {
       sourceId: 'embrapa',
@@ -64,6 +64,6 @@ export const bahia: RegionProfile = {
     'Any production statistics are dated, source-specific and periodically revised; read them with their year and dataset version.',
     'The state combines a modern western grain frontier, semi-arid smallholder farming and coastal cacao, so state totals blend very different systems.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

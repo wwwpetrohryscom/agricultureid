@@ -43,7 +43,7 @@ export const uttarPradesh: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational agricultural statistics for Uttar Pradesh are published by ICAR, the state agricultural universities, and the state Department of Agriculture (with national aggregates by FAO) and are not reproduced numerically here.',
+    'Subnational agricultural statistics for Uttar Pradesh are published by ICAR, the state agricultural universities, and the state Department of Agriculture (with national aggregates by FAO). The figures above refer only to the stated crop and reporting period.',
   sourceReferences: [
     { sourceId: 'icar', citedFor: 'Crop and livestock systems context' },
     { sourceId: 'fao', citedFor: 'National agricultural context' },
@@ -60,6 +60,6 @@ export const uttarPradesh: RegionProfile = {
     'Any agricultural statistics are dated and source-specific; where an official figure is not reproduced here, consult ICAR and the state Department of Agriculture directly.',
     'Descriptions of production leadership (e.g. sugarcane and milk) are qualitative; ranking depends on the year and reporting source.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

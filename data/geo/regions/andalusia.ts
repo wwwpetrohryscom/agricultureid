@@ -43,7 +43,7 @@ export const andalusia: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Andalusia are published by the Junta de Andalucía, MAPA and INE and are not reproduced numerically here.',
+    'Subnational statistics for Andalusia are published by the Junta de Andalucía, MAPA and INE. The figures above refer only to the stated crop and reporting period.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -67,6 +67,6 @@ export const andalusia: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'The community spans very different systems — irrigated intensive horticulture, rainfed olive and cereal farming, and extensive dehesa livestock — so region-wide aggregates obscure sharp internal contrasts.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

@@ -1,4 +1,9 @@
 import {
+  REGIONAL_REVIEWED,
+  regionalPath,
+  regionalStudies,
+} from '@/lib/geo/potential';
+import {
   registryStudies,
   registryStudyPath,
   studiesForRegistry,
@@ -450,6 +455,12 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
   }));
 
   comparisonRoutes.push(
+    ...regionalStudies.map((study) => ({
+      path: regionalPath(study),
+      lastModified: REGIONAL_REVIEWED,
+      changeFrequency: 'monthly' as const,
+      priority: 0.5,
+    })),
     ...registryStudies.map((study) => ({
       path: registryStudyPath(study),
       lastModified: REGISTRY_REVIEWED,

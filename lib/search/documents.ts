@@ -1,3 +1,8 @@
+import {
+  regionalDescription,
+  regionalPath,
+  regionalStudies,
+} from '@/lib/geo/potential';
 import { registryStudies, registryStudyPath } from '@/lib/registries/studies';
 import {
   authorityStudies,
@@ -489,6 +494,17 @@ export function buildSearchDocuments(): SearchDoc[] {
       'cereal yield kg per hectare',
     ],
   };
+  for (const s of regionalStudies)
+    docs.push({
+      id: 'comparison:' + s.slug,
+      type: 'comparison',
+      route: regionalPath(s),
+      title: s.title,
+      names: [s.title, s.question, s.crop, ...s.rows.map((r) => r.label)],
+      category: 'Comparison · Regional agriculture',
+      summary: s.answer,
+      facets: { entityType: ['comparison'], category: ['regions'] },
+    });
   for (const s of registryStudies)
     docs.push({
       id: 'comparison:' + s.slug,
@@ -539,7 +555,7 @@ export function buildSearchDocuments(): SearchDoc[] {
       names: [r.name, r.officialCode, ...(r.alternativeNames ?? [])],
       category: `${r.adminLevel}`,
       parent: r.countryCode,
-      summary: r.agriculturalLandContext,
+      summary: regionalDescription(regionPath(r)) ?? r.agriculturalLandContext,
       facets: { entityType: ['region'], country: [r.countryCode] },
     });
   }

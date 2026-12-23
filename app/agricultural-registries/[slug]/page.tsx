@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import { RegistryConnections } from '@/components/registries/RegistryStudies';
 import {
   GuidePanel,
@@ -231,6 +232,7 @@ export default async function RegistryPage({ params }: Params) {
         </Link>
       </p>
       <RegistryPaths slug={r.slug} id={r.id} />
+      <ResearchLinks path={registryPath(slug)} />
     </Container>
   );
 }

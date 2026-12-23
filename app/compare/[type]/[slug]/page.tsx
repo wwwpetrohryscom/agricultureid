@@ -1,3 +1,6 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
+import { regionalPath, regionalStudies } from '@/lib/geo/potential';
+import { RegionalComparison } from '@/components/geo/RegionalStudies';
 import { RegistryComparison } from '@/components/registries/RegistryStudies';
 import { registryStudies, registryStudyPath } from '@/lib/registries/studies';
 import { AuthorityComparison } from '@/components/authorities/AuthorityStudies';
@@ -28,6 +31,7 @@ type Params = { params: Promise<{ type: string; slug: string }> };
 
 export function generateStaticParams() {
   return [
+    ...regionalStudies.map(({ slug }) => ({ type: 'regions', slug })),
     ...registryStudies.map(({ slug }) => ({ type: 'registries', slug })),
     ...authorityStudies.map(({ slug }) => ({ type: 'authorities', slug })),
     ...COMPARISONS.map((c) => ({
@@ -39,6 +43,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { type, slug } = await params;
+  if (type === 'regions') {
+    const study = regionalStudies.find((s) => s.slug === slug);
+    return study
+      ? buildMetadata({
+          title: study.title,
+          description: study.answer,
+          path: regionalPath(study),
+        })
+      : {};
+  }
   if (type === 'registries') {
     const study = registryStudies.find((s) => s.slug === slug);
     return study
@@ -70,6 +84,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function ComparisonPage({ params }: Params) {
   const { type, slug } = await params;
+  if (type === 'regions') {
+    const study = regionalStudies.find((s) => s.slug === slug);
+    if (!study) notFound();
+    return <RegionalComparison study={study} />;
+  }
   if (type === 'registries') {
     const study = registryStudies.find((s) => s.slug === slug);
     if (!study) notFound();
@@ -159,6 +178,7 @@ export default async function ComparisonPage({ params }: Params) {
       </section>
 
       <SourceList references={c.sourceReferences} />
+      <ResearchLinks path={path} />
     </Container>
   );
 }

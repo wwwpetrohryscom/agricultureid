@@ -41,7 +41,7 @@ export const bretagne: RegionProfile = {
     },
   ],
   dataCoverage:
-    "Descriptive profile; subnational statistics for Bretagne are published by Agreste (Ministère de l'Agriculture) and are not reproduced numerically here.",
+    "Subnational statistics for Bretagne are published by Agreste (Ministère de l'Agriculture). The figures above refer only to the stated crop and reporting period.",
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -61,6 +61,6 @@ export const bretagne: RegionProfile = {
     'Any production statistics are dated, source-specific and periodically revised; read them with their year and dataset version.',
     'The high density of confined pig and poultry units makes nutrient management and water quality significant regional considerations.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

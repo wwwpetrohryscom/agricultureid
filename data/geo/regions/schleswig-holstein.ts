@@ -42,7 +42,7 @@ export const schleswigHolstein: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Schleswig-Holstein are published by the joint State Statistical Office (Statistikamt Nord) and Destatis and are not reproduced numerically here.',
+    'Subnational statistics for Schleswig-Holstein are published by the joint State Statistical Office (Statistikamt Nord) and Destatis. The figures above refer only to the stated crop and reporting period.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -66,6 +66,6 @@ export const schleswigHolstein: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'The strong west-to-east contrast between marsh, Geest and hill soils means Land-level averages mask very different cropping and grassland systems within short distances.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

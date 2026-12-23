@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -237,6 +238,7 @@ export default async function SupportProgramPage({ params }: Params) {
           ← All agricultural support programmes
         </Link>
       </p>
+      <ResearchLinks path={supportPath(slug)} />
     </Container>
   );
 }

@@ -43,7 +43,7 @@ export const greaterPoland: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Greater Poland are published by Statistics Poland (GUS) and its regional office and are not reproduced numerically here.',
+    'Subnational statistics for Greater Poland are published by Statistics Poland (GUS) and its regional office. The figures above refer only to the stated crop and reporting period.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -67,6 +67,6 @@ export const greaterPoland: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'The concentration of pig production creates localised nutrient-management pressures, and low rainfall makes yields sensitive to drought years rather than being stable from season to season.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

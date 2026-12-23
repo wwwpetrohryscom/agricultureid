@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import { ReferenceGuide } from '@/components/navigation/ReferenceLinks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -357,6 +358,7 @@ export default function ClimateAndWaterPage() {
         </p>
       </section>
       <ReferenceGuide section="climate-and-water" />
+      <ResearchLinks path={'/climate-and-water'} />
     </Container>
   );
 }

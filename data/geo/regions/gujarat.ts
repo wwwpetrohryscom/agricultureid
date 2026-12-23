@@ -42,7 +42,7 @@ export const gujarat: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational agricultural statistics for Gujarat are published by ICAR, the state agricultural universities, the state Department of Agriculture, and (for dairy) NDDB, with national aggregates by FAO, and are not reproduced numerically here.',
+    'Subnational agricultural statistics for Gujarat are published by ICAR, the state agricultural universities, the state Department of Agriculture, and (for dairy) NDDB, with national aggregates by FAO. The figures above refer only to the stated crop and reporting period.',
   sourceReferences: [
     { sourceId: 'icar', citedFor: 'Crop and livestock systems context' },
     { sourceId: 'fao', citedFor: 'National agricultural context' },
@@ -59,6 +59,6 @@ export const gujarat: RegionProfile = {
     'Any agricultural statistics are dated and source-specific; where an official figure is not reproduced here, consult ICAR, NDDB, and the state Department of Agriculture directly.',
     'Castor and some horticultural crops are noted qualitatively; no state-level output figures are asserted here.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

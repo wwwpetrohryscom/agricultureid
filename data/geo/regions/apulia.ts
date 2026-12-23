@@ -43,7 +43,7 @@ export const apulia: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Apulia are published by the Regione, ISTAT and CREA and are not reproduced numerically here.',
+    'Subnational statistics for Apulia are published by the Regione, ISTAT and CREA. The figures above refer only to the stated crop and reporting period.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -67,6 +67,6 @@ export const apulia: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'The Xylella fastidiosa epidemic has killed large numbers of olive trees in the Salento, so historical olive figures may not reflect the current, reduced productive area.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

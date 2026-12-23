@@ -43,7 +43,7 @@ export const castillaLaMancha: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Castilla-La Mancha are published by the regional government, MAPA and INE and are not reproduced numerically here.',
+    'Subnational statistics for Castilla-La Mancha are published by the regional government, MAPA and INE. The figures above refer only to the stated crop and reporting period.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -67,6 +67,6 @@ export const castillaLaMancha: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'Groundwater overdraft in the La Mancha aquifers makes the balance between irrigated and rainfed area sensitive to policy and drought, so a single snapshot may not reflect current water availability.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };
