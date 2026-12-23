@@ -1,3 +1,4 @@
+import { calendarStudies } from '@/lib/calendars/studies';
 import { harvestDescription } from '@/lib/geo/cereal-harvest';
 import {
   PUBLISHED_CONTENT,
@@ -681,7 +682,9 @@ export function buildSearchDocuments(): SearchDoc[] {
       ],
       category: 'Crop calendar',
       parent: crop.title,
-      summary: `Usual sowing and harvest windows for ${crop.title.toLowerCase()} with ${calendarCoverage(entries)}.`,
+      summary:
+        calendarStudies.get(cropSlug)?.description ??
+        `Usual sowing and harvest windows for ${crop.title.toLowerCase()} with ${calendarCoverage(entries)}.`,
       relationLabels: ['sowing window', 'harvest window', ...seasons],
       facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
     });

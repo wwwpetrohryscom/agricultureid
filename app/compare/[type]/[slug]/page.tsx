@@ -1,3 +1,4 @@
+import { CropCalendars } from '@/components/calendars/CalendarLinks';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
@@ -85,6 +86,12 @@ export default async function ComparisonPage({ params }: Params) {
       <ComparisonInsights resolved={resolved} />
       <section className="mt-8">
         <ComparisonTable resolved={resolved} />
+        {c.entityType === 'crop' && (
+          <CropCalendars
+            crops={resolved.columns.map((col) => col.id)}
+            title="Compare planting and harvest dates"
+          />
+        )}
       </section>
 
       <section className="mt-8">

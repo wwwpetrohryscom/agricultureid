@@ -1,3 +1,5 @@
+import { SeasonArticles } from '@/components/calendars/CalendarLinks';
+import { calendarStudies } from '@/lib/calendars/studies';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
@@ -66,6 +68,30 @@ export default function CropCalendarsPage() {
         {CALENDAR_CAVEAT}
       </aside>
 
+      <SeasonArticles />
+      <h2 className="mt-8 font-serif text-2xl font-bold text-forest-950">
+        Compare two seasonal records
+      </h2>
+      <p className="mt-2 text-sm text-ink-700">
+        Select a crop to compare regions or seasons and download the complete
+        table as CSV.
+      </p>
+      <ul className="mt-3 flex flex-wrap gap-2">
+        {Array.from(calendarStudies.keys(), (slug) => (
+          <li key={slug}>
+            <Link
+              prefetch={false}
+              href={cropCalendarPath(slug) + '#compare-seasons'}
+              className="inline-block rounded-full border border-olive-300 bg-olive-50 px-3 py-2 text-sm text-forest-800 hover:underline"
+            >
+              {titleOf(slug)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <h2 className="mt-8 font-serif text-2xl font-bold text-forest-950">
+        All crop calendars
+      </h2>
       <ul className="mt-8 divide-y divide-ink-100 border-y border-ink-100">
         {crops.map((slug) => {
           const entries = calendarsForCrop(slug);

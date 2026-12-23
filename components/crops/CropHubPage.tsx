@@ -1,3 +1,5 @@
+import { hasCalendar } from '@/lib/calendars/connections';
+import { cropCalendarPath } from '@/lib/calendars/registry';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { PageIntro } from '@/components/content/PageIntro';
@@ -88,6 +90,15 @@ export function CropHubPage({ hub }: { hub: CropHub }) {
                       <span className="ml-2 italic text-ink-600">
                         {c.acceptedScientificName}
                       </span>
+                      {hasCalendar(c.slug) && (
+                        <Link
+                          href={cropCalendarPath(c.slug)}
+                          prefetch={false}
+                          className="ml-2 text-xs text-forest-800 underline underline-offset-2"
+                        >
+                          {c.primaryCommonName} calendar
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

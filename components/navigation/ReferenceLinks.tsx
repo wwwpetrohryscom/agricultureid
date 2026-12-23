@@ -147,6 +147,10 @@ const guides: Record<string, [string, Ref[]]> = {
     'National registers and changes',
     [
       [
+        '/journal/features/reading-a-pesticide-register',
+        'How to read a product authorisation register',
+      ],
+      [
         '/agricultural-registries/ctgb-toelatingen',
         'Netherlands · Ctgb authorisations',
       ],
@@ -187,6 +191,10 @@ const guides: Record<string, [string, Ref[]]> = {
   'climate-and-water': [
     'Climate and water sources',
     [
+      [
+        '/journal/climate/how-to-read-the-drought-monitor',
+        'How to read the U.S. Drought Monitor',
+      ],
       [
         '/agricultural-registries/noaa-ncei-climate-normals',
         'US climate normals at NOAA',

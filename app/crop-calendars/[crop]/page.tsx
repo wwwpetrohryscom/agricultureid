@@ -1,3 +1,6 @@
+import { calendarStudies } from '@/lib/calendars/studies';
+import { CalendarStudy } from '@/components/calendars/CalendarStudy';
+import { PeerCalendars } from '@/components/calendars/CalendarLinks';
 import { SEASON_PROGRESS } from '@/lib/calendars/season-progress';
 import { SeasonProgress } from '@/components/calendars/SeasonProgress';
 import { StateCalendarExample } from '@/components/calendars/StateCalendarExample';
@@ -70,6 +73,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return buildMetadata({
     title: `${c.title} Planting and Harvest Calendar`,
     description:
+      calendarStudies.get(crop)?.description ??
       SEASON_PROGRESS.get(crop)?.description ??
       `Usual sowing and harvest windows for ${c.title.toLowerCase()} with ${calendarCoverage(entries)}. Find the region, season and source for each window.`,
     path: cropCalendarPath(crop),
@@ -97,6 +101,7 @@ export default async function CropCalendarPage({ params }: Params) {
           webPageSchema({
             name: `${c.title} planting and harvest calendar`,
             description:
+              calendarStudies.get(crop)?.description ??
               SEASON_PROGRESS.get(crop)?.description ??
               `Usual sowing and harvest windows for ${c.title.toLowerCase()} by jurisdiction.`,
             path: cropCalendarPath(crop),
@@ -130,6 +135,12 @@ export default async function CropCalendarPage({ params }: Params) {
             About {c.title.toLowerCase()}
           </Link>
         </p>
+        {calendarStudies.has(crop) && (
+          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-forest-800 underline underline-offset-4">
+            <a href="#compare-seasons">Compare regions and seasons</a>
+            <a href="#country-index">Browse all countries</a>
+          </p>
+        )}
         {season && (
           <nav
             aria-label="State examples"
@@ -180,6 +191,8 @@ export default async function CropCalendarPage({ params }: Params) {
         {CALENDAR_CAVEAT}
       </aside>
 
+      <CalendarStudy crop={crop} entries={entries} />
+      <PeerCalendars crop={crop} />
       {groups.length > 1 && (
         <nav
           className="mt-8 scroll-mt-24"

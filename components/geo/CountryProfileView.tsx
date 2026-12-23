@@ -1,3 +1,4 @@
+import { CountryCalendars } from '@/components/calendars/CalendarLinks';
 import { CountryRegions } from '@/components/geo/GeographyLinks';
 import {
   OfficialPaths,
@@ -159,6 +160,7 @@ export function CountryProfileView({
       </Section>
 
       <CountryRegions profile={profile} />
+      <CountryCalendars name={profile.name} code={profile.countryCode} />
       {/* 2. Latest verified snapshot */}
       <Section id="latest-data" heading="Latest verified data">
         <p className="mb-3 text-sm text-ink-600">

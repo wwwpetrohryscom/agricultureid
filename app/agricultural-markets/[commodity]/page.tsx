@@ -1,3 +1,4 @@
+import { MarketCalendar } from '@/components/calendars/CalendarLinks';
 import { HARVEST_STUDIES } from '@/lib/comparison/harvests';
 import { getComparison, comparisonPath } from '@/lib/comparison/registry';
 import { SOY_STUDY } from '@/lib/comparison/methods';
@@ -384,6 +385,7 @@ export default async function CommodityMarketPage({ params }: Params) {
           </section>
         );
       })}
+      <MarketCalendar market={commodity} />
       <RelatedTools path={MARKETS_HUB_PATH} />
     </Container>
   );
