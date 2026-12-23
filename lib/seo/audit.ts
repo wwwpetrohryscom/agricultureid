@@ -1,3 +1,4 @@
+import { authorityStudies, studyPath } from '@/lib/authorities/studies';
 import {
   PUBLISHED_CONTENT,
   contentUrlPath,
@@ -419,6 +420,16 @@ export function registryNavModel(): Map<string, Set<string>> {
 
   // Compare hub → each fixed comparison.
   for (const c of allComparisons()) add('/compare', comparisonPath(c));
+
+  for (const study of authorityStudies) {
+    const path = studyPath(study);
+    add('/compare', path);
+    add(AUTHORITIES_HUB_PATH, path);
+    for (const row of study.rows) {
+      add(path, authorityPath(row.slug));
+      add(authorityPath(row.slug), path);
+    }
+  }
 
   // Tools hub → each tool.
   for (const t of TOOLS) add('/tools', `/tools/${t.slug}`);

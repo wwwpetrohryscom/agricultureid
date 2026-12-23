@@ -1,3 +1,9 @@
+import {
+  authorityStudies,
+  studyPath,
+  studiesFor,
+  SERVICE_REVIEWED,
+} from '@/lib/authorities/studies';
 import { seriesGuides, SERIES_REVIEWED } from '@/lib/geo/series-guides';
 import { CULTIVAR_REVIEWED } from '@/lib/comparison/cultivar-studies';
 import { PRODUCTIVITY_REVIEWED } from '@/lib/comparison/productivity';
@@ -301,7 +307,8 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
     ['/', '2026-12-22'],
     ['/sources', HARVEST_REVIEWED],
     [CLIMATE_RISK_PATH, '2026-12-22'],
-    ['/compare', HARVEST_REVIEWED],
+    ['/compare', SERVICE_REVIEWED],
+    ['/agricultural-authorities', SERVICE_REVIEWED],
     ['/agricultural-data', '2026-12-22'],
     [CALENDARS_HUB_PATH, CALENDAR_PAGE_UPDATED],
   ]);
@@ -430,6 +437,14 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
     priority: 0.5,
   }));
 
+  comparisonRoutes.push(
+    ...authorityStudies.map((study) => ({
+      path: studyPath(study),
+      lastModified: SERVICE_REVIEWED,
+      changeFrequency: 'monthly' as const,
+      priority: 0.5,
+    })),
+  );
   // Phase 4C — agroecological zones + subnational regions.
   const zoneRoutes: RouteEntry[] = [
     {
@@ -517,7 +532,9 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
     })),
     ...publishedAuthorities().map((a) => ({
       path: authorityPath(a.slug),
-      lastModified: a.reviewedAt ?? SITE_LAST_UPDATED,
+      lastModified: studiesFor(a.slug).length
+        ? [a.reviewedAt ?? SITE_LAST_UPDATED, SERVICE_REVIEWED].sort().at(-1)!
+        : (a.reviewedAt ?? SITE_LAST_UPDATED),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),

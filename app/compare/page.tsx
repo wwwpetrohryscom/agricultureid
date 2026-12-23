@@ -1,3 +1,4 @@
+import { AuthorityDirectory } from '@/components/authorities/AuthorityStudies';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro } from '@/components/content/PageIntro';
@@ -15,7 +16,7 @@ const PATH = '/compare';
 export const metadata: Metadata = buildMetadata({
   title: 'Comparisons',
   description:
-    'Evidence-based, curated comparisons of compatible crops, cultivars, breeds, fertilizers, and countries — each with methodology, limitations, and sources.',
+    'Evidence-based, curated comparisons of compatible crops, cultivars, breeds, fertilizers, countries and regulatory systems — each with methodology, limitations, and sources.',
   path: PATH,
 });
 
@@ -40,7 +41,7 @@ export default function ComparePage() {
       <PageIntro
         eyebrow="Compare"
         title="Agricultural comparisons"
-        lead="Curated, evidence-based comparisons of compatible entities — not every possible pair. Each compares meaningful dimensions read from the source entries, with methodology, limitations, and sources. No entity is ranked as universally “better”."
+        lead="Compare crops, varieties, breeds, fertilizers, countries and regulatory systems. Each comparison explains what the sources establish and where their coverage ends."
         crumbs={pageBreadcrumbs(TITLE, PATH)}
       />
       <div className="mt-8 space-y-8">
@@ -76,6 +77,7 @@ export default function ComparePage() {
           );
         })}
       </div>
+      <AuthorityDirectory />
     </Container>
   );
 }

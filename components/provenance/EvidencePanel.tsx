@@ -110,7 +110,9 @@ export function EvidencePanel({
           </dt>
           <dd className="mt-0.5 text-ink-700">
             {l.locator.value ? (
-              <span className="font-mono text-xs">{l.locator.value}</span>
+              <span className="break-all font-mono text-xs">
+                {l.locator.value}
+              </span>
             ) : null}
             {l.locator.why ? (
               <span className="block text-xs text-ink-500">

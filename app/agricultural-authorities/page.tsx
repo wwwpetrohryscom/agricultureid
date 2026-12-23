@@ -1,3 +1,4 @@
+import { AuthorityDirectory } from '@/components/authorities/AuthorityStudies';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
@@ -116,6 +117,7 @@ export default function AgriculturalAuthoritiesPage() {
           enough evidence to justify a page of their own.
         </p>
       </PageIntro>
+      <AuthorityDirectory />
 
       <AuthorityNonAffiliationNotice />
 

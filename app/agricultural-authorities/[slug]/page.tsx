@@ -1,3 +1,5 @@
+import { AuthorityRecords } from '@/components/authorities/AuthorityStudies';
+import { serviceDescription } from '@/lib/authorities/studies';
 import { OfficialPaths } from '@/components/registries/ReferencePaths';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -37,6 +39,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     // keyword stacking — the name is the query people actually use.
     title: `${a.officialName} — Agriculture Authority in ${a.jurisdictionName}`,
     description:
+      serviceDescription(slug) ??
       a.seo?.description ??
       `${a.officialName} is the ${humanizeToken(a.authorityType).toLowerCase()} for agriculture in ${a.jurisdictionName}. Verified official website, remit and sources.`,
     path: authorityPath(a.slug),
@@ -56,7 +59,7 @@ export default async function AuthorityPage({ params }: Params) {
         data={[
           webPageSchema({
             name: a.officialName,
-            description: a.summary,
+            description: serviceDescription(slug) ?? a.summary,
             path: authorityPath(a.slug),
           }),
           breadcrumbSchema([
@@ -116,6 +119,7 @@ export default async function AuthorityPage({ params }: Params) {
         </span>
       </p>
 
+      <AuthorityRecords slug={slug} />
       {a.localLanguageNames && a.localLanguageNames.length > 0 && (
         <Section heading="Official name in local language">
           <ul className="space-y-1 text-ink-700">

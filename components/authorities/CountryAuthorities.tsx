@@ -1,3 +1,4 @@
+import { studiesFor, studyPath } from '@/lib/authorities/studies';
 import Link from 'next/link';
 import {
   authoritiesForCountry,
@@ -56,6 +57,15 @@ export function CountryAuthorities({ countryCode }: { countryCode: string }) {
                 </span>
               </p>
               <p className="mt-0.5 text-sm text-ink-600">{a.summary}</p>
+              {studiesFor(a.slug).map((study) => (
+                <Link
+                  className="mt-1 block text-sm text-forest-800 underline"
+                  href={studyPath(study)}
+                  key={study.slug}
+                >
+                  {study.title}
+                </Link>
+              ))}
             </li>
           );
         })}

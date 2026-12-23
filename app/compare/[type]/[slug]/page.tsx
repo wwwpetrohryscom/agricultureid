@@ -1,3 +1,5 @@
+import { AuthorityComparison } from '@/components/authorities/AuthorityStudies';
+import { authorityStudies, studyPath } from '@/lib/authorities/studies';
 import { countryStudies } from '@/lib/comparison/international';
 import { InternationalStudy } from '@/components/geo/SeriesTables';
 import { CropCalendars } from '@/components/calendars/CalendarLinks';
@@ -23,14 +25,27 @@ import { resolveComparison } from '@/lib/comparison/resolve';
 type Params = { params: Promise<{ type: string; slug: string }> };
 
 export function generateStaticParams() {
-  return COMPARISONS.map((c) => ({
-    type: COMPARE_ROUTE[c.entityType],
-    slug: c.slug,
-  }));
+  return [
+    ...authorityStudies.map(({ slug }) => ({ type: 'authorities', slug })),
+    ...COMPARISONS.map((c) => ({
+      type: COMPARE_ROUTE[c.entityType],
+      slug: c.slug,
+    })),
+  ];
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { type, slug } = await params;
+  if (type === 'authorities') {
+    const study = authorityStudies.find((s) => s.slug === slug);
+    return study
+      ? buildMetadata({
+          title: study.title,
+          description: study.answer,
+          path: studyPath(study),
+        })
+      : {};
+  }
   const c = getComparison(slug);
   if (!c || COMPARE_ROUTE[c.entityType] !== type) return {};
   return buildMetadata({
@@ -42,6 +57,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function ComparisonPage({ params }: Params) {
   const { type, slug } = await params;
+  if (type === 'authorities') {
+    const study = authorityStudies.find((s) => s.slug === slug);
+    if (!study) notFound();
+    return <AuthorityComparison study={study} />;
+  }
   const c = getComparison(slug);
   if (!c || COMPARE_ROUTE[c.entityType] !== type) notFound();
   const resolved = resolveComparison(c);

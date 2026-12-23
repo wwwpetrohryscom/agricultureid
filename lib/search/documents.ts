@@ -1,3 +1,9 @@
+import {
+  authorityStudies,
+  studyPath,
+  serviceGuides,
+  serviceDescription,
+} from '@/lib/authorities/studies';
 import { seriesGuides } from '@/lib/geo/series-guides';
 import { countryStudies } from '@/lib/comparison/international';
 import { datasetPath, datasetSlug } from '@/lib/geo/paths';
@@ -482,6 +488,22 @@ export function buildSearchDocuments(): SearchDoc[] {
       'cereal yield kg per hectare',
     ],
   };
+  for (const s of authorityStudies) {
+    docs.push({
+      id: 'comparison:' + s.slug,
+      type: 'comparison',
+      route: studyPath(s),
+      title: s.title,
+      names: [
+        s.title,
+        s.question,
+        ...s.rows.flatMap((row) => [row.country, row.office, row.record]),
+      ],
+      category: 'Comparison · Regulatory systems',
+      summary: s.answer,
+      facets: { entityType: ['comparison'], category: ['authorities'] },
+    });
+  }
   for (const c of allComparisons()) {
     docs.push({
       id: `comparison:${c.slug}`,
@@ -554,6 +576,7 @@ export function buildSearchDocuments(): SearchDoc[] {
     // body rather than a generic national one.
     const names = [
       a.officialName,
+      ...serviceGuides(a.slug).flatMap((r) => [r.heading, r.record, r.office]),
       ...(a.shortName ? [a.shortName] : []),
       ...(a.alternativeNames ?? []),
       ...(a.localLanguageNames ?? []).map((n) => n.name),
@@ -577,7 +600,7 @@ export function buildSearchDocuments(): SearchDoc[] {
         ? `Agricultural authority · ${a.jurisdictionName}`
         : `Agricultural authority (directory record) · ${a.jurisdictionName}`,
       parent: a.jurisdictionName,
-      summary: a.summary,
+      summary: serviceDescription(a.slug) ?? a.summary,
       country: a.countryCode,
       region: a.jurisdictionId,
       // Responsibilities are the "what does it actually do" signal; they are
