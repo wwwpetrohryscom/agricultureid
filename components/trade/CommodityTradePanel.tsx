@@ -321,7 +321,7 @@ export function CommodityTradePanel({
           <p className="mt-2 text-sm leading-7 text-ink-700">
             {snap.transformation}
           </p>
-          <p className="mt-3 text-xs leading-6 text-ink-600">
+          <p className="mt-3 break-words text-xs leading-6 text-ink-600">
             {snap.attribution} Source:{' '}
             <ExternalLink
               href={snap.sourceUrl}
