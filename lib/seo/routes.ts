@@ -1,3 +1,4 @@
+import { explorerPath } from '@/lib/calendars/explorer';
 import {
   seasonReviewed,
   seasonPath,
@@ -181,6 +182,7 @@ const STATIC_ROUTES: Omit<RouteEntry, 'lastModified'>[] = [
     changeFrequency: 'monthly',
     priority: 0.6,
   },
+  { path: explorerPath, changeFrequency: 'monthly', priority: 0.7 },
   {
     path: CALENDARS_HUB_PATH,
     changeFrequency: 'monthly',
@@ -320,7 +322,7 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
     ['/breeds', PRODUCTIVITY_REVIEWED],
     ['/cultivars', CULTIVAR_REVIEWED],
     ['/datasets', SERIES_REVIEWED],
-    ['/', '2026-12-22'],
+    ['/', '2026-12-23'],
     ['/sources', HARVEST_REVIEWED],
     [CLIMATE_RISK_PATH, '2026-12-22'],
     ['/compare', SERVICE_REVIEWED],
@@ -328,6 +330,7 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
     ['/agricultural-registries', REGISTRY_REVIEWED],
     ['/agricultural-data', '2026-12-22'],
     [CALENDARS_HUB_PATH, CALENDAR_PAGE_UPDATED],
+    [explorerPath, CALENDAR_PAGE_UPDATED],
   ]);
   const staticRoutes: RouteEntry[] = STATIC_ROUTES.map((r) => ({
     ...r,

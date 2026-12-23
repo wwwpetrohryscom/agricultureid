@@ -1,3 +1,8 @@
+import {
+  explorerDescription,
+  explorerPath,
+  explorerTitle,
+} from '@/lib/calendars/explorer';
 import { seasonPath, seasonStudies } from '@/lib/calendars/season-studies';
 import {
   regionalDescription,
@@ -782,6 +787,16 @@ export function buildSearchDocuments(): SearchDoc[] {
   // Crop calendars. One document per CROP, not per crop×jurisdiction: 172
   // near-identical documents would drown the index and the jurisdictions are
   // rows on the crop's page, not destinations.
+  docs.push({
+    id: 'calendar-explorer',
+    type: 'crop-calendar',
+    route: explorerPath,
+    title: explorerTitle,
+    names: ['crops by month', 'planting dates by country'],
+    summary: explorerDescription,
+    category: 'Crop calendar',
+    facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
+  });
   for (const cropSlug of cropsWithCalendars()) {
     const entries = calendarsForCrop(cropSlug);
     const crop = PUBLISHED_CONTENT.find(

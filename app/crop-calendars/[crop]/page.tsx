@@ -141,7 +141,11 @@ export default async function CropCalendarPage({ params }: Params) {
         </p>
         {(calendarStudies.has(crop) || seasonalCalendars.has(crop)) && (
           <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-forest-800 underline underline-offset-4">
-            <a href="#compare-seasons">Compare regions and seasons</a>
+            <a href="#compare-seasons">
+              {entries.length > 1
+                ? 'Compare regions and seasons'
+                : 'View dates and download CSV'}
+            </a>
             <a href="#country-index">Browse all countries</a>
           </p>
         )}
@@ -154,6 +158,12 @@ export default async function CropCalendarPage({ params }: Params) {
             <a href="#season-progress">Compare with a reported season</a>
           </nav>
         )}
+        <Link
+          href="/harvest-calendar-explorer"
+          className="mt-3 inline-block text-sm font-semibold text-forest-800 underline underline-offset-4"
+        >
+          Explore planting and harvest by country and month
+        </Link>
       </header>
 
       {conceptNames.length > 0 && (

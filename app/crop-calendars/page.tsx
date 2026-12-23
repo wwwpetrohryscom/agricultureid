@@ -70,10 +70,16 @@ export default function CropCalendarsPage() {
         {CALENDAR_CAVEAT}
       </aside>
 
+      <Link
+        className="mt-5 inline-block rounded-lg bg-forest-800 px-5 py-3 font-semibold text-white hover:bg-forest-950"
+        href="/harvest-calendar-explorer"
+      >
+        Open Harvest Calendar Explorer →
+      </Link>
       <SeasonArticles />
       <SeasonDirectory />
       <h2 className="mt-8 font-serif text-2xl font-bold text-forest-950">
-        Compare two seasonal records
+        Explore individual crop records
       </h2>
       <p className="mt-2 text-sm text-ink-700">
         Select a crop to compare regions or seasons and download the complete

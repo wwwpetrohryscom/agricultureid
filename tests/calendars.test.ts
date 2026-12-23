@@ -30,7 +30,10 @@ const FAO = CROP_CALENDARS.filter((c) =>
 const EXPECTED_USDA_ENTRIES = 172;
 const EXPECTED_USDA_CROPS = 6;
 const DOCS = buildSearchDocuments();
-const CAL_DOCS = DOCS.filter((d) => d.type === 'crop-calendar');
+const allCalendarDocs = DOCS.filter((d) => d.type === 'crop-calendar');
+const CAL_DOCS = allCalendarDocs.filter((d) =>
+  d.route.startsWith('/crop-calendars/'),
+);
 
 describe('calendars — the data is what USDA published', () => {
   it('holds the expected corpus', () => {
@@ -188,6 +191,9 @@ describe('calendars — pages are per crop, not per crop×jurisdiction', () => {
 
   it('indexes one search document per crop, not per record', () => {
     expect(CAL_DOCS).toHaveLength(cropsWithCalendars().length);
+    expect(
+      allCalendarDocs.filter((d) => !CAL_DOCS.includes(d)).map((d) => d.route),
+    ).toEqual(['/harvest-calendar-explorer']);
     const routes = new Set(allRoutes().map((r) => r.path));
     for (const d of CAL_DOCS) expect(routes.has(d.route), d.id).toBe(true);
   });

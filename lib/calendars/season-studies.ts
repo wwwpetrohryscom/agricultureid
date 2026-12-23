@@ -1,3 +1,8 @@
+import {
+  internationalStudies,
+  internationalArticles,
+  internationalCalendars,
+} from './international';
 // These editorial comparisons pin source record IDs. Dates, CSV rows and
 // overlap counts are resolved from the same FAO records as the calendars.
 export const seasonReviewed = '2026-12-23';
@@ -12,6 +17,7 @@ export type SeasonStudy = {
   pairs: [number, number][];
 };
 export const seasonStudies: SeasonStudy[] = [
+  ...internationalStudies,
   {
     slug: 'egypt-delta-herbs',
     title: 'Dill, black cumin, parsley and purslane in Egypt',
@@ -248,6 +254,7 @@ export const seasonStudies: SeasonStudy[] = [
 ];
 export const seasonPath = (s: SeasonStudy) => '/compare/seasons/' + s.slug;
 export const seasonArticles = new Map<string, string>([
+  ...internationalArticles,
   [
     '/journal/data/how-much-of-a-harvest-window-is-shared',
     'When overlapping planting dates lead to separate harvests',
@@ -265,16 +272,15 @@ export const seasonArticles = new Map<string, string>([
     'Fruit harvests that meet, overlap or finish in reverse order',
   ],
 ]);
-export const seasonalCalendars = new Map<
-  string,
-  {
-    question: string;
-    answer: string;
-    description: string;
-    examples: [string, string];
-    article: string;
-  }
->([
+export type CalendarFeature = {
+  question: string;
+  answer: string;
+  description: string;
+  examples: [string] | [string, string];
+  article: string;
+};
+export const seasonalCalendars = new Map<string, CalendarFeature>([
+  ...internationalCalendars,
   [
     'arrowroot',
     {

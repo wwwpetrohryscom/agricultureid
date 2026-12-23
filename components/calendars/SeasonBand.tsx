@@ -1,3 +1,4 @@
+import { fullYear } from '@/lib/calendars/explorer';
 import { months, spans } from '@/lib/calendars/timeline';
 import type { SeasonalWindow } from '@/types/calendar';
 export function Band({
@@ -10,7 +11,7 @@ export function Band({
   const planting = label === 'Planting';
   const full = spans(window?.begin, window?.end);
   const active = spans(window?.mostActiveStart, window?.mostActiveEnd);
-  const annual = full.length === 1 && full[0]![0] === 0 && full[0]![1] === 12;
+  const annual = fullYear(window);
   return (
     <div className="mt-3">
       <p className="flex flex-wrap justify-between gap-x-2 text-sm">
@@ -52,7 +53,7 @@ export function Band({
           Most active · {window?.mostActiveStart} – {window?.mostActiveEnd}
         </p>
       )}
-      {full.length === 2 && (
+      {full.length === 2 && !annual && (
         <p className="text-xs text-ink-700">One interval crossing New Year</p>
       )}
       {annual && (

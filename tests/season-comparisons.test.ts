@@ -1,3 +1,4 @@
+import { internationalStudies } from '@/lib/calendars/international';
 import { describe, expect, it } from 'vitest';
 import { sharedDates, studyRows } from '@/lib/calendars/season-comparison';
 import {
@@ -11,17 +12,17 @@ import { calendarsForCrop } from '@/lib/calendars/registry';
 import { socialImage } from '@/lib/seo/social';
 
 describe('Seasonal evidence', () => {
-  it('keeps all 26 calendar selections in sync with twelve local studies and four articles', () => {
-    expect(seasonalCalendars.size).toBe(26);
-    expect(new Set(seasonStudies.map(seasonPath)).size).toBe(12);
-    expect(seasonArticles.size).toBe(4);
+  it('keeps all calendar selections aligned with local and international studies', () => {
+    expect(seasonalCalendars.size).toBe(65);
+    expect(new Set(seasonStudies.map(seasonPath)).size).toBe(28);
+    expect(seasonArticles.size).toBe(8);
     const used = seasonStudies.flatMap(studyRows);
     expect(new Set(used.map((r) => r.crop))).toEqual(
       new Set(seasonalCalendars.keys()),
     );
     for (const [crop, feature] of seasonalCalendars) {
       const rows = calendarsForCrop(crop);
-      expect(new Set(feature.examples).size).toBe(2);
+      expect(new Set(feature.examples).size).toBe(Math.min(2, rows.length));
       for (const id of feature.examples)
         expect(rows.some((r) => r.id === id)).toBe(true);
       expect(seasonArticles.has(feature.article)).toBe(true);
@@ -51,6 +52,98 @@ describe('Seasonal evidence', () => {
   });
   // Hand-checked planting and harvest totals in the published comparison order.
   const expected: Record<string, (number | undefined)[][]> = {
+    'finger-and-foxtail-millet': [
+      [16, 1],
+      [8, 0],
+    ],
+    'west-and-east-africa-fonio-teff': [
+      [30, 50],
+      [0, 16],
+      [1, 6],
+      [0, 46],
+    ],
+    'andean-quinoa-nepal-buckwheat': [
+      [16, 0],
+      [0, 0],
+      [1, 32],
+    ],
+    'triticale-clover-spring-harvests': [
+      [10, 0],
+      [0, 11],
+      [0, 16],
+      [0, 11],
+      [21, 42],
+    ],
+    'anise-caraway-egypt-bangladesh': [
+      [0, 0],
+      [32, 16],
+      [0, 0],
+    ],
+    'egypt-nepal-cumin-coriander': [
+      [18, 6],
+      [6, 22],
+      [20, 22],
+      [32, 32],
+    ],
+    'ginger-cardamom-nepal-cameroon-guinea': [
+      [16, 15],
+      [31, 26],
+      [16, 41],
+      [31, 1],
+      [0, undefined],
+    ],
+    'leafy-crops-chard-celery-chives': [
+      [93, 91],
+      [0, 22],
+      [0, 15],
+      [93, 17],
+    ],
+    'pineapple-plantain-liberia-equatorial-guinea': [
+      [0, 0],
+      [30, 120],
+      [0, 365],
+    ],
+    'mandarin-grapefruit-pear-harvests': [
+      [365, 365],
+      [365, 365],
+      [365, 365],
+      [63, 31],
+    ],
+    'olive-and-cashew-chile-jordan-kenya-zambia': [
+      [61, 123],
+      [undefined, 92],
+      [undefined, 0],
+    ],
+    'bitter-gourd-eggplant-tomatillo': [
+      [15, 62],
+      [29, 62],
+      [29, 62],
+      [undefined, 0],
+      [undefined, 0],
+    ],
+    'sugarcane-bangladesh-pakistan-ethiopia': [
+      [29, 17],
+      [24, 32],
+      [24, 51],
+    ],
+    'cotton-jute-and-mallow': [
+      [0, 0],
+      [0, 12],
+      [0, 0],
+      [0, 0],
+      [31, 59],
+    ],
+    'bambara-black-gram-lupin': [
+      [15, 0],
+      [10, 0],
+      [0, 8],
+    ],
+    'artichokes-and-yams': [
+      [32, 47],
+      [0, 20],
+      [0, 6],
+      [16, 31],
+    ],
     'egypt-delta-herbs': [
       [32, 0],
       [195, 108],
@@ -113,7 +206,15 @@ describe('Seasonal evidence', () => {
   for (const s of seasonStudies)
     it(s.slug, () => {
       const rows = studyRows(s);
-      expect(new Set(rows.map((r) => r.code)).size).toBe(1);
+      if (internationalStudies.includes(s)) {
+        expect(
+          s.pairs.some(
+            ([i, j]) =>
+              rows[i]!.crop === rows[j]!.crop &&
+              rows[i]!.code !== rows[j]!.code,
+          ),
+        ).toBe(true);
+      } else expect(new Set(rows.map((r) => r.code)).size).toBe(1);
       expect(new Set(s.records).size).toBe(rows.length);
       expect(seasonArticles.has('/journal/data/' + s.journal)).toBe(true);
       expect(

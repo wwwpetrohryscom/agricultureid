@@ -5,10 +5,10 @@ import {
   seasonalCalendars,
 } from '@/lib/calendars/season-studies';
 import { calendarStudies, analyses } from '@/lib/calendars/studies';
-import { countryName } from '@/lib/geo/registry';
+import { calendarRecord } from '@/lib/calendars/explorer-data';
 import { requireSource } from '@/lib/sources/registry';
 import type { CropCalendarEntry } from '@/types/calendar';
-import type { SeasonRow } from '@/lib/calendars/timeline';
+
 import { SeasonExplorer } from './SeasonExplorer';
 import { SiteLink } from '@/components/navigation/SiteLink';
 
@@ -25,20 +25,7 @@ export function CalendarStudy({
   );
 
   if (!study) return null;
-  const rows: SeasonRow[] = entries.map((e) => {
-    const usda = e.sourceReferences.includes('usda-usual-planting-dates');
-    return {
-      id: e.id,
-      country: countryName(e.countryCode),
-      code: e.countryCode,
-      place: e.jurisdictionName,
-      season: e.seasonType,
-      sow: e.sowingWindow,
-      harvest: e.harvestWindow,
-      agency: usda ? 'USDA NASS' : 'FAO',
-      vintage: usda ? 'October 2010' : e.lastVerifiedAt,
-    };
-  });
+  const rows = entries.map(calendarRecord);
   rows.sort(
     (a, b) =>
       a.country.localeCompare(b.country, 'en') ||

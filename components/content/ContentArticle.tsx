@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import { CultivarReading } from './CultivarReading';
 import { BreedReading } from './BreedReading';
 import { RelatedComparisons } from '@/components/comparison/RelatedComparisons';
@@ -244,6 +245,7 @@ export function ContentArticle({ item }: { item: AnyContent }) {
           <RelatedContent item={item} />
         </div>
       </div>
+      <ResearchLinks path={path} />
     </Container>
   );
 }

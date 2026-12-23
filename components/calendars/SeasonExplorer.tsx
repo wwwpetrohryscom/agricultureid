@@ -94,10 +94,49 @@ export function SeasonExplorer({
 }: {
   crop: string;
   rows: SeasonRow[];
-  examples: [string, string];
+  examples: [string] | [string, string];
 }) {
   const [first, setFirst] = useState(examples[0]),
-    [second, setSecond] = useState(examples[1]);
+    [second, setSecond] = useState(examples[1] ?? examples[0]);
+  if (examples.length === 1) {
+    const only = rows[0]!;
+    return (
+      <div className="mt-4 rounded-lg border border-ink-200 bg-white p-4">
+        <h3 className="font-serif text-xl font-bold">
+          {only.country} · {only.place}
+        </h3>
+        <p className="mt-2 text-sm">
+          One zone is available. The bars run from January to December.
+        </p>
+        <div
+          className="mt-3 grid grid-cols-12 text-center text-xs"
+          aria-hidden="true"
+        >
+          {months.map((m) => (
+            <span key={m}>{m[0]}</span>
+          ))}
+        </div>
+        <Band label="Planting" window={only.sow} />
+        <Band label="Harvest" window={only.harvest} />
+        <p className="mt-3 text-sm">
+          {only.agency} · {only.vintage} ·{' '}
+          <a className="underline" href={'#' + only.id}>
+            View source row
+          </a>
+        </p>
+        <a
+          className="mt-4 inline-block rounded-md bg-forest-800 px-4 py-2 text-sm font-semibold text-white"
+          href={
+            'data:text/csv;charset=utf-8,' +
+            encodeURIComponent('\uFEFF' + seasonsCsv(crop, rows))
+          }
+          download={crop + '-planting-harvest.csv'}
+        >
+          Download record (CSV)
+        </a>
+      </div>
+    );
+  }
   function download() {
     const blob = new Blob(['\uFEFF', seasonsCsv(crop, rows)], {
       type: 'text/csv;charset=utf-8',
@@ -148,7 +187,7 @@ export function SeasonExplorer({
           className="rounded-md border border-forest-700 bg-white px-4 py-2 text-forest-800 hover:underline"
           onClick={() => {
             setFirst(examples[0]);
-            setSecond(examples[1]);
+            setSecond(examples[1] ?? examples[0]);
           }}
         >
           Reset examples

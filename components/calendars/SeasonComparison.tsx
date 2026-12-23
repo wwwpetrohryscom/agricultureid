@@ -33,8 +33,13 @@ export function SeasonDirectory() {
         Seasonal comparisons
       </h2>
       <p className="mt-2 max-w-3xl leading-7 text-ink-700">
-        See which planting and harvest dates coincide. Each comparison includes
-        local records, a timeline and a CSV download.
+        Compare the original local records within and across countries. Each
+        study includes a timeline and a CSV download.
+      </p>
+      <p className="mt-2">
+        <SiteLink className={link} href="/harvest-calendar-explorer">
+          Find crops by country and month
+        </SiteLink>
       </p>
       <ul className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
         {seasonStudies.map((s) => (
@@ -89,7 +94,8 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
       />
       <header className="mt-6 max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-wide text-olive-700">
-          Crop calendars · {rows[0]!.country}
+          Crop calendars ·{' '}
+          {Array.from(new Set(rows.map((r) => r.country))).join(' · ')}
         </p>
         <h1 className="mt-2 break-words font-serif text-3xl font-bold leading-tight text-forest-950 sm:text-4xl">
           {study.title}
@@ -124,7 +130,9 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
               <h3 className="font-serif text-xl font-bold text-forest-950">
                 {i + 1}. {r.label}
               </h3>
-              <p className="mt-1 text-sm leading-6 text-ink-700">{r.place}</p>
+              <p className="mt-1 text-sm leading-6 text-ink-700">
+                {r.country} · {r.place}
+              </p>
               <div
                 aria-hidden="true"
                 className="mt-4 grid grid-cols-12 text-center text-xs text-ink-600"
@@ -243,6 +251,11 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
           </li>
         </ul>
       </nav>
+      <p className="mt-5">
+        <SiteLink href="/harvest-calendar-explorer" className={link}>
+          Harvest Calendar Explorer by country and month
+        </SiteLink>
+      </p>
       <ResearchLinks path={path} />
     </Container>
   );

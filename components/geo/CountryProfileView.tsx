@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import { CountryCalendars } from '@/components/calendars/CalendarLinks';
 import { CountryRegions } from '@/components/geo/GeographyLinks';
 import {
@@ -337,6 +338,7 @@ export function CountryProfileView({
       </Section>
 
       <SourceList references={profile.sourceReferences} />
+      <ResearchLinks path={path} />
     </Container>
   );
 }

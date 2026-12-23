@@ -1,3 +1,4 @@
+import { explorerPath } from '@/lib/calendars/explorer';
 import { seasonStudies, seasonPath } from '@/lib/calendars/season-studies';
 import { studyRows } from '@/lib/calendars/season-comparison';
 import { regionalPath, regionalStudies } from '@/lib/geo/potential';
@@ -286,9 +287,14 @@ export function registryNavModel(): Map<string, Set<string>> {
     }
   }
 
+  add('/', explorerPath);
+  add(CALENDARS_HUB_PATH, explorerPath);
+  add(explorerPath, CALENDARS_HUB_PATH);
+  add('/compare', explorerPath);
   // Calendar hub lists every crop calendar; each links back and to its crop.
   for (const cropSlug of cropsWithCalendars()) {
     add(CALENDARS_HUB_PATH, cropCalendarPath(cropSlug));
+    add(cropCalendarPath(cropSlug), explorerPath);
     add(cropCalendarPath(cropSlug), CALENDARS_HUB_PATH);
     const crop = PUBLISHED_CONTENT.find(
       (c) => c.contentType === 'crop' && c.slug === cropSlug,
