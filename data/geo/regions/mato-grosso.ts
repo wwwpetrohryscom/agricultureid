@@ -44,7 +44,7 @@ export const matoGrosso: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Mato Grosso are published by IBGE, CONAB, Embrapa and IMEA and are not reproduced numerically here.',
+    'Subnational statistics for Mato Grosso are published by IBGE, CONAB, Embrapa and IMEA. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'embrapa',
@@ -63,6 +63,6 @@ export const matoGrosso: RegionProfile = {
     'Any production statistics are dated, source-specific and periodically revised; read them with their year and dataset version.',
     'A single state spans frontier expansion and established mechanised farming; land-use change is a significant environmental consideration.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

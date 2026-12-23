@@ -40,7 +40,7 @@ export const wisconsin: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Wisconsin are published by USDA NASS and the Wisconsin Department of Agriculture, Trade and Consumer Protection and are not reproduced numerically here.',
+    'Subnational statistics for Wisconsin are published by USDA NASS and the Wisconsin Department of Agriculture, Trade and Consumer Protection. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'usda-nass',
@@ -60,6 +60,6 @@ export const wisconsin: RegionProfile = {
     'No subnational statistics are reproduced here; any official figures are dated, versioned, and periodically revised — read them with their year and source.',
     'Dairy links to the "cattle" entry here, but Wisconsin production is overwhelmingly dairy rather than beef — a distinction a broad species link does not convey.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

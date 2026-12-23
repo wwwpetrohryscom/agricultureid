@@ -43,7 +43,7 @@ export const bavaria: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Bavaria are published by the Bavarian State Office for Statistics and Destatis and are not reproduced numerically here.',
+    'Subnational statistics for Bavaria are published by the Bavarian State Office for Statistics and Destatis. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -67,6 +67,6 @@ export const bavaria: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'Bavaria’s smaller-farm structure and its large share of grassland and biogas maize differ markedly from northern and eastern Germany, so state-level aggregates are not typical of the country as a whole.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

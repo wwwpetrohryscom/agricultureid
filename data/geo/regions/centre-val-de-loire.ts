@@ -41,7 +41,7 @@ export const centreValDeLoire: RegionProfile = {
     },
   ],
   dataCoverage:
-    "Descriptive profile; subnational statistics for Centre-Val de Loire are published by Agreste (Ministère de l'Agriculture) and are not reproduced numerically here.",
+    "Subnational statistics for Centre-Val de Loire are published by Agreste (Ministère de l'Agriculture). The crop comparison covers only the periods and area definitions shown above.",
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -61,6 +61,6 @@ export const centreValDeLoire: RegionProfile = {
     'Any production statistics are dated, source-specific and periodically revised; read them with their year and dataset version.',
     'Large-scale cereal cropping dominates land area, but Loire-valley wine and goat cheeses carry disproportionate value.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

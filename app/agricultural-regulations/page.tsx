@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import { ReferenceGuide } from '@/components/navigation/ReferenceLinks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -106,6 +107,7 @@ export default function RegulationsPage() {
         );
       })}
       <ReferenceGuide section="agricultural-regulations" />
+      <ResearchLinks path={'/agricultural-regulations'} />
     </Container>
   );
 }

@@ -43,9 +43,17 @@ export default function ComparePage() {
       <PageIntro
         eyebrow="Compare"
         title="Agricultural comparisons"
-        lead="Compare crops, varieties, breeds, fertilizers, countries, official registries and regulatory systems. Each comparison explains what the sources establish and where their coverage ends."
+        lead="Compare crops, varieties, breeds, fertilizers, regional yields, countries, official registries and regulatory systems. Each comparison explains what the sources establish and where their coverage ends."
         crumbs={pageBreadcrumbs(TITLE, PATH)}
       />
+      <p className="mt-4">
+        <a
+          className="font-medium text-forest-800 underline underline-offset-4"
+          href="#regional-directory"
+        >
+          Go to regional yields and crop specialization
+        </a>
+      </p>
       <div className="mt-8 space-y-8">
         {GROUPS.map((g) => {
           const items = comparisonsByType(g.type);

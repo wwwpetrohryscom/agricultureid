@@ -45,7 +45,7 @@ export const rioGrandeDoSul: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Rio Grande do Sul are published by IBGE, CONAB, Embrapa and IRGA and are not reproduced numerically here.',
+    'Subnational statistics for Rio Grande do Sul are published by IBGE, CONAB, Embrapa and IRGA. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'embrapa',
@@ -66,6 +66,6 @@ export const rioGrandeDoSul: RegionProfile = {
     'Any production statistics are dated, source-specific and periodically revised; read them with their year and dataset version.',
     'The state spans very different systems — flooded lowland rice, upland grain plateaus and Pampa grazing — so state totals blend contrasting production models.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

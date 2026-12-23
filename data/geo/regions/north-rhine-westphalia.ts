@@ -43,7 +43,7 @@ export const northRhineWestphalia: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for North Rhine-Westphalia are published by the State Statistical Office (IT.NRW) and Destatis and are not reproduced numerically here.',
+    'Subnational statistics for North Rhine-Westphalia are published by the State Statistical Office (IT.NRW) and Destatis. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -67,6 +67,6 @@ export const northRhineWestphalia: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'High urbanisation and competition for land make the Land’s agricultural profile spatially uneven, with intensive farming concentrated in the Börde and Münsterland districts.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

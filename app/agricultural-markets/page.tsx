@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import { ReferenceGuide } from '@/components/navigation/ReferenceLinks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -269,6 +270,7 @@ export default function MarketsPage() {
         </div>
       </section>
       <ReferenceGuide section="agricultural-markets" />
+      <ResearchLinks path={'/agricultural-markets'} />
     </Container>
   );
 }

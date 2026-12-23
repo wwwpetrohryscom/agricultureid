@@ -41,7 +41,7 @@ export const punjab: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational agricultural statistics for Punjab are published by ICAR, Punjab Agricultural University, and the state Department of Agriculture (with national aggregates by FAO) and are not reproduced numerically here.',
+    'Subnational agricultural statistics for Punjab are published by ICAR, Punjab Agricultural University, and the state Department of Agriculture (with national aggregates by FAO). The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'icar',
@@ -61,6 +61,6 @@ export const punjab: RegionProfile = {
     'Any agricultural statistics are dated and source-specific; where an official figure is not reproduced here, consult ICAR and the state Department of Agriculture directly.',
     'Punjab’s intensive wheat–rice system is highly productive but is associated with falling water tables and paddy-residue management challenges; this profile describes the system qualitatively rather than assessing its sustainability.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

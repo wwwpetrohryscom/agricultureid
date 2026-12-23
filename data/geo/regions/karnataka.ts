@@ -42,7 +42,7 @@ export const karnataka: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational agricultural statistics for Karnataka are published by ICAR, the state agricultural universities, and the state Department of Agriculture (with national aggregates by FAO) and are not reproduced numerically here.',
+    'Subnational agricultural statistics for Karnataka are published by ICAR, the state agricultural universities, and the state Department of Agriculture (with national aggregates by FAO). The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     { sourceId: 'icar', citedFor: 'Crop and plantation systems context' },
     { sourceId: 'fao', citedFor: 'National agricultural context' },
@@ -59,6 +59,6 @@ export const karnataka: RegionProfile = {
     'Any agricultural statistics are dated and source-specific; where an official figure is not reproduced here, consult ICAR and the state Department of Agriculture directly.',
     'The state combines Western Ghats plantation agroecology with a semi-arid interior; statewide descriptions necessarily generalise across them.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

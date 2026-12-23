@@ -43,7 +43,7 @@ export const lowerSaxony: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Lower Saxony are published by the State Statistical Office (LSN) and Destatis and are not reproduced numerically here.',
+    'Subnational statistics for Lower Saxony are published by the State Statistical Office (LSN) and Destatis. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -67,6 +67,6 @@ export const lowerSaxony: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'The very high livestock density of the Weser-Ems region raises nutrient-management and water-quality issues that are specific to that area and not evenly distributed across the Land.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

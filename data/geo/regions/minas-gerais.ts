@@ -44,7 +44,7 @@ export const minasGerais: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Minas Gerais are published by IBGE, CONAB, Embrapa and EPAMIG and are not reproduced numerically here.',
+    'Subnational statistics for Minas Gerais are published by IBGE, CONAB, Embrapa and EPAMIG. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'embrapa',
@@ -63,6 +63,6 @@ export const minasGerais: RegionProfile = {
     'Any production statistics are dated, source-specific and periodically revised; read them with their year and dataset version.',
     'Marked internal contrasts — humid highlands, Cerrado plateaus and a semi-arid north — mean state totals blend distinct farming regions.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

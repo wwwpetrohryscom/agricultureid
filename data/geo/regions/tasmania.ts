@@ -42,7 +42,7 @@ export const tasmania: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics are published by ABARES and the Australian Bureau of Statistics and are not reproduced numerically here.',
+    'Subnational statistics are published by ABARES and the Australian Bureau of Statistics. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     { sourceId: 'fao', citedFor: 'Crop and livestock system context' },
     {
@@ -59,10 +59,10 @@ export const tasmania: RegionProfile = {
   ],
   limitations: [
     'Boundaries and administrative classification follow the official ISO 3166-2 system (AU-TAS).',
-    'Any statistics from official bodies are dated and source-specific; none are reproduced here.',
+    'Retain a common statistical release and area definition when updating the comparison.',
     'Poppies (opium alkaloids) are a regionally significant crop with no dedicated AgricultureID entry.',
     'Reliable rainfall in the north/west contrasts with the drier, irrigation-dependent Midlands and east.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

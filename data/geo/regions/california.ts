@@ -40,7 +40,7 @@ export const california: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for California are published by USDA NASS and the California Department of Food and Agriculture and are not reproduced numerically here.',
+    'Subnational statistics for California are published by USDA NASS and the California Department of Food and Agriculture. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'usda-nass',
@@ -64,6 +64,6 @@ export const california: RegionProfile = {
     'No subnational statistics are reproduced here; any official figures are dated, versioned, and periodically revised — read them with their year and source.',
     'Water availability is decisive and highly variable year to year; a snapshot profile does not capture drought cycles, surface-water allocations, or groundwater-sustainability constraints.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

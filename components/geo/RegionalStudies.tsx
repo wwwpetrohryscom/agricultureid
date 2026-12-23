@@ -21,7 +21,7 @@ import {
 const link =
   'font-medium text-forest-800 underline decoration-olive-400 underline-offset-4 hover:decoration-forest-800';
 const heading = 'font-serif text-xl text-forest-950 sm:text-2xl';
-const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 });
 export function RegionalDirectory({ country }: { country?: string }) {
   const matches = regionalStudies.filter(
     (s) =>
@@ -84,6 +84,13 @@ function EvidenceSource({ study }: { study: RegionalStudy }) {
   const source = regionalSources[study.ref];
   return (
     <div className="mt-4 max-w-3xl space-y-2 text-sm leading-6 text-ink-700">
+      {study.specialization && (
+        <p>
+          <strong>Area share.</strong> Divide the crop area by{' '}
+          {study.specialization.basis} in the same region and period, then
+          multiply by 100. {study.specialization.method}
+        </p>
+      )}
       {study.ref === 'estat' && (
         <p>
           Grain cereals include seed. AgricultureID divides harvested production
@@ -99,6 +106,15 @@ function EvidenceSource({ study }: { study: RegionalStudy }) {
         <a className={link} href={source.url}>
           {source.title}
         </a>
+        {study.ref === 'barley22' && (
+          <>
+            {' '}
+            ·{' '}
+            <a className={link} href={regionalSources.barley21.url}>
+              {regionalSources.barley21.title}
+            </a>
+          </>
+        )}
       </p>
       {study.ref === 'estat' && (
         <p>
@@ -127,6 +143,34 @@ function JournalLink({ study }: { study: RegionalStudy }) {
     </p>
   );
 }
+function OutputDetails({
+  study,
+  row,
+}: {
+  study: RegionalStudy;
+  row: RegionalRow;
+}) {
+  if (!study.specialization) return null;
+  const us = study.ref === 'silageUS';
+  return (
+    <details className="my-3 text-sm text-ink-700">
+      <summary className="cursor-pointer py-1 font-medium text-forest-800">
+        Harvest and reference area
+      </summary>
+      <p className="mb-1 text-xs leading-5">
+        Reference area includes {study.specialization.basis}.
+      </p>
+      {row.values.map((v) => (
+        <p className="text-xs tabular-nums leading-5" key={v.period}>
+          <strong>{v.period}</strong> · {number.format(v.production! * 1000)}{' '}
+          {us ? 'US short tons' : 'tonnes'} harvested ·{' '}
+          {number.format(v.base! * 1000)} {us ? 'acres' : 'ha'} in the reference
+          area{v.flag && ' · ' + v.flag}
+        </p>
+      ))}
+    </details>
+  );
+}
 function Observations({
   study,
   row,
@@ -135,41 +179,44 @@ function Observations({
   row: RegionalRow;
 }) {
   return (
-    <table className="mt-3 w-full text-left text-xs tabular-nums text-ink-800 sm:text-sm">
-      <caption className="sr-only">
-        {row.label} · {study.crop}
-      </caption>
-      <thead>
-        <tr className="border-b border-ink-200 align-bottom text-xs text-ink-600">
-          <th className="pb-2 pr-1" scope="col">
-            Period
-          </th>
-          {study.columns.map((col) => (
-            <th
-              className="break-words pb-2 pl-1 text-right"
-              key={col}
-              scope="col"
-            >
-              {col}
+    <>
+      <table className="mt-3 w-full text-left text-xs tabular-nums text-ink-800 sm:text-sm">
+        <caption className="sr-only">
+          {row.label} · {study.crop}
+        </caption>
+        <thead>
+          <tr className="border-b border-ink-200 align-bottom text-xs text-ink-600">
+            <th className="pb-2 pr-1" scope="col">
+              Period
             </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {row.values.map((v) => (
-          <tr key={v.period} className="border-b border-ink-100">
-            <th className="py-2 pr-1 font-medium" scope="row">
-              {v.period}
-            </th>
-            {v.figures.map((f, i) => (
-              <td key={study.columns[i]} className="py-2 pl-1 text-right">
-                {number.format(f)}
-              </td>
+            {study.columns.map((col) => (
+              <th
+                className="break-words pb-2 pl-1 text-right"
+                key={col}
+                scope="col"
+              >
+                {col}
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {row.values.map((v) => (
+            <tr key={v.period} className="border-b border-ink-100">
+              <th className="py-2 pr-1 font-medium" scope="row">
+                {v.period}
+              </th>
+              {v.figures.map((f, i) => (
+                <td key={study.columns[i]} className="py-2 pl-1 text-right">
+                  {number.format(f)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <OutputDetails study={study} row={row} />
+    </>
   );
 }
 export function RegionalEvidence({ path }: { path: string }) {
@@ -212,9 +259,8 @@ export function RegionalEvidence({ path }: { path: string }) {
 export function RegionalComparison({ study }: { study: RegionalStudy }) {
   const path = regionalPath(study);
   const index = study.ref === 'abs' ? 0 : 1;
-  const output = (row: RegionalRow) => row.values.at(-1)!.figures[index]!;
-  const max = Math.max(...study.rows.map(output));
-  const related = regionalStudies.find(
+
+  const related = regionalStudies.filter(
     (s) => s.journal === study.journal && s.slug !== study.slug,
   );
   return (
@@ -227,7 +273,10 @@ export function RegionalComparison({ study }: { study: RegionalStudy }) {
             path,
           }),
           dateModified: REGIONAL_REVIEWED,
-          citation: [regionalSources[study.ref].url],
+          citation: [
+            regionalSources[study.ref].url,
+            ...(study.ref === 'barley22' ? [regionalSources.barley21.url] : []),
+          ],
           about: study.rows.map((r) => ({
             '@type': 'AdministrativeArea',
             name: r.label,
@@ -269,31 +318,56 @@ export function RegionalComparison({ study }: { study: RegionalStudy }) {
             Download comparison CSV
           </a>
         </div>
-        <figure className="mt-4 rounded-card bg-olive-50 p-4">
-          <figcaption className="font-semibold text-forest-950">
-            {study.columns[index]} · {study.rows[0].values.at(-1)?.period}
-          </figcaption>
-          {study.rows.map((r) => (
-            <div
-              key={r.path}
-              className="mt-3 grid items-center gap-x-4 gap-y-1 text-sm sm:grid-cols-[11rem_1fr_6rem]"
-            >
-              <span>{r.label}</span>
-              <div
-                aria-hidden="true"
-                className="h-2.5 rounded-full bg-olive-100"
-              >
-                <div
-                  className="h-full rounded-full bg-forest-800"
-                  style={{ width: (100 * output(r)) / max + '%' }}
-                />
-              </div>
-              <span className="font-semibold tabular-nums sm:text-right">
-                {number.format(output(r))}
-              </span>
-            </div>
-          ))}
-        </figure>
+        <div
+          className={
+            'mt-4 grid gap-3 ' + (study.specialization ? 'lg:grid-cols-2' : '')
+          }
+        >
+          {(study.specialization ? [1, 2] : [index]).map((metric) => {
+            const output = (row: RegionalRow) =>
+              row.values.at(-1)!.figures[metric]!;
+            const share = metric === 2;
+            const max = share ? 100 : Math.max(...study.rows.map(output));
+            return (
+              <figure key={metric} className="rounded-card bg-olive-50 p-4">
+                <figcaption className="font-semibold text-forest-950">
+                  {study.columns[metric]} ·{' '}
+                  {study.rows[0].values.at(-1)?.period}
+                </figcaption>
+                {study.rows.map((r) => (
+                  <div
+                    key={r.path}
+                    className="mt-3 grid items-center gap-x-4 gap-y-1 text-sm sm:grid-cols-[12.5rem_1fr_5rem]"
+                  >
+                    <span>{r.label}</span>
+                    <div
+                      aria-hidden="true"
+                      className="h-2.5 rounded-full bg-olive-100"
+                    >
+                      <div
+                        className={
+                          'h-full rounded-full ' +
+                          (share ? 'bg-olive-700' : 'bg-forest-800')
+                        }
+                        style={{ width: (100 * output(r)) / max + '%' }}
+                      />
+                    </div>
+                    <span className="font-semibold tabular-nums sm:text-right">
+                      {number.format(output(r))}
+                      {share ? '%' : ''}
+                    </span>
+                  </div>
+                ))}
+                {share && (
+                  <p className="mt-3 text-xs leading-5 text-ink-700">
+                    Share of {study.specialization?.basis}. The full bar
+                    represents 100%.
+                  </p>
+                )}
+              </figure>
+            );
+          })}
+        </div>
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           {study.rows.map((r) => (
             <article
@@ -317,13 +391,13 @@ export function RegionalComparison({ study }: { study: RegionalStudy }) {
         <p className="mt-2 max-w-3xl leading-7 text-ink-800">{study.example}</p>
         <EvidenceSource study={study} />
         <JournalLink study={study} />
-        {related && (
-          <p className="mt-3 text-sm">
-            <SiteLink className={link} href={regionalPath(related)}>
-              Compare next · {related.title}
+        {related.map((other) => (
+          <p key={other.slug} className="mt-3 text-sm">
+            <SiteLink className={link} href={regionalPath(other)}>
+              Compare next · {other.title}
             </SiteLink>
           </p>
-        )}
+        ))}
       </section>
       <ResearchLinks path={path} />
     </Container>

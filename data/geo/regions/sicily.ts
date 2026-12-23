@@ -43,7 +43,7 @@ export const sicily: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Sicily are published by the Regione Siciliana, ISTAT and CREA and are not reproduced numerically here.',
+    'Subnational statistics for Sicily are published by the Regione Siciliana, ISTAT and CREA. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -67,6 +67,6 @@ export const sicily: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'Irrigated coastal horticulture and rainfed interior cereal-and-livestock systems are very different; island-wide aggregates should not be read as representative of either.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

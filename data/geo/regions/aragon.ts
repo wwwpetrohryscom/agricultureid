@@ -43,7 +43,7 @@ export const aragon: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Aragon are published by the Gobierno de Aragón, MAPA and INE and are not reproduced numerically here.',
+    'Subnational statistics for Aragon are published by the Gobierno de Aragón, MAPA and INE. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -67,6 +67,6 @@ export const aragon: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'The contrast between irrigated Ebro-valley cropping and arid dryland steppe is extreme, so community-wide averages do not describe either system well.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

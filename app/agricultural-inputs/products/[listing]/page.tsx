@@ -46,6 +46,9 @@ export default async function ProductListingPage({ params }: Params) {
   const rows = page ? productsInListingPage(page.slug, page.page) : [];
   if (!parsed || !page || rows.length === 0) notFound();
   const pages = listingPageCount(page.slug);
+  const otherFamilies = presentListingPages().filter(
+    (l) => l.jurisdiction === parsed.jurisdiction.label && l.slug !== page.slug,
+  );
   const title = `${parsed.family.label} authorised in ${parsed.jurisdiction.label}${pages > 1 ? ` (page ${page.page} of ${pages})` : ''}`;
 
   return (
@@ -180,6 +183,30 @@ export default async function ProductListingPage({ params }: Params) {
       )}
 
       <p className="mt-8 max-w-2xl text-sm text-ink-600">{USE_SCOPE_CAVEAT}</p>
+      {otherFamilies.length > 0 && (
+        <nav
+          aria-label="Other product families"
+          className="mt-6 rounded-card border border-ink-100 bg-white p-4"
+        >
+          <h2 className="font-serif text-xl text-forest-950">
+            Other product categories in {parsed.jurisdiction.label}
+          </h2>
+          <ul className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
+            {otherFamilies.map((l) => (
+              <li key={l.pageSlug}>
+                <Link
+                  prefetch={false}
+                  href={productListingPath(l.pageSlug)}
+                  className="inline-block py-1 text-forest-800 underline underline-offset-4"
+                >
+                  {l.familyLabel}
+                  {l.pages > 1 ? ' · Page ' + l.page : ''}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </Container>
   );
 }

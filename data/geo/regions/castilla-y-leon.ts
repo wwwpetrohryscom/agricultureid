@@ -43,7 +43,7 @@ export const castillaYLeon: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Castilla y León are published by the regional government, MAPA and INE and are not reproduced numerically here.',
+    'Subnational statistics for Castilla y León are published by the regional government, MAPA and INE. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -67,6 +67,6 @@ export const castillaYLeon: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'As Spain’s largest autonomous community it spans dryland plateau, irrigated vegas and mountain grazing, so region-wide figures blend very different farming systems.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

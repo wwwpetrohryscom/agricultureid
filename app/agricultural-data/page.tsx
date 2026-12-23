@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro } from '@/components/content/PageIntro';
@@ -189,6 +190,7 @@ export default function AgriculturalDataPage() {
           { sourceId: 'ec-agri', citedFor: 'EU agricultural data context' },
         ]}
       />
+      <ResearchLinks path={'/agricultural-data'} />
     </Container>
   );
 }

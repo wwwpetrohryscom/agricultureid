@@ -41,7 +41,7 @@ export const nouvelleAquitaine: RegionProfile = {
     },
   ],
   dataCoverage:
-    "Descriptive profile; subnational statistics for Nouvelle-Aquitaine are published by Agreste (Ministère de l'Agriculture) and are not reproduced numerically here.",
+    "Subnational statistics for Nouvelle-Aquitaine are published by Agreste (Ministère de l'Agriculture). The crop comparison covers only the periods and area definitions shown above.",
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -60,6 +60,6 @@ export const nouvelleAquitaine: RegionProfile = {
     'Any production statistics are dated, source-specific and periodically revised; read them with their year and dataset version.',
     'The region is very large and internally varied — Atlantic maize plains, prestige vineyards and livestock uplands — so regional totals blend distinct systems.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

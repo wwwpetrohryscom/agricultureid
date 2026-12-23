@@ -43,7 +43,7 @@ export const mecklenburgVorpommern: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Mecklenburg-Vorpommern are published by the State Statistical Office and Destatis and are not reproduced numerically here.',
+    'Subnational statistics for Mecklenburg-Vorpommern are published by the State Statistical Office and Destatis. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -67,6 +67,6 @@ export const mecklenburgVorpommern: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'Farm sizes here are among the largest in Germany, reflecting the post-1990 transition of former collective and state farms, so structural indicators differ sharply from the smaller-farm west and south.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

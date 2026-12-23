@@ -40,7 +40,7 @@ export const grandEst: RegionProfile = {
     },
   ],
   dataCoverage:
-    "Descriptive profile; subnational statistics for Grand Est are published by Agreste (Ministère de l'Agriculture) and are not reproduced numerically here.",
+    "Subnational statistics for Grand Est are published by Agreste (Ministère de l'Agriculture). The crop comparison covers only the periods and area definitions shown above.",
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -60,6 +60,6 @@ export const grandEst: RegionProfile = {
     'Any production statistics are dated, source-specific and periodically revised; read them with their year and dataset version.',
     'Prestige viticulture (Champagne, Alsace) coexists with commodity arable farming, so regional averages mask very different value structures.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

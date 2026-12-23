@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import { ContentCard } from '@/components/cards/ContentCard';
 import { PageIntro } from '@/components/content/PageIntro';
 import { Container } from '@/components/ui/Container';
@@ -71,6 +72,7 @@ export function HubIndex({
           Entries in this section are in preparation.
         </p>
       )}
+      <ResearchLinks path={path} />
     </Container>
   );
 }

@@ -42,7 +42,7 @@ export const southAustralia: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics are published by ABARES and the Australian Bureau of Statistics and are not reproduced numerically here.',
+    'Subnational statistics are published by ABARES and the Australian Bureau of Statistics. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     { sourceId: 'fao', citedFor: 'Crop and livestock system context' },
     {
@@ -59,10 +59,10 @@ export const southAustralia: RegionProfile = {
   ],
   limitations: [
     'Boundaries and administrative classification follow the official ISO 3166-2 system (AU-SA).',
-    'Any statistics from official bodies are dated and source-specific; none are reproduced here.',
+    'Retain a common statistical release and area definition when updating the comparison.',
     'Canola is the commercial oilseed-rape crop.',
     'Riverland irrigation depends on variable Murray River water allocations.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

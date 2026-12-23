@@ -41,7 +41,7 @@ export const normandie: RegionProfile = {
     },
   ],
   dataCoverage:
-    "Descriptive profile; subnational statistics for Normandie are published by Agreste (Ministère de l'Agriculture) and are not reproduced numerically here.",
+    "Subnational statistics for Normandie are published by Agreste (Ministère de l'Agriculture). The crop comparison covers only the periods and area definitions shown above.",
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -61,6 +61,6 @@ export const normandie: RegionProfile = {
     'Any production statistics are dated, source-specific and periodically revised; read them with their year and dataset version.',
     'The grassland-and-orchard bocage west and the arable chalk east are distinct systems that regional totals combine.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

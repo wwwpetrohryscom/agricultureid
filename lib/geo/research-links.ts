@@ -1,6 +1,598 @@
 export const researchGroups = [
   {
     paths: [
+      '/countries/australia/regions',
+      '/agricultural-authorities/australia-nsw-dpird',
+      '/agricultural-authorities/australia-sa-pirsa',
+      '/agricultural-authorities/australia-tas-nre',
+      '/agricultural-authorities/australia-wa-dpird',
+    ],
+    title: 'Australian state agriculture offices',
+    note: 'Find the agricultural authority for another state and check the coverage of its local records.',
+    links: [
+      {
+        href: '/agricultural-authorities/australia-nsw-dpird',
+        label: 'New South Wales',
+      },
+      {
+        href: '/agricultural-authorities/australia-sa-pirsa',
+        label: 'South Australia',
+      },
+      {
+        href: '/agricultural-authorities/australia-tas-nre',
+        label: 'Tasmania',
+      },
+      {
+        href: '/agricultural-authorities/australia-wa-dpird',
+        label: 'Western Australia',
+      },
+    ],
+  },
+  {
+    paths: [
+      '/countries/canada/regions',
+      '/agricultural-authorities/canada-ab-agi',
+      '/agricultural-authorities/canada-bc-agf',
+      '/agricultural-authorities/canada-fal',
+      '/agricultural-authorities/canada-omafa',
+      '/agricultural-authorities/canada-qc-mapaq',
+    ],
+    title: 'Canadian provincial agriculture offices',
+    note: 'Find the agricultural authority for another province and check the coverage of its local records.',
+    links: [
+      {
+        href: '/agricultural-authorities/canada-ab-agi',
+        label: 'Alberta',
+      },
+      {
+        href: '/agricultural-authorities/canada-bc-agf',
+        label: 'British Columbia',
+      },
+      {
+        href: '/agricultural-authorities/canada-fal',
+        label: 'Newfoundland and Labrador',
+      },
+      {
+        href: '/agricultural-authorities/canada-omafa',
+        label: 'Ontario',
+      },
+      {
+        href: '/agricultural-authorities/canada-qc-mapaq',
+        label: 'Quebec',
+      },
+    ],
+  },
+  {
+    paths: [
+      '/countries/united-states/regions',
+      '/agricultural-authorities/united-states-canada-cdfa',
+      '/agricultural-authorities/united-states-fl-fdacs',
+      '/agricultural-authorities/united-states-ia-idals',
+      '/agricultural-authorities/united-states-sd-danr',
+      '/agricultural-authorities/united-states-wi-datcp',
+    ],
+    title: 'US state agriculture offices',
+    note: 'Find the agricultural authority for another state and check the coverage of its local records.',
+    links: [
+      {
+        href: '/agricultural-authorities/united-states-canada-cdfa',
+        label: 'California',
+      },
+      {
+        href: '/agricultural-authorities/united-states-fl-fdacs',
+        label: 'Florida',
+      },
+      {
+        href: '/agricultural-authorities/united-states-ia-idals',
+        label: 'Iowa',
+      },
+      {
+        href: '/agricultural-authorities/united-states-sd-danr',
+        label: 'South Dakota',
+      },
+      {
+        href: '/agricultural-authorities/united-states-wi-datcp',
+        label: 'Wisconsin',
+      },
+    ],
+  },
+  {
+    paths: ['/agricultural-inputs'],
+    title: 'Where to check a product decision',
+    note: 'Start with the intended market and confirm the current decision against the official record.',
+    links: [
+      {
+        href: '/agricultural-authorities/united-kingdom-defra',
+        label: 'UK environment and farming department',
+      },
+      {
+        href: '/agricultural-authorities/united-states-epa-pesticide-registration',
+        label: 'US Environmental Protection Agency',
+      },
+      {
+        href: '/agricultural-regulations/uk-pesticide-authorisation-check',
+        label: 'UK product check',
+      },
+      {
+        href: '/agricultural-regulations/us-pesticide-registration-check',
+        label: 'US registration check',
+      },
+    ],
+  },
+  {
+    paths: [
+      '/agricultural-support',
+      '/agricultural-registries/usdm-drought-monitor',
+    ],
+    title: 'US risk and farm income records',
+    note: 'Choose the agency that publishes the data or administers the programme you are researching.',
+    links: [
+      {
+        href: '/agricultural-authorities/united-states-ers',
+        label: 'Economic Research Service',
+      },
+      {
+        href: '/agricultural-authorities/united-states-fsa',
+        label: 'Farm Service Agency',
+      },
+      {
+        href: '/agricultural-authorities/united-states-rma',
+        label: 'Risk Management Agency',
+      },
+    ],
+  },
+  {
+    paths: [
+      '/compare/regions/california-wisconsin-corn-silage',
+      '/agricultural-authorities/united-states-ers',
+    ],
+    title: 'US production risk',
+    note: 'Compare the scope of these programmes with the crop, use and county in question. Check current terms with the agency.',
+    links: [
+      {
+        href: '/agricultural-support/us-fsa-arc-plc',
+        label: 'ARC and PLC',
+      },
+      {
+        href: '/agricultural-support/us-rma-federal-crop-insurance',
+        label: 'Federal crop insurance',
+      },
+      {
+        href: '/agricultural-registries/usdm-drought-monitor',
+        label: 'US Drought Monitor',
+      },
+    ],
+  },
+  {
+    paths: ['/agricultural-markets'],
+    title: 'Trade and changes in coverage',
+    note: 'Trace a price or volume series back to its trading context and check for revisions.',
+    links: [
+      {
+        href: '/agricultural-trade',
+        label: 'Agricultural trade records',
+      },
+      {
+        href: '/agricultural-changes',
+        label: 'Agricultural changes',
+      },
+      {
+        href: '/methodology/data',
+        label: 'Data methodology',
+      },
+    ],
+  },
+  {
+    paths: [
+      '/agricultural-registries/ippc-pest-reports',
+      '/agricultural-authorities/united-states-aphis',
+      '/agricultural-regulations',
+    ],
+    title: 'Shipment documentation',
+    note: 'Identify the responsible system for a shipment before looking for a certificate or official decision.',
+    links: [
+      {
+        href: '/agricultural-registries/eu-traces-nt',
+        label: 'EU TRACES NT',
+      },
+      {
+        href: '/agricultural-registries/usda-aphis-pcit',
+        label: 'US APHIS PCIT',
+      },
+    ],
+  },
+  {
+    paths: [
+      '/agricultural-registries/anses-ephy',
+      '/agricultural-registries/geves-catalogue-officiel',
+    ],
+    title: 'Separate plant material and product records',
+    note: 'Choose the relevant decision for a variety or a plant protection product.',
+    links: [
+      {
+        href: '/agricultural-regulations/eu-pesticide-authorisation',
+        label: 'EU pesticide authorisation',
+      },
+      {
+        href: '/agricultural-regulations/eu-plant-variety-marketing',
+        label: 'EU variety marketing',
+      },
+    ],
+  },
+  {
+    paths: ['/climate'],
+    title: 'Compare seasonal constraints',
+    note: 'Read the temperature and moisture patterns behind contrasting climate classes before comparing growing seasons.',
+    links: [
+      {
+        href: '/agroecological-zones/koppen-af',
+        label: 'Af · Tropical rainforest',
+      },
+      {
+        href: '/agroecological-zones/koppen-bwk',
+        label: 'BWk · Cold desert',
+      },
+      {
+        href: '/agroecological-zones/koppen-dwa',
+        label: 'Dwa · Dry winter and hot summer',
+      },
+      {
+        href: '/agroecological-zones/koppen-et',
+        label: 'ET · Tundra',
+      },
+    ],
+  },
+  {
+    paths: ['/processing', '/commodities'],
+    title: 'Products after primary processing',
+    note: 'Follow the output of crushing, separation, starch extraction or wool cleaning.',
+    links: [
+      {
+        href: '/commodity-products/cotton-linters',
+        label: 'Cotton linters',
+      },
+      {
+        href: '/commodity-products/cottonseed-oil',
+        label: 'Cottonseed oil',
+      },
+      {
+        href: '/commodity-products/linseed-oil',
+        label: 'Linseed oil',
+      },
+      {
+        href: '/commodity-products/potato-starch',
+        label: 'Potato starch',
+      },
+      {
+        href: '/commodity-products/scoured-wool',
+        label: 'Scoured wool',
+      },
+    ],
+  },
+  {
+    paths: ['/breeds', '/livestock'],
+    title: 'Compare breeds by production role',
+    note: 'Start with the intended work or product and compare breeds within that use.',
+    links: [
+      {
+        href: '/compare/breeds/draught-horse-breeds',
+        label: 'Draught horses',
+      },
+      {
+        href: '/compare/breeds/laying-chicken-breeds',
+        label: 'Laying hens',
+      },
+      {
+        href: '/compare/breeds/light-horse-breeds',
+        label: 'Light horses',
+      },
+      {
+        href: '/compare/breeds/wool-sheep-breeds',
+        label: 'Wool sheep',
+      },
+      {
+        href: '/compare/breeds/zebu-cattle-breeds',
+        label: 'Zebu cattle',
+      },
+    ],
+  },
+  {
+    paths: ['/agricultural-data'],
+    title: 'Compare agricultural regions',
+    note: 'Use country indicators for a wider view before turning to individual crop statistics.',
+    links: [
+      {
+        href: '/compare/countries/andean-producers',
+        label: 'Andean producers',
+      },
+      {
+        href: '/compare/countries/north-america-producers',
+        label: 'North America',
+      },
+      {
+        href: '/compare/countries/oceania-producers',
+        label: 'Australia and New Zealand',
+      },
+      {
+        href: '/regions/south-asia',
+        label: 'South Asian agriculture',
+      },
+    ],
+  },
+  {
+    paths: ['/crops'],
+    title: 'From crop choice to timing',
+    note: 'Compare related crops or open a separate calendar to check the timing of a selected crop.',
+    links: [
+      {
+        href: '/compare/crops/allium-crops',
+        label: 'Onion, garlic and leek',
+      },
+      {
+        href: '/compare/crops/pome-fruits',
+        label: 'Apple and pear',
+      },
+      {
+        href: '/crop-calendars/buckwheat',
+        label: 'Buckwheat calendar',
+      },
+    ],
+  },
+  {
+    paths: ['/cultivars'],
+    title: 'Compare named crop material',
+    note: 'Check the reference variety or line before interpreting field and quality records.',
+    links: [
+      {
+        href: '/compare/cultivars/almond-cultivars',
+        label: 'Almond varieties',
+      },
+      {
+        href: '/compare/cultivars/durum-wheats',
+        label: 'Durum wheats',
+      },
+      {
+        href: '/compare/cultivars/public-maize-inbreds',
+        label: 'Public maize inbreds',
+      },
+      {
+        href: '/compare/cultivars/reference-soybeans',
+        label: 'Reference soybeans',
+      },
+      {
+        href: '/compare/cultivars/white-wine-grapes',
+        label: 'White wine grapes',
+      },
+    ],
+  },
+  {
+    paths: ['/compare/crops/temperate-cereals'],
+    title: 'From a cereal species to a variety',
+    note: 'Explore a named oat variety and check the seed measurements used to plan a field trial.',
+    links: [
+      { href: '/cultivars/ogle-oat', label: 'Ogle oat' },
+      {
+        href: '/quality-measurements/germination-test',
+        label: 'Germination test',
+      },
+      {
+        href: '/quality-measurements/thousand-kernel-weight-count',
+        label: 'Thousand-kernel weight',
+      },
+    ],
+  },
+  {
+    paths: ['/fertilizers'],
+    title: 'Compare fertilizer sources',
+    note: 'Review nutrient content and product composition for a single nutrient or a combination.',
+    links: [
+      {
+        href: '/compare/fertilizers/calcium-amendments',
+        label: 'Calcium amendments',
+      },
+      {
+        href: '/compare/fertilizers/compound-npk-vs-straights',
+        label: 'Compound and straight fertilizers',
+      },
+      {
+        href: '/compare/fertilizers/potassium-fertilizers',
+        label: 'Potassium sources',
+      },
+    ],
+  },
+  {
+    paths: ['/compare/regions/france-lublin-common-wheat-spelt'],
+    title: 'Territories and crop definitions',
+    note: 'Locate Lublin in the Polish directory and review how the statistics are assembled.',
+    links: [
+      {
+        href: '/countries/poland/regions',
+        label: 'Polish regional profiles',
+      },
+      {
+        href: '/methodology/data',
+        label: 'Data methodology',
+      },
+    ],
+  },
+  {
+    paths: [
+      '/compare/regions/australian-barley-yield-and-area',
+      '/compare/regions/germany-regional-barley-yields',
+      '/compare/regions/aragon-castilla-leon-barley',
+    ],
+    title: 'Check the grain sample',
+    note: 'For seed and malting assessments, obtain measurements from the lot being considered.',
+    links: [
+      {
+        href: '/quality-measurements/germination-test',
+        label: 'Germination test',
+      },
+      {
+        href: '/quality-measurements/thousand-kernel-weight-count',
+        label: 'Thousand-kernel weight',
+      },
+    ],
+  },
+  {
+    paths: [
+      '/compare/crops/pome-fruits',
+      '/compare/cultivars/white-wine-grapes',
+    ],
+    title: 'Sampling and packaging',
+    note: 'Review the measurement for acidity in fruit or juice when relevant. Use the actual lot weight for a packaging estimate.',
+    links: [
+      {
+        href: '/quality-measurements/titratable-acidity-titration',
+        label: 'Titratable acidity',
+      },
+      {
+        href: '/tools/packaging-quantity-estimator',
+        label: 'Packaging quantities',
+      },
+    ],
+  },
+  {
+    paths: [
+      '/compare/regions/france-grain-maize-yields',
+      '/compare/regions/parana-rio-grande-do-sul-maize',
+      '/compare/regions/karnataka-maharashtra-maize',
+    ],
+    title: 'From regional fields to a plot trial',
+    note: 'Select the experimental material, then calculate planting density using the spacing in your trial.',
+    links: [
+      {
+        href: '/compare/cultivars/public-maize-inbreds',
+        label: 'Maize inbred lines',
+      },
+      {
+        href: '/tools/plant-density-calculator',
+        label: 'Plant density calculator',
+      },
+    ],
+  },
+  {
+    paths: ['/compare/regions/brazil-soybean-yields-and-maize-area'],
+    title: 'Soybean research material',
+    note: 'Check the reference lines before comparing plant counts between trials.',
+    links: [
+      {
+        href: '/compare/cultivars/reference-soybeans',
+        label: 'Soybean varieties',
+      },
+      {
+        href: '/tools/plant-density-calculator',
+        label: 'Plant density calculator',
+      },
+    ],
+  },
+  {
+    paths: ['/compare/regions/italian-durum-wheat-specialization'],
+    title: 'Durum wheat quality',
+    note: 'Check the variety and seed mass before interpreting the regional tonnage.',
+    links: [
+      {
+        href: '/compare/cultivars/durum-wheats',
+        label: 'Durum wheat varieties',
+      },
+      {
+        href: '/quality-measurements/thousand-kernel-weight-count',
+        label: 'Thousand-kernel weight',
+      },
+    ],
+  },
+  {
+    paths: ['/compare/regions/madhya-pradesh-punjab-rice'],
+    title: 'Compare across scales',
+    note: 'Put state-level rice observations in their regional context and check the data definitions.',
+    links: [
+      {
+        href: '/regions/south-asia',
+        label: 'South Asian countries',
+      },
+      {
+        href: '/methodology/data',
+        label: 'Data methodology',
+      },
+    ],
+  },
+  {
+    paths: ['/compare/regions/canada-silage-corn-and-hay'],
+    title: 'From province to continent',
+    note: 'Compare national indicators and check which authority covers local agricultural services.',
+    links: [
+      {
+        href: '/compare/countries/north-america-producers',
+        label: 'North American indicators',
+      },
+      {
+        href: '/agricultural-authorities/canada-bc-agf',
+        label: 'British Columbia',
+      },
+      {
+        href: '/agricultural-authorities/canada-omafa',
+        label: 'Ontario',
+      },
+      {
+        href: '/agricultural-authorities/canada-qc-mapaq',
+        label: 'Quebec',
+      },
+    ],
+  },
+  {
+    paths: ['/compare/regions/australian-barley-yield-and-area'],
+    title: 'Australian agriculture',
+    note: 'Explore country-level agricultural indicators and state authorities for two of the regions in this study.',
+    links: [
+      {
+        href: '/compare/countries/oceania-producers',
+        label: 'Oceania indicators',
+      },
+      {
+        href: '/agricultural-authorities/australia-sa-pirsa',
+        label: 'South Australia',
+      },
+      {
+        href: '/agricultural-authorities/australia-tas-nre',
+        label: 'Tasmania',
+      },
+    ],
+  },
+  {
+    paths: ['/compare/regions/california-wisconsin-corn-silage'],
+    title: 'Agricultural offices for the silage comparison',
+    note: 'Check the office in each state for local services and official notices.',
+    links: [
+      {
+        href: '/agricultural-authorities/united-states-canada-cdfa',
+        label: 'California',
+      },
+      {
+        href: '/agricultural-authorities/united-states-wi-datcp',
+        label: 'Wisconsin',
+      },
+    ],
+  },
+  {
+    paths: [
+      '/agricultural-data',
+      '/agricultural-registries/eurostat-agriculture',
+    ],
+    title: 'Follow the editorial process',
+    note: 'See how AgricultureID checks source material and separates analysis from official records.',
+    links: [
+      {
+        href: '/journal/agricultureid/how-agricultureid-verifies-agricultural-data',
+        label: 'How we verify agricultural data',
+      },
+      {
+        href: '/journal/agricultureid/welcome-to-agricultureid-journal',
+        label: 'About the Journal',
+      },
+    ],
+  },
+  {
+    paths: [
       '/agricultural-authorities/canada-cfia',
       '/agricultural-authorities/canada-fal',
     ],

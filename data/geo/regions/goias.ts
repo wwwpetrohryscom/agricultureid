@@ -45,7 +45,7 @@ export const goias: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Goiás are published by IBGE, CONAB, Embrapa and the state secretariat (SEAPA) and are not reproduced numerically here.',
+    'Subnational statistics for Goiás are published by IBGE, CONAB, Embrapa and the state secretariat (SEAPA). The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'embrapa',
@@ -64,6 +64,6 @@ export const goias: RegionProfile = {
     'Any production statistics are dated, source-specific and periodically revised; read them with their year and dataset version.',
     "The Federal District (Brasília) is a separate unit and is not included in the state's figures.",
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EntryGrid } from '@/components/content/EntryGrid';
@@ -107,6 +108,7 @@ export default function ProcessingHubPage() {
           { sourceId: 'usda-ars', citedFor: 'Processing and product research' },
         ]}
       />
+      <ResearchLinks path={'/processing'} />
     </Container>
   );
 }

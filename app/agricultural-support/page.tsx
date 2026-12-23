@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
@@ -108,6 +109,7 @@ export default function SupportPage() {
           </section>
         );
       })}
+      <ResearchLinks path={'/agricultural-support'} />
     </Container>
   );
 }

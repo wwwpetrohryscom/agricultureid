@@ -42,7 +42,7 @@ export const quebec: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics are published by Statistics Canada and Agriculture and Agri-Food Canada and are not reproduced numerically here.',
+    'Subnational statistics are published by Statistics Canada and Agriculture and Agri-Food Canada. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     { sourceId: 'fao', citedFor: 'Crop and livestock system context' },
     {
@@ -58,10 +58,10 @@ export const quebec: RegionProfile = {
   ],
   limitations: [
     'Boundaries and administrative classification follow the official ISO 3166-2 system (CA-QC).',
-    'Any statistics from official bodies are dated and source-specific; none are reproduced here.',
+    'Retain a common statistical release and area definition when updating the comparison.',
     'The dairy and poultry sectors operate under Canada’s supply-management system.',
     'Farming concentrates in the St. Lawrence Lowlands; the northern majority of the province is non-agricultural.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

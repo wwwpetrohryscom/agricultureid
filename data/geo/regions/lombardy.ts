@@ -43,7 +43,7 @@ export const lombardy: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Lombardy are published by the Regione, ISTAT and CREA and are not reproduced numerically here.',
+    'Subnational statistics for Lombardy are published by the Regione, ISTAT and CREA. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -67,6 +67,6 @@ export const lombardy: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'Farming is overwhelmingly concentrated in the irrigated lower plain; the Alpine north contributes little cropland, so region-wide land figures understate cropping intensity where it actually occurs.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

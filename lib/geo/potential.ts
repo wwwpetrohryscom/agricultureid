@@ -1,5 +1,7 @@
+import { yieldArticles, yieldSources, yieldStudies } from './specialization';
 export const REGIONAL_REVIEWED = '2026-12-23';
 export const regionalArticles = {
+  ...yieldArticles,
   'wheat-output-and-sales-on-the-prairies-and-in-australia':
     'What a wheat buyer can learn from two close sales totals',
   'orange-and-sugarcane-scale-versus-yield':
@@ -10,6 +12,7 @@ export const regionalArticles = {
     'How one harvest changes the case for a grain supplier',
 } as const;
 export const regionalSources = {
+  ...yieldSources,
   abs: {
     organization: 'Australian Bureau of Statistics',
     title: 'Australian Agriculture, Broadacre Crops, 2023–24',
@@ -63,7 +66,13 @@ export const regionalSources = {
     note: 'Area, production and observation flags in 2024.',
   },
 } as const;
-export type Observation = { period: string; figures: number[] };
+export type Observation = {
+  period: string;
+  figures: number[];
+  base?: number;
+  production?: number;
+  flag?: string;
+};
 export interface RegionalRow {
   label: string;
   path: string;
@@ -84,8 +93,10 @@ export interface RegionalStudy {
   ref: keyof typeof regionalSources;
   crop: string;
   columns: string[];
+  specialization?: { basis: string; method: string };
 }
 export const regionalStudies: RegionalStudy[] = [
+  ...yieldStudies,
   {
     slug: 'new-south-wales-western-australia-wheat',
     title: 'New South Wales vs Western Australia wheat sales',
@@ -592,6 +603,15 @@ export function regionalDescription(path: string) {
   const entry = regionalProfile(path);
   if (!entry) return;
   const { row, study } = entry;
+  if (study.specialization)
+    return (
+      row.label +
+      ' ' +
+      study.crop.toLowerCase() +
+      ' yield and area share, ' +
+      periodRange(row) +
+      '. Compare crop specialization, production and regional farming systems.'
+    );
   return (
     row.label +
     ' agriculture and ' +
@@ -608,6 +628,16 @@ export function periodRange(row: RegionalRow) {
 }
 export function regionalCsv(study: RegionalStudy) {
   const source = regionalSources[study.ref];
+  const spec = study.specialization;
+  const imperial = study.ref === 'silageUS';
+  const extra = spec
+    ? [
+        'Reference area (1,000 ' + (imperial ? 'acres' : 'ha') + ')',
+        'Reference crops',
+        'Output (1,000 ' + (imperial ? 'US short tons' : 't') + ')',
+        'Yield method',
+      ]
+    : [];
   const rows = [
     [
       'Region',
@@ -615,7 +645,8 @@ export function regionalCsv(study: RegionalStudy) {
       'Crop',
       'Period',
       ...study.columns,
-      'Production flag',
+      ...extra,
+      spec ? 'Observation flag' : 'Production flag',
       'Publisher',
       'Source',
       'Scope',
@@ -628,12 +659,18 @@ export function regionalCsv(study: RegionalStudy) {
         study.crop,
         v.period,
         ...v.figures,
-        r.code?.startsWith('DE') ? 'd (definition differs)' : '',
+        ...(spec ? [v.base!, spec.basis, v.production!, spec.method] : []),
+        v.flag ??
+          (study.ref === 'estat' && r.code?.startsWith('DE')
+            ? 'd (definition differs)'
+            : ''),
         source.organization,
         study.ref === 'estat'
           ? regionalSources[('eu' + v.period) as keyof typeof regionalSources]
               .url
-          : source.url,
+          : study.ref === 'barley22' && v.period === '2020–21'
+            ? regionalSources.barley21.url
+            : source.url,
         study.limit,
         REGIONAL_REVIEWED,
       ]),

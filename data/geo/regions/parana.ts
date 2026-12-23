@@ -45,7 +45,7 @@ export const parana: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Paraná are published by IBGE, CONAB, Embrapa and the state secretariat (DERAL/IDR-Paraná) and are not reproduced numerically here.',
+    'Subnational statistics for Paraná are published by IBGE, CONAB, Embrapa and the state secretariat (DERAL/IDR-Paraná). The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     { sourceId: 'embrapa', citedFor: 'Subtropical grain and soybean agronomy' },
     { sourceId: 'faostat', citedFor: 'National production and yield context' },
@@ -62,6 +62,6 @@ export const parana: RegionProfile = {
     'Any production statistics are dated, source-specific and periodically revised; read them with their year and dataset version.',
     'Poultry and swine output is concentrated in integrated agro-industrial clusters rather than spread evenly across the state.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

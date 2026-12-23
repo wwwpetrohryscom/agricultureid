@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EntryGrid } from '@/components/content/EntryGrid';
@@ -115,6 +116,7 @@ export default function CommoditiesHubPage() {
           },
         ]}
       />
+      <ResearchLinks path={'/commodities'} />
     </Container>
   );
 }

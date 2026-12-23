@@ -19,6 +19,15 @@ for (const s of regionalStudies)
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(320);
+    if (s.specialization) {
+      await expect(panel.locator('figure')).toHaveCount(2);
+      const details = panel.locator('article details').first();
+      await details.locator('summary').click();
+      await expect(details).toContainText(s.specialization.basis);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(320);
+    }
     const event = page.waitForEvent('download');
     await panel.getByRole('link', { name: 'Download comparison CSV' }).click();
     const file = await event;

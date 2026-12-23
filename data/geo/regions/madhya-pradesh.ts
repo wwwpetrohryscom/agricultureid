@@ -38,7 +38,7 @@ export const madhyaPradesh: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational agricultural statistics for Madhya Pradesh are published by ICAR, the state agricultural universities, and the state Department of Farmer Welfare and Agriculture Development (with national aggregates by FAO) and are not reproduced numerically here.',
+    'Subnational agricultural statistics for Madhya Pradesh are published by ICAR, the state agricultural universities, and the state Department of Farmer Welfare and Agriculture Development (with national aggregates by FAO). The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     { sourceId: 'icar', citedFor: 'Crop systems and soybean research context' },
     { sourceId: 'fao', citedFor: 'National agricultural context' },
@@ -55,6 +55,6 @@ export const madhyaPradesh: RegionProfile = {
     'Any agricultural statistics are dated and source-specific; where an official figure is not reproduced here, consult ICAR and the state Department of Farmer Welfare and Agriculture Development directly.',
     'Descriptions of production leadership (e.g. soybean) are qualitative; ranking depends on the year and reporting source.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

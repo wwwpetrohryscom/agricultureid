@@ -43,7 +43,7 @@ export const lublin: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Lublin are published by Statistics Poland (GUS) and its regional office and are not reproduced numerically here.',
+    'Subnational statistics for Lublin are published by Statistics Poland (GUS) and its regional office. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -67,6 +67,6 @@ export const lublin: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'Farming is dominated by small holdings and labour-intensive soft-fruit and specialty crops, so the region’s structure and output differ markedly from the larger arable farms of western Poland.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

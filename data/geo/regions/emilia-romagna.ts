@@ -42,7 +42,7 @@ export const emiliaRomagna: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics for Emilia-Romagna are published by the Regione, ISTAT and CREA and are not reproduced numerically here.',
+    'Subnational statistics for Emilia-Romagna are published by the Regione, ISTAT and CREA. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     {
       sourceId: 'ec-agri',
@@ -66,6 +66,6 @@ export const emiliaRomagna: RegionProfile = {
     'Any statistics are dated and source-specific; consult the year and dataset version at the cited official body rather than treating figures as current.',
     'Much of the region’s output is tied to specific PDO/PGI supply chains, so production is better understood through those denominations than through generic commodity totals.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };

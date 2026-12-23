@@ -40,7 +40,7 @@ export const queensland: RegionProfile = {
     },
   ],
   dataCoverage:
-    'Descriptive profile; subnational statistics are published by ABARES and the Australian Bureau of Statistics and are not reproduced numerically here.',
+    'Subnational statistics are published by ABARES and the Australian Bureau of Statistics. The crop comparison covers only the periods and area definitions shown above.',
   sourceReferences: [
     { sourceId: 'fao', citedFor: 'Crop and livestock system context' },
     {
@@ -57,10 +57,10 @@ export const queensland: RegionProfile = {
   ],
   limitations: [
     'Boundaries and administrative classification follow the official ISO 3166-2 system (AU-QLD).',
-    'Any statistics from official bodies are dated and source-specific; none are reproduced here.',
+    'Retain a common statistical release and area definition when updating the comparison.',
     'Systems differ sharply by zone: coastal cane, inland rangeland beef, and Darling Downs cropping.',
     'Rangeland grazing productivity is strongly influenced by drought and monsoon variability.',
   ],
-  updatedAt: '2026-07-13',
-  reviewedAt: '2026-07-13',
+  updatedAt: '2026-12-23',
+  reviewedAt: '2026-12-23',
 };
