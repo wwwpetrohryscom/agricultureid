@@ -40,6 +40,20 @@ export const simmental: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'What did Simmental sires contribute to calf weight?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'In preliminary US Meat Animal Research Center results for the 1999 and 2000 spring calf crops, Simmental-sired calves averaged 92.2 lb at birth and 553 lb at 200 days. Their dams were mature Angus, Hereford and MARC III cows.',
+        },
+        {
+          type: 'paragraph',
+          text: 'These figures describe a beef crossing study. Keep the dam group and share of unassisted births with the weights. For a dairy Simmental population, start a separate comparison using the local milk recording program and lactation rules.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-development',
       heading: 'Origin and development',
       body: [
@@ -129,11 +143,16 @@ export const simmental: BreedContent = {
     'A temperate-origin dual-purpose breed kept across a broad range of climates and systems.',
   limitations: [
     'Simmental characteristics and performance vary strongly with population (beef-selected versus dual-purpose Fleckvieh), line, management, and environment; this record is a general description.',
-    'No milk-yield, growth, or carcass figures are stated here because they depend on population, feeding, and system and change over time; current data should come from breed associations and recording.',
+    'Historical progeny means include the specific dams, sires and production system. They cannot substitute for current genetic evaluations or express pounds weaned per cow exposed.',
     'FAO DAD-IS records the Simmental conservation status by country and population and updates it over time, so no single global risk category is assigned here (shown as unknown).',
     'Herd health, welfare, and breeding decisions are governed by local regulation and veterinary advice and fall outside this record.',
   ],
   sourceReferences: [
+    {
+      sourceId: 'marc-calf-2002',
+      citedFor:
+        'September 2002 report, preweaning table. Sire groups for the spring 1999 and 2000 calf crops.',
+    },
     {
       sourceId: 'fao-dad-is',
       citedFor: 'Breed record, transboundary status, and distribution',
@@ -148,12 +167,12 @@ export const simmental: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Simmental (cattle breed)',
     description:
-      'Simmental dual-purpose cattle: large Swiss-origin breed (Fleckvieh) kept for beef and milk, and among the most widely distributed cattle worldwide.',
+      'See Simmental cattle in beef and dairy systems. Read birth and 200-day weights for Simmental-sired calves from two US calf crops and identify the dam groups.',
     keywords: [
       'Simmental cattle',
       'Fleckvieh',

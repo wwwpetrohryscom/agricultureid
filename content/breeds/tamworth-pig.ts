@@ -36,6 +36,20 @@ export const tamworthPig: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'Which Tamworth records matter for bacon production?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'A bacon specification can apply to a particular cut. Keep the weight delivered to the processor, trimmed side weight and weight passing the contract specification for each lot. Record thickness at the same measurement site across lots.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Separate losses at trimming from changes during curing. A heavier finished product could reflect heavier sides, a different trim or a different process. Link rejection reasons to the original batch before attributing a change to the pig line.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-character',
       heading: 'Origin and character',
       body: [
@@ -140,12 +154,12 @@ export const tamworthPig: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Tamworth (pig breed)',
     description:
-      'The Tamworth: a ginger-red English heritage pig, one of the oldest and hardiest British breeds, a bacon-type forager kept in outdoor systems.',
+      'Explore Tamworth pigs and bacon production. Follow side weight, cut acceptance and curing records to distinguish carcass traits from processing changes.',
     keywords: ['Tamworth pig', 'heritage pig', 'bacon pig', 'pig breed'],
   },
   structuredData: { article: true },

@@ -41,6 +41,20 @@ export const dorper: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How did Dorper-sired lambs dress at a common age?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'In a preliminary USDA study, lambs by Dorper rams out of Composite ewes averaged 131 lb live and 70.2 lb hot carcass at a common age of 215 days. The report gives an adjusted dressing percentage of 53.3%.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Keep the study’s reported percentage. Dividing the rounded carcass and live means gives a slightly different result. At a fixed 65 lb hot carcass, the estimated age was 211 days, a separate comparison for buyers working to a weight target.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -128,6 +142,11 @@ export const dorper: BreedContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'usmarc-lamb-2',
+      citedFor:
+        'Table 2 on PDF page 6. The first block fixes age at 215 days. The second fixes hot carcass weight at 65 lb.',
+    },
+    {
       sourceId: 'fao-dad-is',
       citedFor:
         'Breed record, origin, and characteristics in the global inventory',
@@ -135,12 +154,12 @@ export const dorper: BreedContent = {
     { sourceId: 'cabi', citedFor: 'Breed characterization and background' },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Dorper (sheep breed)',
     description:
-      'The Dorper, a hardy South African meat sheep with a shedding coat for arid regions: origin from Dorset Horn and Blackhead Persian, traits, and distribution.',
+      'Check Dorper-sired lamb weights and dressing percentage in a USDA study at 215 days. See how the comparison changes at a fixed hot carcass weight.',
     keywords: ['Dorper sheep', 'hair sheep', 'meat breed', 'shedding sheep'],
   },
   structuredData: { article: true },

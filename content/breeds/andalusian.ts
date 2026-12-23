@@ -33,6 +33,20 @@ export const andalusian: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How do you compare Andalusian dressage records?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Start with tests at the same level. A percentage from an introductory test and one from a more demanding class summarize different movements. Record the test version, rider, age and date alongside each score.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Follow the same combination through a season and list starts, completed tests and median score. If the rider or level changes, start a separate series. That keeps training progress visible alongside the results.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -136,12 +150,12 @@ export const andalusian: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Andalusian (horse breed)',
     description:
-      'The Andalusian or Pura Raza Española (PRE): a Spanish baroque light horse prized for collected movement and classical dressage — origin, traits, and uses.',
+      'Explore the Andalusian horse’s Spanish origins, uses and movement. Learn how to compare dressage records across test levels, riders and seasons.',
     keywords: [
       'Andalusian horse',
       'Pura Raza Española',

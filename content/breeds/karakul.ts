@@ -50,6 +50,20 @@ export const karakul: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How should different Karakul outputs be counted?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'A flock may report sales of live animals as well as wool. Keep wool weight by grade and shearing date, and record live sales by age and weight. In a flock with multiple products, count the breeding females supporting all those outputs just once.',
+        },
+        {
+          type: 'paragraph',
+          text: 'To compare years, show physical quantities alongside receipts for each product. Revalue both years at one set of prices to see how much of a revenue change could come from the mix of products rather than a price change.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -141,12 +155,12 @@ export const karakul: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Karakul (sheep breed)',
     description:
-      'The Karakul, an ancient fat-tailed Central Asian sheep known for curled lamb pelts and for coarse wool, milk, and meat: origin, traits, and adaptation.',
+      'Explore Karakul sheep and their regional uses. See how to separate live sales and wool grades when comparing physical output and revenue across years.',
     keywords: [
       'Karakul sheep',
       'fat-tailed sheep',

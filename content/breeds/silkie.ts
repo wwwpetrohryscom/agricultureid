@@ -30,6 +30,20 @@ export const silkie: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How do you measure a Silkie hen’s brooding results?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Track three numbers for each setting. Record eggs placed under the hen, chicks hatched and chicks raised to a defined age. Give fostered chicks a separate entry if they join after hatch.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Hatch percentage uses eggs set as its denominator. Survival after hatch starts with chicks that hatched. Keeping these counts separate helps locate when losses occurred. Include the egg source when comparing hens that incubated eggs from different flocks.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -132,12 +146,12 @@ export const silkie: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Silkie (chicken breed)',
     description:
-      'The Silkie chicken: an ancient Asian ornamental breed with silk-like plumage, black skin and bones, five toes, and famous broodiness — traits and care.',
+      'Explore Silkie chickens and their brooding role. Learn to distinguish hatch percentage, fostered chicks and survival to a defined age in a flock record.',
     keywords: [
       'Silkie chicken',
       'ornamental breed',

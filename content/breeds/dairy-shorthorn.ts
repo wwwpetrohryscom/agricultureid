@@ -40,6 +40,20 @@ export const dairyShorthorn: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'What did US Milking Shorthorn records show?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'The Council on Dairy Cattle Breeding lists Dairy Shorthorn under Milking Shorthorn. Its US row for cows calving in 2020 covers 2,535 eligible lactations, averaging 21,246 lb of milk, 818 lb of fat and 668 lb of protein.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Those yields use a standardized 305-day lactation at mature age and twice-daily milking. To compare a herd with this reference, check the adjustments in the herd report. Milk shipped during a calendar year covers a different period and can span lactations.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-development',
       heading: 'Origin and development',
       body: [
@@ -129,11 +143,16 @@ export const dairyShorthorn: BreedContent = {
     'A temperate-origin dairy breed of dual-purpose heritage suited to forage-based systems.',
   limitations: [
     'Dairy Shorthorn characteristics and performance vary with line (including populations influenced by other dairy genetics), management, and environment; this record is a general description.',
-    'No milk-yield or bodyweight figures are stated here because they depend on line, feeding, and system; current data should come from breed associations and recording.',
+    'These are selected, standardized records. Herd yield, prices and costs can differ. Adding fat and protein excludes lactose and minerals.',
     'FAO DAD-IS records the Dairy Shorthorn conservation status by country and population and updates it over time, so no single global risk category is assigned here (shown as unknown); some Milking Shorthorn populations are separately monitored.',
     'Herd health, welfare, and breeding decisions are governed by local regulation and veterinary advice and fall outside this record.',
   ],
   sourceReferences: [
+    {
+      sourceId: 'cdcb-lactation-2020',
+      citedFor:
+        'Tables 2, 5 and 6, US rows for cows calving in 2020. Milking Shorthorn is the dairy line.',
+    },
     {
       sourceId: 'fao-dad-is',
       citedFor: 'Breed record and distribution',
@@ -149,12 +168,12 @@ export const dairyShorthorn: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Dairy Shorthorn (cattle breed)',
     description:
-      'Dairy Shorthorn (Milking Shorthorn) cattle: red, white, or roan English breed of dual-purpose heritage, valued for hardiness and forage-based milk.',
+      'Find Dairy Shorthorn cattle under Milking Shorthorn in US milk records. Review standardized milk, fat and protein yields for cows calving in 2020.',
     keywords: [
       'Dairy Shorthorn',
       'Milking Shorthorn',

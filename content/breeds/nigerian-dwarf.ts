@@ -35,6 +35,20 @@ export const nigerianDwarf: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How concentrated was Nigerian Dwarf milk in the ADGA records?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'The 549 Nigerian Dwarf records in the 2025 lactation table averaged 847 lb of milk, 54 lb of fat and 37 lb of protein. Dividing the two published means for fat and milk gives about 6.38 lb of fat per 100 lb of milk.',
+        },
+        {
+          type: 'paragraph',
+          text: 'The ratio describes aggregate milk composition. To calculate an average for individual does, first calculate each doe’s percentage, then average those values. Keep both the concentration and the total pounds when comparing dairies of different sizes.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-development',
       heading: 'Origin and development',
       body: [
@@ -116,10 +130,15 @@ export const nigerianDwarf: BreedContent = {
     'Adaptable miniature dairy goat kept across a range of climates with management.',
   limitations: [
     'This is a breed characterisation, not husbandry, breeding, or veterinary guidance.',
-    'Milk yield and composition are highly management-dependent and are described only qualitatively here.',
+    'Milk yield and composition are highly management-dependent.',
     'FAO DAD-IS conservation status is assessed per national population; the not-at-risk assessment reflects the breed’s popularity and wide keeping rather than any single formal listing.',
   ],
   sourceReferences: [
+    {
+      sourceId: 'adga-dhir-2025',
+      citedFor:
+        'LaMancha, Nigerian Dwarf and Toggenburg records accepted by September 24, 2026. The association updates this page.',
+    },
     {
       sourceId: 'fao-dad-is',
       citedFor: 'Breed record and characterisation in the global inventory',
@@ -130,12 +149,12 @@ export const nigerianDwarf: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Nigerian Dwarf (goat breed)',
     description:
-      'The Nigerian Dwarf: a miniature American dairy goat from West African Dwarf stock, prized for high-butterfat milk and popular on smallholdings and homesteads.',
+      'Compare milk concentration and total butterfat for Nigerian Dwarf goats using 549 ADGA lactation records from 2025. Review breed origin and dairy use.',
     keywords: [
       'Nigerian Dwarf goat',
       'miniature dairy goat',

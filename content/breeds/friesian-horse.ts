@@ -33,6 +33,20 @@ export const friesianHorse: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'What does a driving result measure in a Friesian?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Separate carriage driving from ridden work. A driving time belongs to a particular course, turnout and team. Record whether the Friesian worked alone or in a pair and whether the result includes penalties.',
+        },
+        {
+          type: 'paragraph',
+          text: 'For repeated starts on the same course, keep elapsed time and penalty points in adjacent columns. A quicker round with more faults raises a different question from a slower, clean round. Preserve the team identity when reviewing pairs.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -136,12 +150,12 @@ export const friesianHorse: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Friesian (horse breed)',
     description:
-      'The Friesian horse: an elegant black Dutch baroque breed with flowing mane, feathered legs, and a high trot, used for driving and dressage — origin and traits.',
+      'Learn about Friesian horses from the Netherlands, their roles in riding and driving, and how to interpret carriage times, penalties and team records.',
     keywords: [
       'Friesian horse',
       'baroque horse',

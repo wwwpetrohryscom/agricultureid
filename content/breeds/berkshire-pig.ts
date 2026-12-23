@@ -39,6 +39,20 @@ export const berkshirePig: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'What did the Berkshire growth and carcass records measure?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Michigan State’s 2010 extension bulletin reports historical Berkshire means of 1.74 lb daily gain, 1.13 inches of backfat at the tenth rib and 72.8% dressing yield. Each describes a separate part of performance.',
+        },
+        {
+          type: 'paragraph',
+          text: 'When assessing a specialty pork lot, record its actual carcass weights and payment grid. A fat-depth measurement cannot supply a marbling grade. A buyer who pays for a specific quality trait needs that trait measured on the lot.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -124,10 +138,15 @@ export const berkshirePig: BreedContent = {
     'Hardy heritage pig suited to outdoor and pasture-based temperate systems with shelter.',
   limitations: [
     'This is a breed characterisation, not husbandry, breeding, or veterinary guidance.',
-    'Meat-quality and performance figures are highly management-dependent and are described only qualitatively here.',
+    'Meat-quality and performance figures are highly management-dependent.',
     'Conservation status is left as unknown: the breed has recovered from earlier decline but categories are date- and organisation-specific — consult current FAO DAD-IS and conservation listings.',
   ],
   sourceReferences: [
+    {
+      sourceId: 'msu-pigs-e3108',
+      citedFor:
+        'Bates, bulletin E-3108, August 2010. Table 1 on page 2 adapts Goodwin (2004) and defines the measurement sites and weights.',
+    },
     {
       sourceId: 'fao-dad-is',
       citedFor: 'Breed record and characterisation in the global inventory',
@@ -142,12 +161,12 @@ export const berkshirePig: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Berkshire (pig breed)',
     description:
-      'The Berkshire: an old English black pig with six white points, prized for well-marbled, high-quality pork (Kurobuta) and of ongoing conservation interest.',
+      'Review Berkshire pig origins and pork traits. Separate historical daily gain, tenth-rib backfat and dressing percentage from buyer-specific quality grades.',
     keywords: ['Berkshire pig', 'Kurobuta', 'heritage pig', 'pig breed'],
   },
   structuredData: { article: true },

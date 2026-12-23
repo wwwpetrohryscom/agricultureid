@@ -1,3 +1,4 @@
+import { productivityComparisons } from '@/lib/comparison/productivity';
 import type { ComparisonSeed } from '@/types/comparison';
 
 /**
@@ -528,6 +529,7 @@ export const COMPARISONS: ComparisonSeed[] = [
       ...BREED_SRC,
     ],
   },
+  ...productivityComparisons,
   {
     slug: 'beef-cattle-breeds',
     entityType: 'breed',

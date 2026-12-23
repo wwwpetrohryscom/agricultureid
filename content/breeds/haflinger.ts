@@ -36,6 +36,20 @@ export const haflinger: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How can a mixed-use Haflinger’s work be recorded?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'A lesson, a trail outing and a day in harness demand different records. Keep separate logs for ridden and driven work. For a route, include terrain, duration, distance and whether the horse worked alone or in a team.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Count completed sessions against sessions scheduled for that role. Distinguish cancellations caused by weather or staffing from missed work by an individual horse. This helps a riding school interpret a quiet month.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -139,12 +153,12 @@ export const haflinger: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Haflinger (horse breed)',
     description:
-      'The Haflinger: a hardy chestnut mountain horse from the Tyrol with a flaxen mane and tail, versatile and gentle — origin, traits, uses, and management.',
+      'Meet the Haflinger, a mountain horse used for riding and driving. Compare work logs by route, terrain, team size and the share of scheduled sessions completed.',
     keywords: ['Haflinger horse', 'mountain horse', 'chestnut breed', 'Tyrol'],
   },
   structuredData: { article: true },

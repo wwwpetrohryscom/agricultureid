@@ -15,6 +15,15 @@ import type { EvidenceTier, UrlSpecificity } from '@/types/sources';
  *          treatment claims.
  */
 export const EVIDENCE_TIER: Record<string, EvidenceTier> = {
+  'adga-dhir-2025': 1,
+  'browning-goat-does': 1,
+  'marc-calf-2002': 2,
+  'usmarc-lamb-2': 1,
+  'msu-pigs-e3108': 2,
+  'british-wool-breeds': 2,
+  'tlc-plymouth-rock': 2,
+  'tlc-new-hampshire': 2,
+  'tlc-sussex': 2,
   'cornell-small-grains': 2,
   'osu-cover-grasses': 2,
   'cdcb-lactation-2020': 1,
@@ -306,6 +315,15 @@ export const EVIDENCE_TIER: Record<string, EvidenceTier> = {
  * specific locators to individual claims.
  */
 export const URL_SPECIFICITY: Record<string, UrlSpecificity> = {
+  'adga-dhir-2025': 'document',
+  'browning-goat-does': 'document',
+  'marc-calf-2002': 'document',
+  'usmarc-lamb-2': 'document',
+  'msu-pigs-e3108': 'document',
+  'british-wool-breeds': 'document',
+  'tlc-plymouth-rock': 'document',
+  'tlc-new-hampshire': 'document',
+  'tlc-sussex': 'document',
   'cornell-small-grains': 'document',
   'osu-cover-grasses': 'document',
   'cdcb-lactation-2020': 'document',

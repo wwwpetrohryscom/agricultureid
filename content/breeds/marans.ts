@@ -33,6 +33,20 @@ export const marans: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'Can shell colour and egg output be compared together?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Use separate columns for laying rate and shell appearance. Record colour against one reference under consistent lighting and keep the laying date. A photograph of the darkest egg gives little information about the rest of the batch.',
+        },
+        {
+          type: 'paragraph',
+          text: 'For a colour-based order, count eggs meeting the buyer’s shade and size requirements and divide by all eggs graded. Report total eggs collected as well. A higher acceptance rate can accompany fewer eggs for sale.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -135,12 +149,12 @@ export const marans: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Marans (chicken breed)',
     description:
-      'The Marans chicken: a French dual-purpose breed famed for very dark chocolate-brown eggs — origin, varieties, egg-colour traits, and management.',
+      'Explore Marans chickens and their dark shells. Compare laying rates with the share of a batch meeting a defined shell colour and egg size specification.',
     keywords: [
       'Marans chicken',
       'dark brown eggs',

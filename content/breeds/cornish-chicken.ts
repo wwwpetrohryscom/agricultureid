@@ -30,6 +30,20 @@ export const cornishChicken: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'Which birds belong in a Cornish growth comparison?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Identify whether each group consists of pedigree Cornish birds or a commercial cross. Record the parent lines when known. A growth record for a hybrid carries information from both parents and the production system in which it was raised.',
+        },
+        {
+          type: 'paragraph',
+          text: 'For two batches weighed at the same age, report starting and final weights, birds placed and birds weighed. Keep cumulative feed for the whole batch. If birds leave early, record their weights so apparent feed use is interpretable.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -132,12 +146,12 @@ export const cornishChicken: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Cornish / Indian Game (chicken breed)',
     description:
-      'The Cornish (Indian Game) chicken: a heavily muscled English meat breed and a key ancestor of modern broilers — origin, traits, and management.',
+      'Distinguish Cornish chickens from commercial crosses and compare flock growth at a fixed age using parent lines, bird counts and batch feed records.',
     keywords: [
       'Cornish chicken',
       'Indian Game',

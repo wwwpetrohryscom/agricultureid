@@ -1,3 +1,4 @@
+import { PRODUCTIVITY_REVIEWED } from '@/lib/comparison/productivity';
 import { HARVEST_REVIEWED } from '@/lib/geo/cereal-harvest';
 import { PUBLISHED_CONTENT, contentUrlPath } from '@/lib/content/registry';
 import { INDICATORS, profilesSorted, regionProfiles } from '@/lib/geo/registry';
@@ -292,6 +293,7 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
       calendars.set(row.cropRef, row.lastVerifiedAt);
   }
   const hubDates = new Map([
+    ['/breeds', PRODUCTIVITY_REVIEWED],
     ['/', '2026-12-22'],
     ['/sources', HARVEST_REVIEWED],
     [CLIMATE_RISK_PATH, '2026-12-22'],
@@ -328,7 +330,10 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
   ]);
   const allContentRoutes = PUBLISHED_CONTENT.map((item) => ({
     path: contentUrlPath(item),
-    lastModified: item.updatedAt,
+    lastModified:
+      item.contentType === 'breed' && item.updatedAt < PRODUCTIVITY_REVIEWED
+        ? PRODUCTIVITY_REVIEWED
+        : item.updatedAt,
     changeFrequency: 'monthly' as const,
     priority: 0.8,
     isCommodity: COMMODITY_TYPES.has(item.contentType),

@@ -35,6 +35,20 @@ export const kiko: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How often did Kiko does wean a kid?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'On humid southeastern US pasture, 84% of available Kiko does weaned at least one kid at three months. The six-year study reported 27.2 kg per successful litter and annual output of 22.0 kg per available doe.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Track the number exposed, the number giving birth and the number with surviving kids at weaning. A litter average can look stable while the share of does reaching the last step changes. Keep local pasture and management conditions with the result.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-development',
       heading: 'Origin and development',
       body: [
@@ -112,10 +126,15 @@ export const kiko: BreedContent = {
     'Developed for demanding, low-input pasture and hill conditions; adaptable across extensive systems.',
   limitations: [
     'This is a breed characterisation, not husbandry, breeding, or veterinary guidance.',
-    'Performance figures are highly system- and management-dependent and are described only qualitatively here.',
+    'Performance figures are highly system- and management-dependent.',
     'Conservation status is left as unknown: as a recent composite breed its populations are expanding and are not assigned a risk category here.',
   ],
   sourceReferences: [
+    {
+      sourceId: 'browning-goat-does',
+      citedFor:
+        'Browning and colleagues, 2011. The abstract reports both the successful litters and the annual output across all available does.',
+    },
     {
       sourceId: 'fao-dad-is',
       citedFor: 'Breed record and characterisation in the global inventory',
@@ -126,12 +145,12 @@ export const kiko: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Kiko (goat breed)',
     description:
-      'The Kiko: a New Zealand meat goat selected from feral stock for hardiness, growth, and survivability, widely used in low-input, pasture-based meat systems.',
+      'Read about New Zealand’s Kiko meat goat and follow a US pasture study from the share of does weaning a kid to annual kilograms weaned per doe.',
     keywords: ['Kiko goat', 'meat goat', 'goat breed', 'hardy goat'],
   },
   structuredData: { article: true },

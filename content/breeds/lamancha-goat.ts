@@ -36,6 +36,20 @@ export const lamanchaGoat: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How much milk did recorded LaMancha goats produce?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'The American Dairy Goat Association lists 160 LaMancha records for 2025 lactations. Breed means were 2,430 lb of milk, 94 lb of fat and 78 lb of protein. Together the last two components account for 172 lb per recorded lactation.',
+        },
+        {
+          type: 'paragraph',
+          text: 'For a dairy selling components, compare the pounds of each component against the buyer’s payment terms. For a dairy selling fluid milk, track milk actually delivered and days in milk. Either budget also needs costs from the same herd.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-development',
       heading: 'Origin and development',
       body: [
@@ -132,10 +146,15 @@ export const lamanchaGoat: BreedContent = {
     'Adaptable dairy goat kept across temperate and warmer North American climates with management.',
   limitations: [
     'This is a breed characterisation, not husbandry, breeding, or veterinary guidance.',
-    'Milk yield and composition are highly management-dependent and are described only qualitatively here.',
+    'Milk yield and composition are highly management-dependent.',
     'Conservation status is left as unknown here: as a national breed its FAO DAD-IS risk category is population-specific and changes over time; consult current listings.',
   ],
   sourceReferences: [
+    {
+      sourceId: 'adga-dhir-2025',
+      citedFor:
+        'LaMancha, Nigerian Dwarf and Toggenburg records accepted by September 24, 2026. The association updates this page.',
+    },
     {
       sourceId: 'fao-dad-is',
       citedFor: 'Breed record and characterisation in the global inventory',
@@ -150,12 +169,12 @@ export const lamanchaGoat: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'LaMancha (goat breed)',
     description:
-      'The LaMancha: an American dairy goat known for its very short "gopher" and "elf" ears, a calm temperament, and steady, good-butterfat milk production.',
+      'Review LaMancha goat characteristics and 2025 ADGA milk, fat and protein weights. See why component payments and fluid milk sales need different records.',
     keywords: ['LaMancha goat', 'dairy goat', 'goat breed', 'short-eared goat'],
   },
   structuredData: { article: true },

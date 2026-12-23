@@ -30,6 +30,20 @@ export const sussexChicken: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How should a Sussex flock use a 200–250 egg range?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'The Livestock Conservancy describes 200–250 eggs per hen per year for Sussex. The upper end is useful for a high-output scenario, but the guide gives no proportion of hens reaching that level. Its midpoint has no special statistical status.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Before estimating sales, subtract eggs set for hatching, broken eggs and household use from eggs collected. Show the difference between production and saleable output for each month so seasonal gaps remain visible.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -118,10 +132,11 @@ export const sussexChicken: BreedContent = {
     'Kept across temperate regions; regarded as a hardy all-round farmyard breed rather than climate-specialised.',
   limitations: [
     'This is a general breed profile, not strain-specific performance data or husbandry guidance.',
-    'Several colour varieties and utility versus exhibition lines exist with differing traits; only qualitative generalisations are given.',
+    'Several colour varieties and utility versus exhibition lines exist with differing traits.',
     'Conservation risk status is not asserted here because it varies by variety, country, and population.',
   ],
   sourceReferences: [
+    { sourceId: 'tlc-sussex', citedFor: 'Annual laying range and broodiness.' },
     {
       sourceId: 'fao-dad-is',
       citedFor: 'Breed recording and global diversity status',
@@ -132,12 +147,12 @@ export const sussexChicken: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Sussex (chicken breed)',
     description:
-      'The Sussex chicken: an old English dual-purpose breed in Light, Speckled, and other varieties — origin, appearance, uses, and management.',
+      'Check the Sussex chicken’s annual egg range and use a flock record to distinguish eggs laid, eggs reserved for hatching and eggs available for sale.',
     keywords: [
       'Sussex chicken',
       'Light Sussex',

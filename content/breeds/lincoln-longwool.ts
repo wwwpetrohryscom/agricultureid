@@ -44,6 +44,20 @@ export const lincolnLongwool: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How heavy and how long is a Lincoln Longwool fleece?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'British Wool lists a fleece weight of 5–8 kg, staples of 15–30 cm and a fibre diameter range of 35–38 microns. Staple length measures the lock of wool. Fibre diameter describes the thickness of individual fibres.',
+        },
+        {
+          type: 'paragraph',
+          text: 'When two clips differ in staple length, check the time between shearings. Separate the weight removed in skirting and obtain the clean yield on the same basis for both lots. A heavy fleece alone leaves the usable weight uncertain.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -136,6 +150,11 @@ export const lincolnLongwool: BreedContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'british-wool-breeds',
+      citedFor:
+        'The Border Leicester, Romney and Lincoln Longwool profiles give fleece weight, staple length and fibre diameter on printed pages 53, 71 and 99.',
+    },
+    {
       sourceId: 'fao-dad-is',
       citedFor:
         'Breed record, origin, and characteristics in the global inventory',
@@ -150,12 +169,12 @@ export const lincolnLongwool: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Lincoln Longwool (sheep breed)',
     description:
-      'The Lincoln Longwool, a large English longwool with a heavy lustrous fleece that shaped many breeds and is now rare: origin, wool traits, and conservation.',
+      'Find Lincoln Longwool fleece weights, staple lengths and fibre diameters in the British Wool guide. See how shearing intervals affect comparisons.',
     keywords: [
       'Lincoln Longwool',
       'longwool breed',

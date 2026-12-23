@@ -30,6 +30,20 @@ export const newHampshireChicken: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How many eggs does a New Hampshire hen lay?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'The Livestock Conservancy describes roughly 200–220 eggs per year. It also notes selection for different production traits. Check whether the flock was selected for laying, growth or both before using that interval for planning.',
+        },
+        {
+          type: 'paragraph',
+          text: 'For a dual-purpose flock, record the pullets’ laying year and the weights of cockerels sold at a common age. Keep the original hatch count so the two output streams can be traced to the same group of chicks.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -65,7 +79,7 @@ export const newHampshireChicken: BreedContent = {
         {
           type: 'callout',
           tone: 'note',
-          text: 'Selection goals differed between meat-oriented and exhibition strains, so growth and laying vary; traits here are qualitative generalisations.',
+          text: 'Selection goals differed between meat-oriented and exhibition strains, so growth and laying vary.',
         },
       ],
     },
@@ -118,10 +132,14 @@ export const newHampshireChicken: BreedContent = {
     'Kept across temperate regions; valued as a hardy all-round dual-purpose breed.',
   limitations: [
     'This is a general breed profile, not strain-specific performance data or husbandry guidance.',
-    'Meat-oriented and exhibition strains differ in growth and laying; only qualitative generalisations are given.',
+    'Meat-oriented and exhibition strains differ in growth and laying.',
     'Conservation risk status is not asserted here because it varies by country and population.',
   ],
   sourceReferences: [
+    {
+      sourceId: 'tlc-new-hampshire',
+      citedFor: 'Annual egg range and selection for different traits.',
+    },
     {
       sourceId: 'fao-dad-is',
       citedFor: 'Breed recording and global diversity status',
@@ -132,12 +150,12 @@ export const newHampshireChicken: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'New Hampshire (chicken breed)',
     description:
-      'The New Hampshire chicken: an American dual-purpose breed bred from the Rhode Island Red for fast growth and early maturity — origin, traits, and use.',
+      'Find the New Hampshire chicken’s approximate annual egg range and see how to track pullet production and cockerel weights from the same hatch.',
     keywords: [
       'New Hampshire chicken',
       'New Hampshire Red',

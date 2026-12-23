@@ -35,6 +35,20 @@ export const angoraGoat: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How much of an Angora clip becomes saleable mohair?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Weigh the clip from each shearing and record the time since the last one. Divide the fibre into the grades used by the buyer. Report the weight left after skirting separately from any laboratory estimate of clean fibre.',
+        },
+        {
+          type: 'paragraph',
+          text: 'For an annual herd figure, add clips from the same twelve months and retain the ages of the goats. Two lots of equal weight can return different amounts when the buyer grades fibre diameter or discounts contamination.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-development',
       heading: 'Origin and development',
       body: [
@@ -131,12 +145,12 @@ export const angoraGoat: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Angora (goat breed)',
     description:
-      'The Angora goat: an Anatolian fibre breed bred for mohair, the long lustrous fleece it produces, kept mainly in dry rangeland systems on a shearing cycle.',
+      'Explore the Angora goat and mohair production. Follow a clip from shearing through skirting and grading to compare saleable fibre weights across a year.',
     keywords: ['Angora goat', 'mohair', 'fibre goat', 'goat breed'],
   },
   structuredData: { article: true },

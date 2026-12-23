@@ -38,6 +38,20 @@ export const mangalica: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How should a farm measure a Mangalica fat product?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Start with the product the buyer accepts. Weigh separated fat and trimmed meat independently from the whole carcass. If the farm renders fat, weigh the finished product again after processing and keep its batch identity.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Divide rendered weight by fat entering the process to assess recovery. Divide the same rendered weight by carcass weight to assess product output per carcass. A change in one ratio can come from trimming while the other reflects processing.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-recovery',
       heading: 'Origin and recovery',
       body: [
@@ -144,12 +158,12 @@ export const mangalica: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Mangalica (pig breed)',
     description:
-      'The Mangalica: a Hungarian lard pig with a curly, woolly coat, once near extinction and now recovered, prized for high-fat meat and cured products.',
+      'Explore the Mangalica pig and how to measure fat products. Compare separated fat, rendering recovery and finished product per carcass on the same batch.',
     keywords: ['Mangalica pig', 'Mangalitsa', 'woolly pig', 'lard pig'],
   },
   structuredData: { article: true },

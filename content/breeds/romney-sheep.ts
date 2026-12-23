@@ -38,6 +38,20 @@ export const romneySheep: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How does Romney wool compare with Border Leicester wool?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Both profiles in the British Wool guide give a fleece interval of 3–5 kg. Romney staples extend from 10 to 17 cm and Border Leicester staples from 10 to 15 cm. Their diameter ranges overlap from 32.5 to 34 microns.',
+        },
+        {
+          type: 'paragraph',
+          text: 'If a buyer specifies a narrow diameter band, request a measured result for the lot. The overlap shows why a breed name alone cannot assign a grade. Keep any unmixed fleeces separate in the record until the final blend is known.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -115,6 +129,11 @@ export const romneySheep: BreedContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'british-wool-breeds',
+      citedFor:
+        'The Border Leicester, Romney and Lincoln Longwool profiles give fleece weight, staple length and fibre diameter on printed pages 53, 71 and 99.',
+    },
+    {
       sourceId: 'fao-dad-is',
       citedFor:
         'Breed record, origin, and characteristics in the global inventory',
@@ -126,12 +145,12 @@ export const romneySheep: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Romney (sheep breed)',
     description:
-      'The Romney, a dual-purpose longwool from Kent and a mainstay of New Zealand flocks: origin, wool and meat traits, and wet-pasture hardiness.',
+      'Compare Romney sheep wool with Border Leicester using British Wool fleece weights, staple lengths and overlapping micron ranges for fibre diameter.',
     keywords: ['Romney sheep', 'Romney Marsh', 'longwool breed', 'Ovis aries'],
   },
   structuredData: { article: true },

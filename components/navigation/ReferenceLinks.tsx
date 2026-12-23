@@ -168,6 +168,10 @@ const guides: Record<string, [string, Ref[]]> = {
   'agricultural-regulations': [
     'Find the relevant system',
     [
+      [
+        '/journal/regulations/bixlozone-approved-in-the-eu',
+        'EU active substance approval and product authorisation in the bixlozone case',
+      ],
       borders,
       changes,
       [

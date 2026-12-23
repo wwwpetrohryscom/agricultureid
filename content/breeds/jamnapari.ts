@@ -36,6 +36,20 @@ export const jamnapari: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How should a Jamnapari household count milk and kids?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'For a dual-purpose goat, estimate household milk availability from milk actually collected. Record milk sold and milk kept at home separately. Milk consumed directly by kids is unknown unless it has been measured.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Link the doe’s lactation dates to her litter and its weaning weight. If suckling periods differ, compare households on both collected milk and kilograms of kids weaned. Combining litres and live weight into a single output figure would hide that trade-off.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-significance',
       heading: 'Origin and significance',
       body: [
@@ -140,12 +154,12 @@ export const jamnapari: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Jamnapari (goat breed)',
     description:
-      'The Jamnapari: a large, long-eared dual-purpose goat from northern India kept for milk and meat, and an ancestor of the Anglo-Nubian breed.',
+      'Explore India’s Jamnapari goat and its milk and meat uses. See how suckling, household milk collection and litter weights affect a dual-purpose herd record.',
     keywords: [
       'Jamnapari goat',
       'Jamunapari',

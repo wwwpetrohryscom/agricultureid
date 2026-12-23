@@ -30,6 +30,20 @@ export const wyandotte: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How can Wyandotte winter laying be compared fairly?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Choose the same calendar weeks for both flocks. Record hens present each day, eggs collected, age group and lighting conditions. A winter total can be higher simply because a flock began the period with more birds.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Divide eggs by hen-days and express the result per hundred hen-days. Pair that figure with the average weight of an egg sample taken on the same schedule. Egg numbers and the total mass produced can change in different directions.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -131,12 +145,12 @@ export const wyandotte: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Wyandotte (chicken breed)',
     description:
-      'The Wyandotte chicken: a rose-combed, cold-hardy American dual-purpose breed with many laced colour varieties — origin, traits, and management.',
+      'Review Wyandotte chicken uses and compare winter laying with hen-days, flock age, lighting and egg weights measured over the same weeks.',
     keywords: [
       'Wyandotte',
       'Silver-laced Wyandotte',

@@ -38,6 +38,20 @@ export const landracePig: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'What can a Landrace growth table tell a breeding herd?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'The Landrace row in Michigan State’s historical summary reports 1.79 lb of gain per day and 73.2% dressing yield. These are finishing and carcass measures. The bulletin treats sow productivity separately.',
+        },
+        {
+          type: 'paragraph',
+          text: 'For a maternal line, link litter records to each sow’s days in the herd. Count pigs weaned, foster transfers and completed litters over the same period. Transfers matter when one sow gives birth to piglets that another raises.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-role',
       heading: 'Origin and role',
       body: [
@@ -72,7 +86,7 @@ export const landracePig: BreedContent = {
         {
           type: 'callout',
           tone: 'note',
-          text: 'Performance depends heavily on the specific national strain or line, nutrition, housing, and management, and is described here only qualitatively.',
+          text: 'Performance depends heavily on the specific national strain or line, nutrition, housing, and management.',
         },
       ],
     },
@@ -118,9 +132,14 @@ export const landracePig: BreedContent = {
   limitations: [
     'This is a breed characterisation, not husbandry, breeding, or veterinary guidance.',
     'The breed name "Landrace" denotes this specific white lop-eared herd-book breed and should not be confused with the general term for locally adapted populations.',
-    'Performance figures are highly strain- and management-dependent and are described only qualitatively here; FAO DAD-IS conservation status is assessed per national population.',
+    'Performance figures are highly strain- and management-dependent; FAO DAD-IS conservation status is assessed per national population.',
   ],
   sourceReferences: [
+    {
+      sourceId: 'msu-pigs-e3108',
+      citedFor:
+        'Bates, bulletin E-3108, August 2010. Table 1 on page 2 adapts Goodwin (2004) and defines the measurement sites and weights.',
+    },
     {
       sourceId: 'fao-dad-is',
       citedFor: 'Breed record and characterisation in the global inventory',
@@ -131,12 +150,12 @@ export const landracePig: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Landrace (pig breed)',
     description:
-      'The Landrace: a white, long-bodied, lop-eared pig developed in Denmark for bacon and now a leading maternal line maintained as national strains worldwide.',
+      'Find Landrace pig growth and carcass records and see which separate measures describe sow productivity, including litter counts and foster transfers.',
     keywords: ['Landrace pig', 'bacon pig', 'maternal line', 'pig breed'],
   },
   structuredData: { article: true },

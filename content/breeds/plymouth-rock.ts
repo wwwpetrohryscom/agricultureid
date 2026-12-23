@@ -30,6 +30,20 @@ export const plymouthRock: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'Is 200 eggs a fixed Plymouth Rock output?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'The Livestock Conservancy gives roughly 200 large brown eggs per year and describes a decline in laying as hens age. Its figure is an approximate guide. A mixed-age flock needs a count of the hens in each laying year.',
+        },
+        {
+          type: 'paragraph',
+          text: 'For a flock that adds pullets during the season, sum the hens present on each day and divide eggs by those hen-days. Keep an annual count per hen originally housed as well if the question concerns replacement planning.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -118,10 +132,14 @@ export const plymouthRock: BreedContent = {
     'Favoured in cool and temperate regions for its cold tolerance; kept more widely with appropriate management.',
   limitations: [
     'This is a general breed profile, not strain-specific performance data or husbandry guidance.',
-    'Multiple colour varieties and strains exist with differing traits; only qualitative generalisations are given.',
+    'Multiple colour varieties and strains exist with differing traits.',
     'Conservation risk status is not asserted here because it varies by variety, country, and population.',
   ],
   sourceReferences: [
+    {
+      sourceId: 'tlc-plymouth-rock',
+      citedFor: 'Approximate laying rate and changes with age.',
+    },
     {
       sourceId: 'fao-dad-is',
       citedFor: 'Breed recording and global diversity status',
@@ -132,12 +150,12 @@ export const plymouthRock: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Plymouth Rock (chicken breed)',
     description:
-      'The Plymouth Rock chicken, including the Barred Rock: a docile, cold-hardy American dual-purpose breed — origin, traits, and management.',
+      'Check the Plymouth Rock chicken’s approximate annual egg output and learn why hen age, replacement dates and hen-days change a flock comparison.',
     keywords: [
       'Plymouth Rock',
       'Barred Rock',

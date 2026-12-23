@@ -44,6 +44,20 @@ export const borderLeicester: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'What does a Border Leicester fleece weigh?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'British Wool gives 3–5 kg per fleece, a staple length of 10–15 cm and a diameter range of 32.5–35 microns. The fleece weight interval matches Romney in the same guide, though the two length ranges differ.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Record whether the clip came from purebred sheep or from daughters of a Border Leicester crossing sire. A ram’s breed profile cannot supply measurements for a halfbred clip. Keep the buyer’s grade and actual lot weight together.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -124,6 +138,11 @@ export const borderLeicester: BreedContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'british-wool-breeds',
+      citedFor:
+        'The Border Leicester, Romney and Lincoln Longwool profiles give fleece weight, staple length and fibre diameter on printed pages 53, 71 and 99.',
+    },
+    {
       sourceId: 'fao-dad-is',
       citedFor:
         'Breed record, origin, and characteristics in the global inventory',
@@ -135,12 +154,12 @@ export const borderLeicester: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Border Leicester (sheep breed)',
     description:
-      'The Border Leicester, an English longwool used as a crossing sire for prolific mule ewes: origin, distinctive looks, and role in stratified sheep systems.',
+      'Check Border Leicester fleece weight, staple length and fibre diameter in the British Wool guide. Separate purebred records from those of crossbred daughters.',
     keywords: [
       'Border Leicester',
       'longwool breed',

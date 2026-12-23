@@ -30,6 +30,20 @@ export const orpington: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How does time spent brooding affect an Orpington record?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'For each hen, keep dates of laying, incubation and chick rearing. A calendar-year egg count includes breaks for brooding. A rate calculated only during laying weeks excludes them. Label the period before comparing two birds.',
+        },
+        {
+          type: 'paragraph',
+          text: 'If the flock also produces chicks, link eggs set to chicks hatched and chicks raised to the same age. Count an egg once when allocating it to sale, home use or incubation. That keeps the flock’s product totals consistent.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -132,12 +146,12 @@ export const orpington: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Orpington (chicken breed)',
     description:
-      'The Orpington chicken, including the Buff Orpington: a large, docile, cold-hardy English dual-purpose breed — origin, traits, and management.',
+      'Learn how to read Orpington chicken records when hens also brood chicks. Separate annual laying, eggs set for incubation and chicks raised to a common age.',
     keywords: [
       'Orpington chicken',
       'Buff Orpington',

@@ -41,6 +41,20 @@ export const katahdin: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How long did Katahdin progeny take to reach a carcass target?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'A preliminary USDA analysis estimated 216 days for lambs by Katahdin sires to reach a 65 lb hot carcass. At a common age of 215 days the separate weight model gave 65.1 lb. The two adjusted estimates come from different models.',
+        },
+        {
+          type: 'paragraph',
+          text: 'The estimate for Dorper progeny was five days earlier, but the groups share a significance letter for age in the study table. Treat that gap cautiously when estimating feed days. Both groups came from Composite ewes in one facility.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -119,6 +133,11 @@ export const katahdin: BreedContent = {
   ],
   sourceReferences: [
     {
+      sourceId: 'usmarc-lamb-2',
+      citedFor:
+        'Table 2 on PDF page 6. The first block fixes age at 215 days. The second fixes hot carcass weight at 65 lb.',
+    },
+    {
       sourceId: 'fao-dad-is',
       citedFor:
         'Breed record, origin, and characteristics in the global inventory',
@@ -126,12 +145,12 @@ export const katahdin: BreedContent = {
     { sourceId: 'cabi', citedFor: 'Breed characterization and background' },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Katahdin (sheep breed)',
     description:
-      'The Katahdin, a North American hair sheep from Maine bred for low-input meat with a shedding coat and no shearing: origin, traits, and adaptation.',
+      'Read the USDA comparison of Katahdin-sired lambs at a fixed age and a 65 lb carcass target. Check what the estimated difference in days can support.',
     keywords: ['Katahdin sheep', 'hair sheep', 'meat breed', 'shedding sheep'],
   },
   structuredData: { article: true },

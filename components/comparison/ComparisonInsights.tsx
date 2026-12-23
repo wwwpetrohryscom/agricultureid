@@ -2,6 +2,7 @@ import {
   supportProgramsForAuthority,
   supportPath,
 } from '@/lib/support/registry';
+import { ProductivityTable } from './ProductivityTable';
 import { HarvestStudy } from './HarvestStudy';
 import { GRAIN_STUDY } from '@/lib/comparison/methods';
 import type { ReactNode } from 'react';
@@ -431,6 +432,8 @@ export function ComparisonInsights({
     default:
       if (resolved.comparison.entityType === 'country')
         return <Yields {...resolved} />;
+      if (resolved.comparison.entityType === 'breed')
+        return <ProductivityTable slug={resolved.comparison.slug} />;
       return <HarvestStudy slug={resolved.comparison.slug} />;
   }
 }

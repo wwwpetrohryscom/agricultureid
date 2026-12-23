@@ -1,3 +1,4 @@
+import { BreedStudyIndex } from '@/components/comparison/ProductivityTable';
 import type { Metadata } from 'next';
 import { HubIndex } from '@/components/content/HubIndex';
 import { breedsSorted } from '@/lib/content/registry';
@@ -11,7 +12,7 @@ const DESCRIPTION =
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
   description:
-    'Structured livestock-breed records — parent species, origin, breed type, conservation status, uses, and characteristics, each sourced.',
+    'Explore livestock and poultry breeds by species, origin and use. Compare recorded milk, growth, weaning, fleece weights and laying rates with sources.',
   path: PATH,
 });
 
@@ -22,6 +23,7 @@ export default function BreedsPage() {
       path={PATH}
       description={DESCRIPTION}
       items={breedsSorted()}
+      aside={<BreedStudyIndex />}
       note="Breed characteristics vary with strain, management, and environment. Conservation/risk status is date-specific and reported per source (e.g. FAO DAD-IS); it is not a fixed property of the breed."
     />
   );

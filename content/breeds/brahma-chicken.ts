@@ -30,6 +30,20 @@ export const brahmaChicken: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How should a Brahma flock compare growth and laying?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'For growth, weigh birds by hatch group, age and sex. For laying, follow the pullets from hatch to their first egg and then count eggs over a fixed interval. Mature size alone gives no date for reaching either milestone.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Two flocks can have similar laying rates once established and still deliver different numbers of eggs by their first anniversary. Record both age at first egg and eggs per hen housed through a shared closing date.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-history',
       heading: 'Origin and history',
       body: [
@@ -131,12 +145,12 @@ export const brahmaChicken: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Brahma (chicken breed)',
     description:
-      'The Brahma chicken: a very large, feather-legged, cold-hardy breed once a leading meat fowl — origin, appearance, uses, and management.',
+      'Learn about Brahma chickens and how to track growth by hatch group alongside age at first egg and egg numbers through a common closing date.',
     keywords: [
       'Brahma chicken',
       'feather-legged breed',

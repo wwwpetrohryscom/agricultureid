@@ -40,6 +40,20 @@ export const texasLonghorn: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How do you compare Texas Longhorn maternal records?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Use the breeding season as the starting point. Record the cows exposed, calves born and calves still present at a chosen weaning age. Split purebred replacements from calves by outside sires so the mating plan stays visible.',
+        },
+        {
+          type: 'paragraph',
+          text: 'On a ranch that retains heifers, sale tickets omit some of the weight weaned. Weigh retained animals on the same basis as those sold, then show kilograms marketed and total kilograms weaned as two separate figures.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-development',
       heading: 'Origin and development',
       body: [
@@ -149,12 +163,12 @@ export const texasLonghorn: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Texas Longhorn (cattle breed)',
     description:
-      'Texas Longhorn cattle: hardy North American heritage beef breed with very long horns, descended from Spanish colonial cattle and adapted to harsh rangeland.',
+      'Explore Texas Longhorn cattle and maternal herd records. Compare purebred and crossbred calves while accounting for heifers retained after weaning.',
     keywords: [
       'Texas Longhorn',
       'heritage cattle breed',

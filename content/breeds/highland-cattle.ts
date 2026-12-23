@@ -40,6 +40,20 @@ export const highlandCattle: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'How can a Highland herd compare two grazing seasons?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'On a grazing unit, pair the weight of calves weaned with the area and time used by the cow herd. Record rented grazing and time away from the home farm so that a lower stocking density does not disappear from the comparison.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Divide total calf weight by females exposed for a herd measure and by grazed hectares for a land measure. Keep bought feed alongside both figures. A rise per hectare can reflect extra purchased inputs or a longer grazing period.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-development',
       heading: 'Origin and development',
       body: [
@@ -147,12 +161,12 @@ export const highlandCattle: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Highland (cattle breed)',
     description:
-      'Highland cattle: hardy Scottish beef breed with a long double coat and long horns, thriving in cold, wet conditions and used for conservation grazing.',
+      'Explore Highland beef cattle and compare grazing records using calf weight per cow exposed and per hectare, with pasture duration and purchased feed.',
     keywords: [
       'Highland cattle',
       'Scottish Highland',

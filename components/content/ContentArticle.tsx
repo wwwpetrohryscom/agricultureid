@@ -1,3 +1,4 @@
+import { BreedReading } from './BreedReading';
 import { RelatedComparisons } from '@/components/comparison/RelatedComparisons';
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs';
 import { ArticleFigure } from '@/components/content/ArticleFigure';
@@ -193,6 +194,7 @@ export function ContentArticle({ item }: { item: AnyContent }) {
           {/* Tools declared relevant to this kind of entity. Links only —
               nothing is prefilled, so context cannot change the maths. */}
           <RelatedTools contentType={item.contentType} />
+          {item.contentType === 'breed' && <BreedReading slug={item.slug} />}
           <RelatedComparisons type={item.contentType} entityId={item.slug} />
 
           <RelationPanels item={item} />

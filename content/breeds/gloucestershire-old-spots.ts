@@ -36,6 +36,20 @@ export const gloucestershireOldSpots: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'What should a mixed pork and bacon batch report?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Separate pigs sold at a pork endpoint from those kept longer for a bacon specification. For each group keep entry weight, days on feed, sale weight and the share accepted by the buyer. A single batch average conceals different finishing goals.',
+        },
+        {
+          type: 'paragraph',
+          text: 'For outdoor batches, distinguish purchased feed delivered to the group from feed actually consumed. If forage intake is unknown, describe purchased feed per unit of gain and state which inputs remain unmeasured.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-tradition',
       heading: 'Origin and tradition',
       body: [
@@ -143,12 +157,12 @@ export const gloucestershireOldSpots: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Gloucestershire Old Spots (pig breed)',
     description:
-      'The Gloucestershire Old Spots: a white, black-spotted, lop-eared English heritage pig, a hardy pasture and "orchard" breed of ongoing conservation interest.',
+      'Meet Gloucestershire Old Spots pigs and compare pork and bacon batches by days on feed, sale weight, purchased inputs and buyer acceptance.',
     keywords: [
       'Gloucestershire Old Spots',
       'Old Spots pig',

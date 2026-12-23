@@ -38,6 +38,20 @@ export const boerGoat: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'What did Boer dams wean on humid pasture?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'In a six-year study in the southeastern United States, Boer does that weaned kids averaged 23.0 kg per litter at three months. Across all available Boer does the published annual figure was 11.7 kg per doe. Only 53% of available does weaned a kid.',
+        },
+        {
+          type: 'paragraph',
+          text: 'A farm evaluating dams needs to retain does with no weaned kids in the annual total. For a terminal crossing decision, collect offspring growth by sire group separately. The two questions place the Boer parent on different sides of the pedigree.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-development',
       heading: 'Origin and development',
       body: [
@@ -80,7 +94,7 @@ export const boerGoat: BreedContent = {
         {
           type: 'callout',
           tone: 'note',
-          text: 'Reported performance depends heavily on nutrition, management, parasite control, and environment, and varies widely between systems and regions. Figures quoted by breeders and registries are not reproduced here.',
+          text: 'Reported performance depends heavily on nutrition, management, parasite control, and environment, and varies widely between systems and regions.',
         },
       ],
     },
@@ -125,10 +139,15 @@ export const boerGoat: BreedContent = {
     'Adapted to semi-arid and subtropical rangeland but raised across a range of climates with appropriate management.',
   limitations: [
     'This is a breed characterisation, not husbandry, breeding, or veterinary guidance.',
-    'Performance figures (growth, carcass, fertility) are highly system- and management-dependent and are described only qualitatively here.',
+    'Performance figures (growth, carcass, fertility) are highly system- and management-dependent.',
     'FAO DAD-IS conservation status is assessed per national population; the not-at-risk assessment reflects the breed’s broad international distribution rather than any single country.',
   ],
   sourceReferences: [
+    {
+      sourceId: 'browning-goat-does',
+      citedFor:
+        'Browning and colleagues, 2011. The abstract reports both the successful litters and the annual output across all available does.',
+    },
     {
       sourceId: 'fao-dad-is',
       citedFor: 'Breed record and characterisation in the global inventory',
@@ -139,12 +158,12 @@ export const boerGoat: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Boer (goat breed)',
     description:
-      'The Boer goat: a South African meat breed with a white body and red-brown head, valued for rapid growth, muscling, and use as a terminal crossbreeding sire.',
+      'See how Boer goats are used in meat production and why a six-year study found different weights per successful litter and per available doe.',
     keywords: ['Boer goat', 'meat goat', 'goat breed', 'terminal sire'],
   },
   structuredData: { article: true },

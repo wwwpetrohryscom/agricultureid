@@ -388,6 +388,29 @@ export function buildSearchDocuments(): SearchDoc[] {
       'small grains growing conditions',
       'winter cereals soil pH',
     ],
+    'shorthorn-jersey-milk-solids': [
+      'Dairy Shorthorn milk yield',
+      'milk fat and protein per lactation',
+    ],
+    'lamancha-nigerian-dwarf-milk': [
+      'dairy goat milk yield',
+      'ADGA goat butterfat',
+    ],
+    'boer-kiko-weaning': ['Boer vs Kiko', 'kid weight per doe'],
+    'calf-weaning-sires': [
+      'Simmental vs Angus',
+      '200 day calf weaning weights',
+    ],
+    'lamb-sire-carcass-yield': [
+      'Dorper vs Katahdin',
+      'lamb dressing percentage',
+    ],
+    'pig-gain-and-backfat': ['pig daily gain', 'Berkshire vs Landrace backfat'],
+    'longwool-fleece-ranges': ['wool fibre diameter', 'Romney fleece weight'],
+    'heritage-hen-egg-output': [
+      'eggs per hen per year',
+      'Plymouth Rock vs Sussex',
+    ],
     'dairy-cattle-breeds': [
       'dairy cattle breeds',
       'Holstein Friesian vs Jersey',

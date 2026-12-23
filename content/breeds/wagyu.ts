@@ -37,6 +37,20 @@ export const wagyu: BreedContent = {
   ],
   sections: [
     {
+      id: 'production-records',
+      heading: 'Which records make Wagyu marbling comparisons meaningful?',
+      body: [
+        {
+          type: 'paragraph',
+          text: 'Identify the population before comparing Japanese Black with cattle sold under a broader Wagyu label. Keep pedigree or cross details, grading authority, grade scale, carcass weight and date together for each animal.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Compare the share reaching a specified grade within the same grading system. Report total animals graded and time on feed. A lot with exceptional top grades can still have a smaller share meeting a contract when the entire lot is counted.',
+        },
+      ],
+    },
+    {
       id: 'origin-and-development',
       heading: 'Origin and development',
       body: [
@@ -141,12 +155,12 @@ export const wagyu: BreedContent = {
     },
   ],
   reviewedAt: '2026-07-12',
-  updatedAt: '2026-07-12',
+  updatedAt: '2026-12-23',
   editorialStatus: 'published',
   seo: {
     title: 'Wagyu / Japanese Black (cattle breed)',
     description:
-      'Wagyu cattle: Japanese beef breeds led by the Japanese Black, renowned for intense marbling and the basis of many premium branded beef products.',
+      'Explore Japanese Black cattle within Wagyu. Learn to compare marbling results using ancestry, grading systems, carcass weight and time on feed.',
     keywords: ['Wagyu', 'Japanese Black', 'Kuroge Washu', 'marbled beef breed'],
   },
   structuredData: { article: true },
