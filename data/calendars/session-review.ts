@@ -3025,3 +3025,19 @@ export function withSeasonReview(entry: CropCalendarEntry): CropCalendarEntry {
     [planting ? 'sowingWindow' : 'harvestWindow']: { begin, end },
   };
 }
+
+// These crop-filtered queries returned HTTP 200 with an empty or incomplete
+// season list. The corresponding FAO country export contains the reviewed row.
+const countryOnly = new Set(['BD-0311', 'ST-0113']);
+export function sessionEvidence([, country, crop]: Review) {
+  const allCrops = countryOnly.has(country + '-' + crop);
+  const parameters = new URLSearchParams({ countries: country });
+  if (!allCrops) parameters.set('crops', crop);
+  parameters.set('language', 'en');
+  return {
+    allCrops,
+    href:
+      'https://api-cropcalendar.apps.fao.org/api/v1/cropCalendar?' +
+      parameters.toString(),
+  };
+}

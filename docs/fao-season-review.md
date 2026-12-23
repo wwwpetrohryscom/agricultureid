@@ -23,7 +23,7 @@ For each FAO record with one missing operation, recover the original crop label,
 | Competing periods       |       7 |
 | Outside published dates |       5 |
 
-Of the 52 outstanding records, 31 lack harvest dates and 21 lack planting dates. Every reviewed table row links to the corresponding FAO country and crop query. The API can change after review. Revalidate the overlay and all dependent study text when refreshing the source. Run the supply, season comparison and harvest explorer tests against the revised snapshot.
+Of the 52 outstanding records, 31 lack harvest dates and 21 lack planting dates. Every reviewed table row links to the corresponding FAO evidence. An HTTP 200 can still conceal an empty result. Check the actual session data for each crop and zone. When the crop filter omits a reviewed entry, use the verified country response and show the crop ID beside the link. The exceptions on this review date were BD-0311, ST-0113. The API can change after review. Revalidate the overlay and all dependent study text when refreshing the source. Run the supply, season comparison and harvest explorer tests against the revised snapshot.
 
 ## Daily coverage
 

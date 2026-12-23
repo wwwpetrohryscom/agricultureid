@@ -1,4 +1,7 @@
-import { sessionReviews } from '@/data/calendars/session-review';
+import {
+  sessionEvidence,
+  sessionReviews,
+} from '@/data/calendars/session-review';
 import { seasonalCalendars } from '@/lib/calendars/season-studies';
 import { calendarStudies } from '@/lib/calendars/studies';
 import { CultivarReading } from '@/components/content/CultivarReading';
@@ -393,7 +396,8 @@ export default async function CropCalendarPage({ params }: Params) {
 function SeasonReview({ id }: { id: string }) {
   const row = sessionReviews.get(id);
   if (!row) return null;
-  const [status, country, crop, zone, operation] = row;
+  const { href, allCrops } = sessionEvidence(row);
+  const [status, , crop, zone, operation] = row;
   const reason = {
     paired: 'dates confirmed',
     missing: 'incomplete dates',
@@ -405,15 +409,10 @@ function SeasonReview({ id }: { id: string }) {
   return (
     <a
       className="mt-1 block text-xs font-normal text-forest-800 underline underline-offset-2"
-      href={
-        'https://api-cropcalendar.apps.fao.org/api/v1/cropCalendar?countries=' +
-        country +
-        '&crops=' +
-        crop +
-        '&language=en'
-      }
+      href={href}
     >
       FAO season review · {operation} {reason} · zone {zone} · 23 Dec 2026
+      {allCrops && <> · Country file, crop {crop}</>}
     </a>
   );
 }

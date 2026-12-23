@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+  sessionEvidence,
   sessionReviews,
   withSeasonReview,
 } from '@/data/calendars/session-review';
@@ -16,6 +17,29 @@ import { dates } from '@/lib/calendars/overlap';
 import { studyRows } from '@/lib/calendars/season-comparison';
 import { supplyStudies } from '@/lib/calendars/supply-studies';
 describe('FAO paired season review', () => {
+  it('links to the complete FAO country file when filtering hides a reviewed crop', () => {
+    const full = sessionEvidence(
+      sessionReviews.get('fao-safflower-bgd-bgd017-2')!,
+    );
+    expect(full).toEqual({
+      allCrops: true,
+      href: 'https://api-cropcalendar.apps.fao.org/api/v1/cropCalendar?countries=BD&language=en',
+    });
+    const sweetcorn = sessionEvidence(
+      sessionReviews.get('fao-corn-sweet-stp-stp004-2')!,
+    );
+    expect(sweetcorn).toEqual({
+      allCrops: true,
+      href: 'https://api-cropcalendar.apps.fao.org/api/v1/cropCalendar?countries=ST&language=en',
+    });
+    const direct = sessionEvidence(
+      sessionReviews.get('fao-artichoke-dza-dza001-2')!,
+    );
+    expect(direct).toEqual({
+      allCrops: false,
+      href: 'https://api-cropcalendar.apps.fao.org/api/v1/cropCalendar?countries=DZ&crops=0016&language=en',
+    });
+  });
   it('accounts for every missing operation and preserves all previously published endpoints', () => {
     const gaps = FAO_CALENDAR_ENTRIES.filter(
       (e) => !e.harvestWindow || !e.sowingWindow,
