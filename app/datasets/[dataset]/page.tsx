@@ -1,3 +1,5 @@
+import { SeriesPanel } from '@/components/geo/SeriesTables';
+import { seriesGuides } from '@/lib/geo/series-guides';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -50,7 +52,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!snap) return {};
   return buildMetadata({
     title: `${snap.indicatorName} — dataset snapshot`,
-    description: `${snap.indicatorName}. World Bank dataset version ${snap.datasetVersion}, with country coverage, limitations and a checksum.`,
+    description:
+      seriesGuides[snap.indicatorId]?.summary ??
+      `${snap.indicatorName}. World Bank dataset version ${snap.datasetVersion}, with country coverage, limitations and a checksum.`,
     path: datasetPath(dataset),
   });
 }
@@ -87,7 +91,9 @@ export default async function DatasetPage({ params }: Params) {
       <JsonLd
         data={webPageSchema({
           name: `${snap.indicatorName} — dataset snapshot`,
-          description: snap.limitations.slice(0, 200),
+          description:
+            seriesGuides[snap.indicatorId]?.summary ??
+            snap.limitations.slice(0, 200),
           path,
         })}
       />
@@ -104,8 +110,14 @@ export default async function DatasetPage({ params }: Params) {
         <h1 className="mt-2 font-serif text-3xl font-bold text-forest-950">
           {snap.indicatorName}
         </h1>
+        {seriesGuides[snap.indicatorId] && (
+          <p className="mt-3 text-lg leading-8 text-ink-700">
+            {seriesGuides[snap.indicatorId]!.summary}
+          </p>
+        )}
       </header>
 
+      <SeriesPanel id={snap.indicatorId} />
       <dl className="mt-6">
         <Row
           k="Snapshot ID"

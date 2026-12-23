@@ -1,6 +1,6 @@
 import { INDICATOR_BY_ID } from '@/data/geo/indicators';
 import { latestStatistic } from '@/lib/geo/snapshots';
-import { indicatorPath } from '@/lib/geo/paths';
+import { datasetPath, datasetSlug, indicatorPath } from '@/lib/geo/paths';
 import Link from 'next/link';
 
 /**
@@ -70,6 +70,13 @@ export function StatTable({
                 {stat!.estimateFlag && (
                   <span className="ml-1 text-xs text-clay-700">(est.)</span>
                 )}
+                <Link
+                  href={datasetPath(datasetSlug(ind!.id))}
+                  className="mt-1 block w-fit text-xs text-forest-700 underline underline-offset-2"
+                  aria-label={'Dataset for ' + ind!.name}
+                >
+                  Source data
+                </Link>
               </td>
               <td className="py-2 pr-4 tabular-nums">
                 {stat!.value.toLocaleString('en', { maximumFractionDigits: 2 })}

@@ -1,3 +1,4 @@
+import { SeriesComparisons } from '@/components/geo/SeriesTables';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -82,6 +83,7 @@ export default async function IndicatorPage({ params }: Params) {
         </dl>
       </header>
 
+      <SeriesComparisons id={ind.id} />
       <section className="mt-8">
         <h2 className="font-serif text-2xl font-bold text-ink-900">
           Latest values (profiled countries)
@@ -93,7 +95,7 @@ export default async function IndicatorPage({ params }: Params) {
           <IndicatorCountryTable indicator={ind} profiles={profilesSorted()} />
         </div>
         {snap && (
-          <p className="mt-3">
+          <div className="mt-3">
             <ProvenanceNote
               sourceDataset={snap.source}
               sourceVersion={snap.datasetVersion}
@@ -101,7 +103,7 @@ export default async function IndicatorPage({ params }: Params) {
               sourceUrl={snap.sourceUrl}
               estimate={ind.estimateFlag}
             />
-          </p>
+          </div>
         )}
         {snap && (
           <p className="mt-2 text-sm">

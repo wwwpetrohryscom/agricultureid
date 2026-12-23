@@ -57,14 +57,21 @@ function resolveCountryComparison(c: Comparison): ResolvedComparison {
     const commonYears = [...(seriesByCountry[0]?.keys() ?? [])]
       .filter((y) => seriesByCountry.every((m) => m.has(y)))
       .sort((a, b) => b - a);
-    const year = commonYears[0];
+    // Some editorial studies align multiple series to a single reference year.
+    const year =
+      c.referenceYear == null
+        ? commonYears[0]
+        : commonYears.find((y) => y === c.referenceYear);
     if (year == null) {
       rows.push({
         key: indicatorId,
         label: ind.name,
         unit: ind.unit,
         cells: c.comparedEntityIds.map(() => DASH),
-        note: 'No year is available for every compared country — not shown to avoid mixing years.',
+        note:
+          c.referenceYear != null
+            ? 'The selected year is missing for at least one country.'
+            : 'No year is available for every compared country — not shown to avoid mixing years.',
       });
       continue;
     }

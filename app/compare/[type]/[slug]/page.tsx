@@ -1,3 +1,5 @@
+import { countryStudies } from '@/lib/comparison/international';
+import { InternationalStudy } from '@/components/geo/SeriesTables';
 import { CropCalendars } from '@/components/calendars/CalendarLinks';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -83,16 +85,22 @@ export default async function ComparisonPage({ params }: Params) {
         </p>
       </header>
 
-      <ComparisonInsights resolved={resolved} />
-      <section className="mt-8">
-        <ComparisonTable resolved={resolved} />
-        {c.entityType === 'crop' && (
-          <CropCalendars
-            crops={resolved.columns.map((col) => col.id)}
-            title="Compare planting and harvest dates"
-          />
-        )}
-      </section>
+      {countryStudies[c.slug] ? (
+        <InternationalStudy slug={c.slug} />
+      ) : (
+        <>
+          <ComparisonInsights resolved={resolved} />
+          <section className="mt-8">
+            <ComparisonTable resolved={resolved} />
+            {c.entityType === 'crop' && (
+              <CropCalendars
+                crops={resolved.columns.map((col) => col.id)}
+                title="Compare planting and harvest dates"
+              />
+            )}
+          </section>
+        </>
+      )}
 
       <section className="mt-8">
         <h2 className="font-serif text-lg font-bold text-ink-900">

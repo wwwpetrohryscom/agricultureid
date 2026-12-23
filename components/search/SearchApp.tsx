@@ -36,6 +36,7 @@ const TYPE_LABEL: Record<string, string> = {
   breed: 'Breed',
   country: 'Country',
   indicator: 'Indicator',
+  dataset: 'Dataset',
   tool: 'Tool',
   glossary: 'Glossary',
 };

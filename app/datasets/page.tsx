@@ -1,3 +1,4 @@
+import { InternationalIndex } from '@/components/geo/SeriesTables';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro } from '@/components/content/PageIntro';
@@ -40,6 +41,7 @@ export default function DatasetsPage() {
         lead="Every statistic on AgricultureID resolves to an immutable snapshot captured from an official source. Snapshots record the dataset version, retrieval date, coverage, and an integrity checksum; a changed dataset version is stored as a new snapshot, never an overwrite."
         crumbs={pageBreadcrumbs(TITLE, PATH)}
       />
+      <InternationalIndex />
       <h2 className="mt-10 font-serif text-xl font-bold text-ink-900">
         World Bank indicator snapshots
       </h2>

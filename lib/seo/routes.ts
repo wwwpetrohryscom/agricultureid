@@ -1,3 +1,4 @@
+import { seriesGuides, SERIES_REVIEWED } from '@/lib/geo/series-guides';
 import { CULTIVAR_REVIEWED } from '@/lib/comparison/cultivar-studies';
 import { PRODUCTIVITY_REVIEWED } from '@/lib/comparison/productivity';
 import { HARVEST_REVIEWED } from '@/lib/geo/cereal-harvest';
@@ -296,6 +297,7 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
   const hubDates = new Map([
     ['/breeds', PRODUCTIVITY_REVIEWED],
     ['/cultivars', CULTIVAR_REVIEWED],
+    ['/datasets', SERIES_REVIEWED],
     ['/', '2026-12-22'],
     ['/sources', HARVEST_REVIEWED],
     [CLIMATE_RISK_PATH, '2026-12-22'],
@@ -370,19 +372,25 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
   const geoRoutes: RouteEntry[] = [
     ...profilesSorted().map((p) => ({
       path: countryPath(p.slug),
-      lastModified: [p.updatedAt, HARVEST_REVIEWED].sort().at(-1)!,
+      lastModified: [p.updatedAt, HARVEST_REVIEWED, SERIES_REVIEWED]
+        .sort()
+        .at(-1)!,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
     ...INDICATORS.map((i) => ({
       path: indicatorPath(i.slug),
-      lastModified: SITE_LAST_UPDATED,
+      lastModified: seriesGuides[i.id]
+        ? [SITE_LAST_UPDATED, SERIES_REVIEWED].sort().at(-1)!
+        : SITE_LAST_UPDATED,
       changeFrequency: 'monthly' as const,
       priority: 0.5,
     })),
     ...allSnapshots().map((s) => ({
       path: datasetPath(datasetSlug(s.indicatorId)),
-      lastModified: s.retrievedAt,
+      lastModified: seriesGuides[s.indicatorId]
+        ? [s.retrievedAt, SERIES_REVIEWED].sort().at(-1)!
+        : s.retrievedAt,
       changeFrequency: 'monthly' as const,
       priority: 0.4,
     })),

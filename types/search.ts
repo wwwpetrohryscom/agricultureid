@@ -30,6 +30,7 @@ export type SearchEntityType =
   | 'breed'
   | 'country'
   | 'indicator'
+  | 'dataset'
   | 'tool'
   | 'glossary'
   | 'comparison'

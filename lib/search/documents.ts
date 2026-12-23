@@ -1,3 +1,6 @@
+import { seriesGuides } from '@/lib/geo/series-guides';
+import { countryStudies } from '@/lib/comparison/international';
+import { datasetPath, datasetSlug } from '@/lib/geo/paths';
 import { calendarStudies } from '@/lib/calendars/studies';
 import { harvestDescription } from '@/lib/geo/cereal-harvest';
 import {
@@ -381,8 +384,32 @@ export function buildSearchDocuments(): SearchDoc[] {
     });
   }
 
+  for (const [key, g] of Object.entries(seriesGuides)) {
+    const route = datasetPath(datasetSlug(key));
+    docs.push({
+      id: 'dataset:' + datasetSlug(key),
+      type: 'dataset',
+      route,
+      title: g.name + ' dataset',
+      names: [
+        g.term,
+        g.name + ' dataset',
+        'World Bank ' + key + ' data',
+        key + ' CSV',
+      ],
+      category: 'World Development Indicators',
+      summary: g.summary,
+      facets: { entityType: ['dataset'] },
+    });
+  }
   // Comparisons (Phase 4B).
   const comparisonAliases: Record<string, string[]> = {
+    ...Object.fromEntries(
+      Object.entries(countryStudies).map(([slug, s]) => [
+        slug,
+        [s.term, s.question],
+      ]),
+    ),
     'temperate-cereals': [
       'temperate cereals',
       'small grains growing conditions',
@@ -1533,6 +1560,7 @@ const ENTITY_TYPE_LABEL: Record<string, string> = {
   breed: 'Breed',
   country: 'Country',
   indicator: 'Indicator',
+  dataset: 'Dataset',
   tool: 'Tool',
   glossary: 'Glossary',
   comparison: 'Comparison',

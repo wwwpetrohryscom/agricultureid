@@ -35,6 +35,11 @@ describe('National harvests', () => {
   it('keeps output, yield and the last column of the mean on a common year', () => {
     for (const c of comparisonsByType('country')) {
       const table = resolveComparison(c);
+      if (!c.indicators?.includes(CEREAL_YIELD)) {
+        expect(c.indicators).not.toContain('AG.PRD.CREL.MT');
+        expect(yieldWindow(table)).toBeNull();
+        continue;
+      }
       const window = yieldWindow(table)!;
       expect(window.end).toBe(
         table.rows.find((r) => r.key === 'AG.PRD.CREL.MT')?.year,
