@@ -193,7 +193,10 @@ describe('calendars — pages are per crop, not per crop×jurisdiction', () => {
     expect(CAL_DOCS).toHaveLength(cropsWithCalendars().length);
     expect(
       allCalendarDocs.filter((d) => !CAL_DOCS.includes(d)).map((d) => d.route),
-    ).toEqual(['/harvest-calendar-explorer']);
+    ).toEqual([
+      '/harvest-calendar-explorer',
+      '/crop-season-comparison-explorer',
+    ]);
     const routes = new Set(allRoutes().map((r) => r.path));
     for (const d of CAL_DOCS) expect(routes.has(d.route), d.id).toBe(true);
   });

@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import { SiteLink } from '@/components/navigation/SiteLink';
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -283,6 +284,7 @@ export function AuthorityComparison({ study }: { study: AuthorityStudy }) {
           </p>
         </div>
       </section>
+      <ResearchLinks path={path} />
       <AuthorityNonAffiliationNotice />
     </Container>
   );

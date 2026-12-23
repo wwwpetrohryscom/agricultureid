@@ -1,7 +1,6 @@
-import type { SeasonalWindow } from '@/types/calendar';
 import { countryName } from '@/lib/geo/registry';
 import { usableCalendars } from './registry';
-import { spans, months, days, type SeasonRow } from './timeline';
+import { type SeasonRow } from './timeline';
 import type { SeasonStudy } from './season-studies';
 
 const byId = new Map(usableCalendars().map((r) => [r.id, r]));
@@ -33,29 +32,4 @@ export function studyRows(study: SeasonStudy) {
   });
 }
 
-// Count recurring calendar dates, independently of year and browser time zone.
-// Use the same non-leap month lengths and endpoint conventions as the bars.
-function dates(w?: SeasonalWindow) {
-  const parts = spans(w?.begin, w?.end);
-  if (!parts.length) return;
-  const active = new Set<number>();
-  let n = 0;
-  months.forEach((_, month) => {
-    const length = days[month]!;
-    for (let d = 0; d < length; d++) {
-      const midpoint = month + (d + 0.5) / length;
-      if (parts.some(([a, b]) => a <= midpoint && midpoint < b)) active.add(n);
-      n++;
-    }
-  });
-  return active;
-}
-export function sharedDates(a?: SeasonalWindow, b?: SeasonalWindow) {
-  const left = dates(a),
-    right = dates(b);
-  if (!left || !right) return;
-  return {
-    count: [...left].filter((n) => right.has(n)).length,
-    annual: left.size === 365 || right.size === 365,
-  };
-}
+export { sharedDates } from './overlap';

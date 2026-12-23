@@ -1,4 +1,9 @@
 import {
+  crossBorderStudies,
+  crossBorderArticles,
+  crossBorderCalendars,
+} from './cross-border';
+import {
   internationalStudies,
   internationalArticles,
   internationalCalendars,
@@ -17,6 +22,7 @@ export type SeasonStudy = {
   pairs: [number, number][];
 };
 export const seasonStudies: SeasonStudy[] = [
+  ...crossBorderStudies,
   ...internationalStudies,
   {
     slug: 'egypt-delta-herbs',
@@ -254,6 +260,7 @@ export const seasonStudies: SeasonStudy[] = [
 ];
 export const seasonPath = (s: SeasonStudy) => '/compare/seasons/' + s.slug;
 export const seasonArticles = new Map<string, string>([
+  ...crossBorderArticles,
   ...internationalArticles,
   [
     '/journal/data/how-much-of-a-harvest-window-is-shared',
@@ -280,6 +287,7 @@ export type CalendarFeature = {
   article: string;
 };
 export const seasonalCalendars = new Map<string, CalendarFeature>([
+  ...crossBorderCalendars,
   ...internationalCalendars,
   [
     'arrowroot',

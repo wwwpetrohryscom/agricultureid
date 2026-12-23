@@ -1,3 +1,4 @@
+import { crossBorderStudies } from '@/lib/calendars/cross-border';
 import { internationalStudies } from '@/lib/calendars/international';
 import { describe, expect, it } from 'vitest';
 import { sharedDates, studyRows } from '@/lib/calendars/season-comparison';
@@ -13,9 +14,9 @@ import { socialImage } from '@/lib/seo/social';
 
 describe('Seasonal evidence', () => {
   it('keeps all calendar selections aligned with local and international studies', () => {
-    expect(seasonalCalendars.size).toBe(65);
-    expect(new Set(seasonStudies.map(seasonPath)).size).toBe(28);
-    expect(seasonArticles.size).toBe(8);
+    expect(seasonalCalendars.size).toBe(86);
+    expect(new Set(seasonStudies.map(seasonPath)).size).toBe(40);
+    expect(seasonArticles.size).toBe(12);
     const used = seasonStudies.flatMap(studyRows);
     expect(new Set(used.map((r) => r.crop))).toEqual(
       new Set(seasonalCalendars.keys()),
@@ -52,6 +53,82 @@ describe('Seasonal evidence', () => {
   });
   // Hand-checked planting and harvest totals in the published comparison order.
   const expected: Record<string, (number | undefined)[][]> = {
+    'okra-peppers-nepal-jordan-pakistan': [
+      [32, 0],
+      [18, 31],
+      [18, 62],
+      [0, 15],
+      [32, 76],
+    ],
+    'bottle-gourd-bangladesh-egypt-mauritius': [
+      [18, 0],
+      [0, 32],
+      [17, 33],
+      [60, 32],
+      [40, 92],
+    ],
+    'spinach-jordan-nepal-korea': [
+      [32, 32],
+      [0, 0],
+      [0, 1],
+      [0, 1],
+    ],
+    'sesame-nepal-pakistan-ethiopia-sudan': [
+      [15, 15],
+      [12, 15],
+      [1, 0],
+      [17, 10],
+      [9, 6],
+    ],
+    'castor-bean-morocco-pakistan-zambia': [
+      [61, 0],
+      [0, 0],
+      [0, 30],
+      [46, 47],
+    ],
+    'rye-egypt-morocco-chile-kyrgyzstan': [
+      [12, 15],
+      [22, 7],
+      [27, 0],
+      [0, 0],
+    ],
+    'taro-bangladesh-cameroon-nepal': [
+      [61, 0],
+      [0, 60],
+      [0, 0],
+      [0, 32],
+      [1, 0],
+    ],
+    'lablab-kenya-myanmar-cabo-verde': [
+      [0, 29],
+      [31, 0],
+      [15, 59],
+      [0, 28],
+    ],
+    'grass-pea-nepal-ethiopia-guar-pakistan': [
+      [0, 16],
+      [0, 0],
+      [16, 6],
+      [30, 67],
+    ],
+    'banana-coconut-harvest-windows': [
+      [61, 31],
+      [0, 31],
+      [0, 0],
+      [30, 1],
+    ],
+    'avocado-papaya-madagascar-timor-leste': [
+      [0, 1],
+      [32, 61],
+      [32, 0],
+      [0, 0],
+    ],
+    'citrus-date-palm-calendar-limits': [
+      [0, 91],
+      [107, 91],
+      [0, 365],
+      [365, 365],
+    ],
     'finger-and-foxtail-millet': [
       [16, 1],
       [8, 0],
@@ -206,7 +283,7 @@ describe('Seasonal evidence', () => {
   for (const s of seasonStudies)
     it(s.slug, () => {
       const rows = studyRows(s);
-      if (internationalStudies.includes(s)) {
+      if (internationalStudies.includes(s) || crossBorderStudies.includes(s)) {
         expect(
           s.pairs.some(
             ([i, j]) =>

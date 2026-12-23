@@ -72,6 +72,13 @@ describe('Regional agricultural potential', () => {
             // Journal is published separately and has its own sitemap.
             if (l.href.startsWith('/journal/')) {
               expect([
+                '/journal/crops/wheat-in-the-official-record',
+                '/journal/data/agricultural-land-area-share-and-population',
+                '/journal/data/orange-and-sugarcane-scale-versus-yield',
+                '/journal/data/regional-cereal-area-and-output-in-france-and-germany',
+                '/journal/data/wheat-output-and-sales-on-the-prairies-and-in-australia',
+                '/journal/markets/brazil-us-soybean-production-and-yield',
+                '/journal/markets/us-cost-of-production-forecasts-2026-2027',
                 '/journal/crops/sunflower-rapeseed-zimbabwe-zambia',
                 '/journal/data/crop-food-livestock-index-gaps',
                 '/journal/data/egypt-potato-sugar-beet-seasons',

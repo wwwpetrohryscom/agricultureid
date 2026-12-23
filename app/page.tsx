@@ -313,6 +313,12 @@ export default function HomePage() {
             <Link href="/crop-calendars" className="hover:underline">
               Crop calendars
             </Link>
+            <Link
+              href="/crop-season-comparison-explorer"
+              className="hover:underline"
+            >
+              Crop Season Comparison Explorer
+            </Link>
             <Link href="/harvest-calendar-explorer" className="hover:underline">
               Harvest Calendar Explorer
             </Link>

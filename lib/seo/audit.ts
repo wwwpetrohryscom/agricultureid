@@ -1,3 +1,5 @@
+import { calendarsForCrop } from '@/lib/calendars/registry';
+import { seasonExplorerPath } from '@/lib/calendars/overlap';
 import { explorerPath } from '@/lib/calendars/explorer';
 import { seasonStudies, seasonPath } from '@/lib/calendars/season-studies';
 import { studyRows } from '@/lib/calendars/season-comparison';
@@ -287,6 +289,10 @@ export function registryNavModel(): Map<string, Set<string>> {
     }
   }
 
+  for (const p of ['/', CALENDARS_HUB_PATH, explorerPath, '/compare'])
+    add(p, seasonExplorerPath);
+  add(seasonExplorerPath, explorerPath);
+  add(seasonExplorerPath, CALENDARS_HUB_PATH);
   add('/', explorerPath);
   add(CALENDARS_HUB_PATH, explorerPath);
   add(explorerPath, CALENDARS_HUB_PATH);
@@ -295,6 +301,8 @@ export function registryNavModel(): Map<string, Set<string>> {
   for (const cropSlug of cropsWithCalendars()) {
     add(CALENDARS_HUB_PATH, cropCalendarPath(cropSlug));
     add(cropCalendarPath(cropSlug), explorerPath);
+    if (calendarsForCrop(cropSlug).length > 1)
+      add(cropCalendarPath(cropSlug), seasonExplorerPath);
     add(cropCalendarPath(cropSlug), CALENDARS_HUB_PATH);
     const crop = PUBLISHED_CONTENT.find(
       (c) => c.contentType === 'crop' && c.slug === cropSlug,

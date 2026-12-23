@@ -36,7 +36,13 @@ export function SeasonDirectory() {
         Compare the original local records within and across countries. Each
         study includes a timeline and a CSV download.
       </p>
-      <p className="mt-2">
+      <p className="mt-3 flex flex-wrap items-center gap-4">
+        <SiteLink
+          className="inline-block rounded-lg bg-forest-800 px-4 py-3 font-semibold text-white hover:bg-forest-950"
+          href="/crop-season-comparison-explorer"
+        >
+          Open Crop Season Comparison Explorer →
+        </SiteLink>
         <SiteLink className={link} href="/harvest-calendar-explorer">
           Find crops by country and month
         </SiteLink>
@@ -251,7 +257,13 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
           </li>
         </ul>
       </nav>
-      <p className="mt-5">
+      <p className="mt-5 flex flex-wrap gap-4">
+        <SiteLink
+          href={'/crop-season-comparison-explorer#crop=' + rows[0]!.crop}
+          className={link}
+        >
+          Compare other {rows[0]!.name.toLowerCase()} seasons
+        </SiteLink>
         <SiteLink href="/harvest-calendar-explorer" className={link}>
           Harvest Calendar Explorer by country and month
         </SiteLink>

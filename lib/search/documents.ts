@@ -1,4 +1,9 @@
 import {
+  seasonExplorerPath,
+  comparisonTitle,
+  comparisonDescription,
+} from '@/lib/calendars/overlap';
+import {
   explorerDescription,
   explorerPath,
   explorerTitle,
@@ -794,6 +799,16 @@ export function buildSearchDocuments(): SearchDoc[] {
     title: explorerTitle,
     names: ['crops by month', 'planting dates by country'],
     summary: explorerDescription,
+    category: 'Crop calendar',
+    facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
+  });
+  docs.push({
+    id: 'crop-season-comparison-explorer',
+    type: 'crop-calendar',
+    route: seasonExplorerPath,
+    title: comparisonTitle,
+    names: ['compare growing seasons', 'harvest overlap by country'],
+    summary: comparisonDescription,
     category: 'Crop calendar',
     facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
   });

@@ -164,6 +164,14 @@ export default async function CropCalendarPage({ params }: Params) {
         >
           Explore planting and harvest by country and month
         </Link>
+        {entries.length > 1 && (
+          <Link
+            href={'/crop-season-comparison-explorer#crop=' + crop}
+            className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
+          >
+            Compare {c.title.toLowerCase()} dates in two local records →
+          </Link>
+        )}
       </header>
 
       {conceptNames.length > 0 && (

@@ -56,6 +56,11 @@ export default function ExplorerPage() {
         </p>
       </PageIntro>
       <HarvestExplorer countries={explorerCountries} />
+      <p className="mt-4">
+        <SiteLink href="/crop-season-comparison-explorer" className={link}>
+          Compare one crop in two countries or zones →
+        </SiteLink>
+      </p>
       <noscript>
         <p>
           Interactive filtering requires JavaScript. Browse the{' '}
