@@ -58,6 +58,11 @@ export default function CompareCalendarPage() {
         </p>
       </PageIntro>
       <CropComparisonExplorer choices={comparisonCrops} />
+      <p className="mt-4">
+        <SiteLink href="/global-crop-seasonality-matrix" className={link}>
+          Compare all countries by month in the seasonality matrix →
+        </SiteLink>
+      </p>
       <noscript>
         Interactive selection needs JavaScript.{' '}
         <SiteLink className={link} href="/crop-calendars">

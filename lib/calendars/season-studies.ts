@@ -1,4 +1,9 @@
 import {
+  matrixStudies,
+  matrixArticles,
+  matrixCalendars,
+} from './matrix-studies';
+import {
   crossBorderStudies,
   crossBorderArticles,
   crossBorderCalendars,
@@ -22,6 +27,7 @@ export type SeasonStudy = {
   pairs: [number, number][];
 };
 export const seasonStudies: SeasonStudy[] = [
+  ...matrixStudies,
   ...crossBorderStudies,
   ...internationalStudies,
   {
@@ -260,6 +266,7 @@ export const seasonStudies: SeasonStudy[] = [
 ];
 export const seasonPath = (s: SeasonStudy) => '/compare/seasons/' + s.slug;
 export const seasonArticles = new Map<string, string>([
+  ...matrixArticles,
   ...crossBorderArticles,
   ...internationalArticles,
   [
@@ -287,6 +294,7 @@ export type CalendarFeature = {
   article: string;
 };
 export const seasonalCalendars = new Map<string, CalendarFeature>([
+  ...matrixCalendars,
   ...crossBorderCalendars,
   ...internationalCalendars,
   [

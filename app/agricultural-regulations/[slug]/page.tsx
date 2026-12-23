@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -261,6 +262,7 @@ export default async function CompliancePage({ params }: Params) {
           ← All agricultural regulations
         </Link>
       </p>
+      <ResearchLinks path={compliancePath(t.slug)} />
     </Container>
   );
 }

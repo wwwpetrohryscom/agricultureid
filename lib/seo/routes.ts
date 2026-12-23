@@ -1,3 +1,4 @@
+import { matrixPath } from '@/lib/calendars/matrix';
 import { seasonExplorerPath } from '@/lib/calendars/overlap';
 import { explorerPath } from '@/lib/calendars/explorer';
 import {
@@ -183,6 +184,7 @@ const STATIC_ROUTES: Omit<RouteEntry, 'lastModified'>[] = [
     changeFrequency: 'monthly',
     priority: 0.6,
   },
+  { path: matrixPath, changeFrequency: 'monthly', priority: 0.7 },
   { path: seasonExplorerPath, changeFrequency: 'monthly', priority: 0.7 },
   { path: explorerPath, changeFrequency: 'monthly', priority: 0.7 },
   {
@@ -332,6 +334,7 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
     ['/agricultural-registries', REGISTRY_REVIEWED],
     ['/agricultural-data', '2026-12-22'],
     [CALENDARS_HUB_PATH, CALENDAR_PAGE_UPDATED],
+    [matrixPath, CALENDAR_PAGE_UPDATED],
     [seasonExplorerPath, CALENDAR_PAGE_UPDATED],
     [explorerPath, CALENDAR_PAGE_UPDATED],
   ]);

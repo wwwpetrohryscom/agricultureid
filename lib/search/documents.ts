@@ -1,4 +1,9 @@
 import {
+  matrixPath,
+  matrixTitle,
+  matrixDescription,
+} from '@/lib/calendars/matrix';
+import {
   seasonExplorerPath,
   comparisonTitle,
   comparisonDescription,
@@ -809,6 +814,21 @@ export function buildSearchDocuments(): SearchDoc[] {
     title: comparisonTitle,
     names: ['compare growing seasons', 'harvest overlap by country'],
     summary: comparisonDescription,
+    category: 'Crop calendar',
+    facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
+  });
+  docs.push({
+    id: 'global-crop-seasonality-matrix',
+    type: 'crop-calendar',
+    route: matrixPath,
+    title: matrixTitle,
+    names: [
+      'global crop seasonality',
+      'crop seasonality matrix',
+      'crop calendar matrix',
+      'harvest calendar heatmap',
+    ],
+    summary: matrixDescription,
     category: 'Crop calendar',
     facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
   });

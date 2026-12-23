@@ -1,3 +1,4 @@
+import { matrixStudies } from '@/lib/calendars/matrix-studies';
 import { crossBorderStudies } from '@/lib/calendars/cross-border';
 import { internationalStudies } from '@/lib/calendars/international';
 import { describe, expect, it } from 'vitest';
@@ -14,9 +15,9 @@ import { socialImage } from '@/lib/seo/social';
 
 describe('Seasonal evidence', () => {
   it('keeps all calendar selections aligned with local and international studies', () => {
-    expect(seasonalCalendars.size).toBe(86);
-    expect(new Set(seasonStudies.map(seasonPath)).size).toBe(40);
-    expect(seasonArticles.size).toBe(12);
+    expect(seasonalCalendars.size).toBe(114);
+    expect(new Set(seasonStudies.map(seasonPath)).size).toBe(56);
+    expect(seasonArticles.size).toBe(16);
     const used = seasonStudies.flatMap(studyRows);
     expect(new Set(used.map((r) => r.crop))).toEqual(
       new Set(seasonalCalendars.keys()),
@@ -53,6 +54,111 @@ describe('Seasonal evidence', () => {
   });
   // Hand-checked planting and harvest totals in the published comparison order.
   const expected: Record<string, (number | undefined)[][]> = {
+    'carrot-beetroot-azerbaijan-bangladesh-bolivia': [
+      [0, 0],
+      [16, 59],
+      [0, 0],
+      [19, 16],
+      [24, 26],
+    ],
+    'onion-garlic-bolivia-chile-colombia-algeria': [
+      [76, 29],
+      [0, 9],
+      [0, 28],
+      [1, 24],
+    ],
+    'pumpkin-cucumber-chile-azerbaijan-cameroon': [
+      [0, 1],
+      [24, 11],
+      [0, 0],
+      [0, 0],
+      [0, 93],
+    ],
+    'lettuce-radish-leek-may-harvest': [
+      [17, 27],
+      [0, 0],
+      [0, 57],
+      [164, 120],
+      [77, 90],
+    ],
+    'faba-bean-bangladesh-colombia-chile-algeria': [
+      [46, 0],
+      [0, 91],
+      [0, 0],
+      [0, 0],
+      [30, 0],
+    ],
+    'cowpea-mung-bean-october-january': [
+      [0, 1],
+      [0, 15],
+      [0, 16],
+      [0, 4],
+    ],
+    'pigeon-pea-clover-winter-overlap': [
+      [0, 48],
+      [0, 0],
+      [15, 76],
+      [0, 62],
+      [21, 12],
+    ],
+    'sweet-potato-bangladesh-djibouti-cameroon': [
+      [32, 26],
+      [0, 0],
+      [0, 0],
+    ],
+    'durum-emmer-ethiopia-algeria-azerbaijan': [
+      [0, 51],
+      [0, 16],
+      [20, 16],
+      [47, 26],
+      [0, 1],
+    ],
+    'flax-eritrea-ethiopia-nepal-azerbaijan': [
+      [16, 61],
+      [0, 0],
+      [0, 0],
+      [0, 0],
+    ],
+    'cotton-eritrea-senegal-nepal-pakistan': [
+      [31, 0],
+      [16, 1],
+      [16, 16],
+      [15, 17],
+      [1, 30],
+    ],
+    'mustard-fenugreek-nepal-bangladesh-myanmar': [
+      [16, 0],
+      [61, 59],
+      [62, 46],
+      [undefined, 32],
+      [undefined, 0],
+    ],
+    'orange-timor-leste-jordan-eritrea': [
+      [0, 1],
+      [32, 32],
+      [32, 32],
+      [32, 31],
+    ],
+    'lemon-equatorial-guinea-chile-jordan': [
+      [59, 92],
+      [59, 92],
+      [59, 92],
+      [365, 365],
+    ],
+    'peach-cherry-jordan-chile': [
+      [0, 1],
+      [32, 0],
+      [0, 31],
+      [0, 15],
+      [260, 46],
+    ],
+    'almond-apricot-chile-jordan': [
+      [1, 0],
+      [0, 0],
+      [77, 77],
+      [46, 15],
+      [63, 0],
+    ],
     'okra-peppers-nepal-jordan-pakistan': [
       [32, 0],
       [18, 31],
@@ -283,7 +389,11 @@ describe('Seasonal evidence', () => {
   for (const s of seasonStudies)
     it(s.slug, () => {
       const rows = studyRows(s);
-      if (internationalStudies.includes(s) || crossBorderStudies.includes(s)) {
+      if (
+        internationalStudies.includes(s) ||
+        crossBorderStudies.includes(s) ||
+        matrixStudies.includes(s)
+      ) {
         expect(
           s.pairs.some(
             ([i, j]) =>

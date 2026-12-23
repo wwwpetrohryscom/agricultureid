@@ -319,6 +319,12 @@ export default function HomePage() {
             >
               Crop Season Comparison Explorer
             </Link>
+            <Link
+              href="/global-crop-seasonality-matrix"
+              className="hover:underline"
+            >
+              Global Crop Seasonality Matrix
+            </Link>
             <Link href="/harvest-calendar-explorer" className="hover:underline">
               Harvest Calendar Explorer
             </Link>

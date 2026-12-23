@@ -172,6 +172,12 @@ export default async function CropCalendarPage({ params }: Params) {
             Compare {c.title.toLowerCase()} dates in two local records →
           </Link>
         )}
+        <Link
+          href={'/global-crop-seasonality-matrix#crop=' + crop}
+          className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
+        >
+          View {c.title.toLowerCase()} by month in the global matrix →
+        </Link>
       </header>
 
       {conceptNames.length > 0 && (

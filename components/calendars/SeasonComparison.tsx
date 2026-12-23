@@ -43,6 +43,9 @@ export function SeasonDirectory() {
         >
           Open Crop Season Comparison Explorer →
         </SiteLink>
+        <SiteLink className={link} href="/global-crop-seasonality-matrix">
+          Global Crop Seasonality Matrix
+        </SiteLink>
         <SiteLink className={link} href="/harvest-calendar-explorer">
           Find crops by country and month
         </SiteLink>
@@ -263,6 +266,12 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
           className={link}
         >
           Compare other {rows[0]!.name.toLowerCase()} seasons
+        </SiteLink>
+        <SiteLink
+          href={'/global-crop-seasonality-matrix#crop=' + rows[0]!.crop}
+          className={link}
+        >
+          See {rows[0]!.name.toLowerCase()} by month
         </SiteLink>
         <SiteLink href="/harvest-calendar-explorer" className={link}>
           Harvest Calendar Explorer by country and month

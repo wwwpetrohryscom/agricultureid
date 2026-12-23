@@ -57,6 +57,11 @@ export default function ExplorerPage() {
       </PageIntro>
       <HarvestExplorer countries={explorerCountries} />
       <p className="mt-4">
+        <SiteLink href="/global-crop-seasonality-matrix" className={link}>
+          See all 12 months in the Global Crop Seasonality Matrix →
+        </SiteLink>
+      </p>
+      <p className="mt-4">
         <SiteLink href="/crop-season-comparison-explorer" className={link}>
           Compare one crop in two countries or zones →
         </SiteLink>

@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import {
   GuidePanel,
   guideDescriptions,
@@ -99,6 +100,7 @@ export default async function ZonePage({ params }: Params) {
       <GuidePanel path={path} />
       <ZoneComparisons zone={z} />
       <SourceList references={z.sourceReferences} />
+      <ResearchLinks path={path} />
     </Container>
   );
 }

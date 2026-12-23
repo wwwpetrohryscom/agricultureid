@@ -1,3 +1,4 @@
+import { matrixPath } from '@/lib/calendars/matrix';
 import { calendarsForCrop } from '@/lib/calendars/registry';
 import { seasonExplorerPath } from '@/lib/calendars/overlap';
 import { explorerPath } from '@/lib/calendars/explorer';
@@ -293,6 +294,16 @@ export function registryNavModel(): Map<string, Set<string>> {
     add(p, seasonExplorerPath);
   add(seasonExplorerPath, explorerPath);
   add(seasonExplorerPath, CALENDARS_HUB_PATH);
+  for (const p of [
+    '/',
+    CALENDARS_HUB_PATH,
+    explorerPath,
+    seasonExplorerPath,
+    '/compare',
+  ])
+    add(p, matrixPath);
+  for (const p of [explorerPath, seasonExplorerPath, CALENDARS_HUB_PATH])
+    add(matrixPath, p);
   add('/', explorerPath);
   add(CALENDARS_HUB_PATH, explorerPath);
   add(explorerPath, CALENDARS_HUB_PATH);
@@ -301,6 +312,7 @@ export function registryNavModel(): Map<string, Set<string>> {
   for (const cropSlug of cropsWithCalendars()) {
     add(CALENDARS_HUB_PATH, cropCalendarPath(cropSlug));
     add(cropCalendarPath(cropSlug), explorerPath);
+    add(cropCalendarPath(cropSlug), matrixPath);
     if (calendarsForCrop(cropSlug).length > 1)
       add(cropCalendarPath(cropSlug), seasonExplorerPath);
     add(cropCalendarPath(cropSlug), CALENDARS_HUB_PATH);

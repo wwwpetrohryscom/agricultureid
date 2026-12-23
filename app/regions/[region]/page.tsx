@@ -1,3 +1,4 @@
+import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -101,6 +102,7 @@ export default async function RegionPage({ params }: Params) {
       </section>
 
       <SourceList references={r.sourceReferences} />
+      <ResearchLinks path={path} />
     </Container>
   );
 }
