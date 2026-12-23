@@ -52,8 +52,12 @@ test('restores a planting view and handles page, crop and activity changes', asy
   await box.getByRole('button', { name: 'Previous' }).click();
   await expect(first).toHaveAttribute('data-matrix-row', key!);
   await box.getByLabel('Activity').selectOption('harvest');
-  await box.getByRole('combobox', { name: 'Compare',exact:true }).selectOption('crop');
-  await box.getByRole('combobox',{name:'Crop',exact:true}).selectOption('emmer');
+  await box
+    .getByRole('combobox', { name: 'Compare', exact: true })
+    .selectOption('crop');
+  await box
+    .getByRole('combobox', { name: 'Crop', exact: true })
+    .selectOption('emmer');
   await expect(box.locator('[data-matrix-row=ETH]')).toHaveCount(1);
   await box.getByRole('button', { name: 'Reset' }).click();
   await expect(
