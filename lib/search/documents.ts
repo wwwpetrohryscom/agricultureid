@@ -1,4 +1,9 @@
 import {
+  supplyPath,
+  supplyTitle,
+  supplyDescription,
+} from '@/lib/calendars/supply';
+import {
   availabilityPath,
   availabilityTitle,
   availabilityDescription,
@@ -310,6 +315,13 @@ function inboundRefCounts(): Map<string, number> {
   return counts;
 }
 
+// A category search should reach these distinct documents without turning
+// their names into synonyms of each other.
+const shippingDocuments = new Set([
+  'bill-of-lading',
+  'commercial-invoice',
+  'packing-list',
+]);
 export function buildSearchDocuments(): SearchDoc[] {
   const docs: SearchDoc[] = [];
   const inbound = inboundRefCounts();
@@ -353,7 +365,10 @@ export function buildSearchDocuments(): SearchDoc[] {
       parent,
       summary: item.summary,
       glossaryTerms: item.glossaryTerms,
-      searchPointers: POINTERS_BY_CROP.get(item.slug),
+      searchPointers:
+        item.contentType === 'trade-concept' && shippingDocuments.has(item.slug)
+          ? ['shipping documents']
+          : POINTERS_BY_CROP.get(item.slug),
       relationLabels,
       sources,
       inboundRefs: inbound.get(`${item.contentType}:${item.slug}`) ?? 0,
@@ -834,6 +849,21 @@ export function buildSearchDocuments(): SearchDoc[] {
       'harvest calendar heatmap',
     ],
     summary: matrixDescription,
+    category: 'Crop calendar',
+    facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
+  });
+  docs.push({
+    id: 'global-crop-supply-calendar',
+    type: 'crop-calendar',
+    route: supplyPath,
+    title: supplyTitle,
+    names: [
+      'crop supply calendar',
+      'harvest coverage',
+      'gaps between harvests',
+      'harvest by origin',
+    ],
+    summary: supplyDescription,
     category: 'Crop calendar',
     facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
   });

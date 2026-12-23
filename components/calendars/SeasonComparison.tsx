@@ -43,6 +43,9 @@ export function SeasonDirectory() {
         >
           Open Crop Season Comparison Explorer →
         </SiteLink>
+        <SiteLink className={link} href="/global-crop-supply-calendar">
+          Global Crop Supply Calendar
+        </SiteLink>
         <SiteLink className={link} href="/global-harvest-availability-explorer">
           Global Harvest Availability Explorer
         </SiteLink>
@@ -269,6 +272,21 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
           className={link}
         >
           Compare other {rows[0]!.name.toLowerCase()} seasons
+        </SiteLink>
+        <SiteLink
+          href={
+            '/global-crop-supply-calendar#crop=' +
+            rows[0]!.crop +
+            '&origins=' +
+            Array.from(
+              new Set(
+                rows.filter((r) => r.crop === rows[0]!.crop).map((r) => r.code),
+              ),
+            ).join(',')
+          }
+          className={link}
+        >
+          Check {rows[0]!.name.toLowerCase()} coverage across all zones →
         </SiteLink>
         <SiteLink
           href={'/global-harvest-availability-explorer#crop=' + rows[0]!.crop}

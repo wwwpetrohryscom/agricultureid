@@ -57,6 +57,11 @@ export default function ExplorerPage() {
       </PageIntro>
       <HarvestExplorer countries={explorerCountries} />
       <p className="mt-4">
+        <SiteLink href="/global-crop-supply-calendar" className={link}>
+          Compare harvest coverage and gaps across origins →
+        </SiteLink>
+      </p>
+      <p className="mt-4">
         <SiteLink href="/global-harvest-availability-explorer" className={link}>
           Find countries harvesting a crop on specific dates →
         </SiteLink>

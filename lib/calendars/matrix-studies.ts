@@ -258,7 +258,7 @@ export const matrixStudies: SeasonStudy[] = [
     question: 'What changes when the Terai mustard window is held fixed?',
     answer:
       'Myanmar’s MMR006 harvest in February and March fits inside the January 1 to April 1 period in Nepal. In Bangladesh the BGD001 harvest is already over on December 20, despite October planting dates shared with the Terai.',
-    note: 'The two Terai fenugreek records illustrate a missing value. One lists an October to December planting interval. The other supplies only a harvest period. Its harvest can be compared with mustard even though the planting overlap remains unknown.',
+    note: 'The second Terai fenugreek sowing runs October 15 to December 15. It shares all 62 dates with local mustard. Their harvests share 32 dates, a smaller interval for scheduling field work.',
     journal: 'planting-dates-and-harvest-order',
     records: [
       'fao-broad-leaf-mustard-npl-npl001',
@@ -678,12 +678,11 @@ export const matrixCalendars = new Map<string, CalendarFeature>([
   [
     'fenugreek',
     {
-      question:
-        'Can the second Terai fenugreek sowing period be recovered from harvest dates?',
+      question: 'When is the second Terai fenugreek season planted?',
       answer:
-        'The second record reports December 1 to February 1 for harvest and leaves sowing blank. The first record supplies both fields. Its harvest starts February 15. Treat the second sowing period as unknown even when the harvest can be compared.',
+        'October 15 through December 15. The FAO season entry pairs that planting period with harvest from December 1 to February 1. The first entry lists a later harvest starting February 15.',
       description:
-        'Check Nepal’s two Terai fenugreek seasons. Distinguish an unavailable planting period from the known break between the two harvests.',
+        'Check planting dates and the gap between the two fenugreek harvests in Nepal’s Terai. Compare 62 sowing dates and 32 harvest dates shared with mustard.',
       examples: ['fao-fenugreek-npl-npl001-1', 'fao-fenugreek-npl-npl001-2'],
       article: '/journal/data/planting-dates-and-harvest-order',
     },

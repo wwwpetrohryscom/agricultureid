@@ -1,3 +1,4 @@
+import { sessionReviews } from '@/data/calendars/session-review';
 import { seasonalCalendars } from '@/lib/calendars/season-studies';
 import { calendarStudies } from '@/lib/calendars/studies';
 import { CultivarReading } from '@/components/content/CultivarReading';
@@ -184,6 +185,12 @@ export default async function CropCalendarPage({ params }: Params) {
         >
           Find countries harvesting {c.title.toLowerCase()} on specific dates →
         </Link>
+        <Link
+          href={'/global-crop-supply-calendar#crop=' + crop}
+          className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
+        >
+          Find gaps between {c.title.toLowerCase()} harvests across origins →
+        </Link>
       </header>
 
       {conceptNames.length > 0 && (
@@ -310,6 +317,7 @@ export default async function CropCalendarPage({ params }: Params) {
                           {e.seasonType}
                         </span>
                       )}
+                      <SeasonReview id={e.id} />
                       {e.sourceReferences.map((id) => (
                         <a
                           key={id}
@@ -379,5 +387,33 @@ export default async function CropCalendarPage({ params }: Params) {
       </p>
       <RelatedTools path={CALENDARS_HUB_PATH} />
     </Container>
+  );
+}
+
+function SeasonReview({ id }: { id: string }) {
+  const row = sessionReviews.get(id);
+  if (!row) return null;
+  const [status, country, crop, zone, operation] = row;
+  const reason = {
+    paired: 'dates confirmed',
+    missing: 'incomplete dates',
+    conflict: 'ambiguous match',
+    zone: 'zone names differ',
+    no_period: 'period unavailable',
+    outside: 'dates disagree with activity table',
+  }[status];
+  return (
+    <a
+      className="mt-1 block text-xs font-normal text-forest-800 underline underline-offset-2"
+      href={
+        'https://api-cropcalendar.apps.fao.org/api/v1/cropCalendar?countries=' +
+        country +
+        '&crops=' +
+        crop +
+        '&language=en'
+      }
+    >
+      FAO season review · {operation} {reason} · zone {zone} · 23 Dec 2026
+    </a>
   );
 }

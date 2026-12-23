@@ -277,7 +277,7 @@ export const availabilityStudies: SeasonStudy[] = [
     question: 'Do three vegetable entries in AZE004 give the same harvest?',
     answer:
       'Tomato, dry chilli and eggplant each list June 30 through July 20 in the northwest coastal plain of Azerbaijan. In Colombia’s Caribbean zone the first eggplant entry starts July 1. The first dry chilli period there already starts May 1.',
-    note: 'Comparing tomato with the first Mediterranean Chilean season gives zero common harvest dates. For the second Chilean entry the harvest field is absent. Only the first comparison establishes that the reported periods are separate.',
+    note: 'The first Mediterranean Chilean tomato harvest opens September 15 and the second opens December 15. Both end March 15. Neither shares a harvest date with the Azerbaijan record.',
     journal: 'fresh-produce-harvests-and-missing-dates',
     records: [
       'fao-tomato-aze-aze004',
@@ -691,9 +691,9 @@ export const availabilityCalendars = new Map<string, CalendarFeature>([
       question:
         'What can the second tomato entry in Mediterranean Chile tell us?',
       answer:
-        'Its September 15 to November 15 interval describes planting. Harvest dates are missing. The first season has a known September 15 to March 15 harvest. The matching September date refers to different operations in the two rows.',
+        'The second planting runs September 15 to November 15, with harvest from December 15 to March 15. The first harvest starts September 15. The matching September date describes different operations.',
       description:
-        'Read the two September 15 dates for Chilean tomatoes. Separate planting from harvest and check which season can support a harvest comparison.',
+        'Compare both tomato harvests in Mediterranean Chile. See why September 15 marks the first harvest and the second planting, and check dates against Azerbaijan.',
       examples: ['fao-tomato-chl-chl003-1', 'fao-tomato-chl-chl003-2'],
       article: '/journal/data/fresh-produce-harvests-and-missing-dates',
     },

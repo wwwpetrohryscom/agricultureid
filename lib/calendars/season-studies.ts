@@ -1,3 +1,4 @@
+import { supplyStudies, supplyArticles } from './supply-studies';
 import {
   availabilityStudies,
   availabilityArticles,
@@ -32,6 +33,7 @@ export type SeasonStudy = {
   pairs: [number, number][];
 };
 export const seasonStudies: SeasonStudy[] = [
+  ...supplyStudies,
   ...availabilityStudies,
   ...matrixStudies,
   ...crossBorderStudies,
@@ -146,8 +148,8 @@ export const seasonStudies: SeasonStudy[] = [
     title: 'Two safflower and niger seed seasons in Ethiopia',
     question: 'Can both pairs of oilseed harvests be compared?',
     answer:
-      'In Ethiopia’s moist zone, the first safflower and niger seed harvests share July 23 to 30. The second niger seed entry supplies planting dates alone.',
-    note: 'Safflower has two distinct harvests here. The first ends July 30 and the second opens September 25. The 19 dates in the second niger seed planting window all fall inside the second safflower planting window. That match supplies no missing harvest endpoint.',
+      'In Ethiopia’s moist zone, the first safflower and niger seed harvests share July 23 to 30. The second pair has 19 planting dates in common and separate harvests.',
+    note: 'Both niger seed harvests occupy July 23 to August 15. The first safflower harvest ends July 30 and the second opens September 25. Distinguish the repeated niger seed dates from two separate stretches of field work.',
     journal: 'second-seasons-and-missing-harvest-dates',
     records: [
       'fao-safflower-eth-eth004-1',
@@ -272,6 +274,7 @@ export const seasonStudies: SeasonStudy[] = [
 ];
 export const seasonPath = (s: SeasonStudy) => '/compare/seasons/' + s.slug;
 export const seasonArticles = new Map<string, string>([
+  ...supplyArticles,
   ...availabilityArticles,
   ...matrixArticles,
   ...crossBorderArticles,
@@ -497,11 +500,11 @@ export const seasonalCalendars = new Map<string, CalendarFeature>([
   [
     'niger-seed',
     {
-      question: 'What is missing from the second Ethiopian niger seed season?',
+      question: 'When is the second Ethiopian niger seed harvest?',
       answer:
-        'In Ethiopia’s moist zone ETH004, the first planting starts March 6 and the harvest runs from July 23 to August 15. The second planting runs from June 5 to 23. Its missing harvest cannot be filled from the first season or from the neighbouring safflower entry.',
+        'The ETH004 entry pairs June 5 to 23 planting with July 23 to August 15 harvest. The first planting starts March 6 and leads to the same harvest dates. Together they cover 24 distinct harvest days.',
       description:
-        'Compare first and second niger seed seasons in Ethiopia with the Terai and Myanmar. Check which record lacks a harvest window and download the dates.',
+        'Compare the two Ethiopian niger seed planting periods and their shared July to August harvest. Check seasons in Nepal and Myanmar and download local dates.',
       examples: ['fao-niger-seed-eth-eth004-1', 'fao-niger-seed-eth-eth004-2'],
       article: '/journal/data/second-seasons-and-missing-harvest-dates',
     },

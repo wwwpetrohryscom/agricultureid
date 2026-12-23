@@ -134,7 +134,7 @@ export const internationalStudies: SeasonStudy[] = [
     question: 'When does ginger harvest overlap across three growing zones?',
     answer:
       'The three ginger harvests include December 1 to 15. In Nepal’s hills, the first cardamom harvest ends on October 15, the date ginger harvest starts.',
-    note: 'The Cameroon entry starts latest and the Nepal entry closes first. Coastal Guinea includes all fifteen dates between those limits. Nepal’s second cardamom planting opens on October 15 as well, but its harvest field is empty. A missing interval contributes no usable overlap estimate.',
+    note: 'The Cameroon entry starts latest and the Nepal entry closes first. Coastal Guinea includes all fifteen dates between them. Both hill cardamom harvests in Nepal close October 15, the opening day for ginger.',
     journal: 'spice-harvests-and-the-length-of-a-season',
     records: [
       'fao-ginger-npl-npl002',
@@ -244,7 +244,7 @@ export const internationalStudies: SeasonStudy[] = [
       'How much of the Bangladesh bitter gourd harvest fits inside the Pakistan window?',
     answer:
       'The BGD001 bitter gourd harvest runs June 20 to August 20. All 62 dates fall within the May to August window in Pakistan’s PAK014 zone.',
-    note: 'The Zambian scarlet eggplant harvest also contains those 62 dates. Egypt’s two tomatillo records illustrate why this comparison needs a season number. One harvest runs May through September. The second runs November through February and has no corresponding planting dates.',
+    note: 'The Zambian scarlet eggplant harvest also contains those 62 dates. Egypt’s first tomatillo harvest runs May through September. The second runs November through February, outside the Bangladesh bitter gourd window despite 29 shared planting dates.',
     journal: 'fruit-calendars-without-a-picking-peak',
     records: [
       'fao-bitter-gourd-bgd-bgd001',
@@ -470,9 +470,9 @@ export const internationalCalendars = new Map<string, CalendarFeature>([
     {
       question: 'What does October 15 mean for cardamom in Nepal?',
       answer:
-        'The first harvest in the hill zone closes on October 15, when the second planting begins. That second entry lists planting through November 15 and gives no harvest period. An empty field cannot establish the date of the next picking.',
+        'Both local harvest records run September 15 to October 15. The second planting begins October 15 and ends November 15. The recurring calendar does not assign a harvest year to the plants sown that day.',
       description:
-        'Read both cardamom seasons in Nepal’s hills, including the October planting with no reported harvest, and compare the ginger calendar.',
+        'Compare both hill cardamom seasons in Nepal, see how harvest and planting meet on October 15 and check the one-day overlap with ginger.',
       examples: ['fao-cardamom-npl-npl002-1', 'fao-cardamom-npl-npl002-2'],
       article: '/journal/data/spice-harvests-and-the-length-of-a-season',
     },
@@ -822,9 +822,9 @@ export const internationalCalendars = new Map<string, CalendarFeature>([
     {
       question: 'What is known about the second tomatillo season in the Delta?',
       answer:
-        'The second Egyptian Delta entry gives a November through February harvest without a planting interval. The first harvest ends September 30, so October lies between them. The January 20 planting start belongs to the first entry alone.',
+        'The second Egyptian Delta entry lists January 20 to July 15 for planting and November 1 to February 28 for harvest. The first harvest ends September 30, leaving October between the two.',
       description:
-        'Check both Egyptian tomatillo seasons, including a winter harvest with missing planting dates, and export the separate source records.',
+        'Read the Egyptian Delta tomatillo planting and harvest dates for both seasons. Check the October break and compare the second picking period with bitter gourd.',
       examples: [
         'fao-husk-tomato-egy-egy001-1',
         'fao-husk-tomato-egy-egy001-2',

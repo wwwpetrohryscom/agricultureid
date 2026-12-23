@@ -2,7 +2,7 @@ import type { SeasonalWindow } from '@/types/calendar';
 import { spans, months, days } from './timeline';
 // Count recurring calendar dates, independently of year and browser time zone.
 // Use the same non-leap month lengths and endpoint conventions as the bars.
-function dates(w?: SeasonalWindow) {
+export function dates(w?: SeasonalWindow) {
   const parts = spans(w?.begin, w?.end);
   if (!parts.length) return;
   const active = new Set<number>();
@@ -31,7 +31,7 @@ export const comparisonTitle = 'Crop Season Comparison Explorer';
 export const comparisonDescription =
   'Compare planting and harvest dates for the same crop in two countries or zones. See exact overlaps, inspect local records and download a side-by-side CSV.';
 
-function calendarDate(n: number) {
+export function calendarDate(n: number) {
   for (let m = 0; m < days.length; m++) {
     if (n < days[m]!) return months[m] + ' ' + (n + 1);
     n -= days[m]!;
@@ -44,9 +44,12 @@ export function overlapRanges(a?: SeasonalWindow, b?: SeasonalWindow) {
   const left = dates(a),
     right = dates(b);
   if (!left || !right) return;
+  return dateRanges([...left].filter((n) => right.has(n)));
+}
+// Days are zero-based. Present the winter interval as one continuous range.
+export function dateRanges(active: Iterable<number>) {
   const ranges: { first: number; last: number }[] = [];
-  for (const n of left) {
-    if (!right.has(n)) continue;
+  for (const n of [...new Set(active)].sort((a, b) => a - b)) {
     const r = ranges.at(-1);
     if (r && r.last === n - 1) r.last = n;
     else ranges.push({ first: n, last: n });

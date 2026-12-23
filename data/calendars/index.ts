@@ -1,3 +1,4 @@
+import { withSeasonReview } from './session-review';
 import type { CropCalendarEntry } from '@/types/calendar';
 
 /**
@@ -4578,5 +4579,5 @@ const USDA_CALENDARS: CropCalendarEntry[] = [
 
 export const CROP_CALENDARS: CropCalendarEntry[] = [
   ...USDA_CALENDARS,
-  ...FAO_CALENDAR_ENTRIES,
+  ...FAO_CALENDAR_ENTRIES.map(withSeasonReview),
 ];

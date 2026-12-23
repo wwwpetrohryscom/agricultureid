@@ -92,6 +92,14 @@ export const CROP_ALIASES: readonly CropAliasRecord[] = [
  */
 export const CROP_SEARCH_POINTERS: readonly CropSearchPointer[] = [
   {
+    term: 'semolina wheat',
+    cropSlug: 'durum-wheat',
+    relationship:
+      'The Durum Wheat profile describes the wheat used to mill semolina. This query asks for the crop, while semolina alone identifies the milled product.',
+    sourceIds: ['fao', 'cimmyt'],
+    reviewedAt: '2026-12-23',
+  },
+  {
     term: 'ricinoleic acid',
     cropSlug: 'castor-bean',
     relationship:

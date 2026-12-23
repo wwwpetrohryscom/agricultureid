@@ -1,3 +1,4 @@
+import { supplyStudies } from '@/lib/calendars/supply-studies';
 import { availabilityStudies } from '@/lib/calendars/availability-studies';
 import { calendarStudies } from '@/lib/calendars/studies';
 import { cropsWithCalendars } from '@/lib/calendars/registry';
@@ -19,12 +20,14 @@ import { socialImage } from '@/lib/seo/social';
 describe('Seasonal evidence', () => {
   it('keeps all calendar selections aligned with local and international studies', () => {
     expect(seasonalCalendars.size).toBe(140);
-    expect(new Set(seasonStudies.map(seasonPath)).size).toBe(72);
-    expect(seasonArticles.size).toBe(20);
+    expect(new Set(seasonStudies.map(seasonPath)).size).toBe(88);
+    expect(seasonArticles.size).toBe(24);
     expect(
       [...calendarStudies.keys(), ...seasonalCalendars.keys()].sort(),
     ).toEqual([...cropsWithCalendars()].sort());
-    const used = seasonStudies.flatMap(studyRows);
+    const used = seasonStudies
+      .filter((s) => !supplyStudies.includes(s))
+      .flatMap(studyRows);
     expect(new Set(used.map((r) => r.crop))).toEqual(
       new Set(seasonalCalendars.keys()),
     );
@@ -60,6 +63,45 @@ describe('Seasonal evidence', () => {
   });
   // Hand-checked planting and harvest totals in the published comparison order.
   const expected: Record<string, (number | undefined)[][]> = {
+    'maize-colombia-zimbabwe': [[0, 0]],
+    'rice-egypt-pakistan': [[0, 0]],
+    'sorghum-eritrea-djibouti': [[0, 0]],
+    'bread-wheat-nepal-jordan': [[32, 0]],
+    'sunflower-mali-myanmar-eswatini-morocco': [
+      [0, 0],
+      [0, 0],
+      [0, 0],
+      [47, 0],
+      [0, 0],
+      [46, 0],
+    ],
+    'soybean-sierra-leone-kenya-zimbabwe': [
+      [0, 1],
+      [0, 0],
+      [0, 1],
+    ],
+    'sesame-somalia-tanzania-kenya': [
+      [0, 0],
+      [0, 0],
+      [0, 0],
+    ],
+    'groundnut-liberia-guinea': [[42, 7]],
+    'potato-eritrea-myanmar-niger': [
+      [0, 0],
+      [0, 0],
+      [0, 0],
+    ],
+    'yam-equatorial-guinea-cote-divoire': [[0, 0]],
+    'onion-chile-sudan': [[1, 1]],
+    'garlic-uganda-morocco-ethiopia': [
+      [15, 0],
+      [0, 0],
+      [0, 0],
+    ],
+    'tomato-togo-chad': [[0, 0]],
+    'watermelon-egypt-mauritania': [[0, 6]],
+    'cucumber-north-korea-cabo-verde': [[0, 0]],
+    'cabbage-tanzania-nepal': [[0, 1]],
     'bread-wheat-july-ethiopia-ecuador-burundi': [
       [17, 16],
       [16, 1],
@@ -146,7 +188,7 @@ describe('Seasonal evidence', () => {
       [20, 20],
       [30, 31],
       [0, 0],
-      [0, undefined],
+      [0, 0],
     ],
     'sweetcorn-burundi-cameroon-azerbaijan': [
       [32, 30],
@@ -246,8 +288,8 @@ describe('Seasonal evidence', () => {
       [16, 0],
       [61, 59],
       [62, 46],
-      [undefined, 32],
-      [undefined, 0],
+      [62, 32],
+      [62, 0],
     ],
     'orange-timor-leste-jordan-eritrea': [
       [0, 1],
@@ -389,7 +431,7 @@ describe('Seasonal evidence', () => {
       [31, 26],
       [16, 41],
       [31, 1],
-      [0, undefined],
+      [0, 1],
     ],
     'leafy-crops-chard-celery-chives': [
       [93, 91],
@@ -417,8 +459,8 @@ describe('Seasonal evidence', () => {
       [15, 62],
       [29, 62],
       [29, 62],
-      [undefined, 0],
-      [undefined, 0],
+      [29, 0],
+      [177, 0],
     ],
     'sugarcane-bangladesh-pakistan-ethiopia': [
       [29, 17],
@@ -474,7 +516,7 @@ describe('Seasonal evidence', () => {
     ],
     'ethiopia-safflower-niger-seed': [
       [18, 8],
-      [19, undefined],
+      [19, 0],
       [0, 0],
     ],
     'liberia-cocoa-coffee-oil-palm': [
@@ -509,7 +551,8 @@ describe('Seasonal evidence', () => {
         internationalStudies.includes(s) ||
         crossBorderStudies.includes(s) ||
         matrixStudies.includes(s) ||
-        availabilityStudies.includes(s)
+        availabilityStudies.includes(s) ||
+        supplyStudies.includes(s)
       ) {
         expect(
           s.pairs.some(

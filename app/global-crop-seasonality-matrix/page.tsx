@@ -74,6 +74,11 @@ export default function GlobalMatrixPage() {
           Find countries harvesting a crop on specific dates →
         </SiteLink>
       </p>
+      <p className="mt-4">
+        <SiteLink href="/global-crop-supply-calendar" className={link}>
+          Compare harvest coverage and gaps across origins →
+        </SiteLink>
+      </p>
       <noscript>
         Interactive filtering requires JavaScript.{' '}
         <SiteLink href="/crop-calendars" className={link}>

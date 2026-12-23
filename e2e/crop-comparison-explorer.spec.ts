@@ -73,6 +73,12 @@ test('restores a shared comparison, flags duplicate rows and keeps full years di
   await second
     .getByRole('combobox', { name: /State/ })
     .selectOption('fao-banana-col-col001-2');
+  await expect(pane.getByRole('status')).toContainText('15 days');
+  await crop.selectOption('cassava');
+  await second.getByRole('combobox', { name: 'Country' }).selectOption('MOZ');
+  await second
+    .getByRole('combobox', { name: /State/ })
+    .selectOption('fao-cassava-moz-moz0r1');
   await expect(pane.getByRole('status')).toContainText('Unknown');
   await crop.selectOption('guar');
   await expect(pane.getByRole('status')).toContainText('Only one record');

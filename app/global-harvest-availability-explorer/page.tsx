@@ -64,6 +64,11 @@ export default function GlobalAvailabilityPage() {
         </p>
       </PageIntro>
       <HarvestAvailability choices={comparisonCrops} />
+      <p className="mt-4">
+        <SiteLink href="/global-crop-supply-calendar" className={link}>
+          Compare harvest coverage and gaps across origins →
+        </SiteLink>
+      </p>
       <noscript>
         Filtering requires JavaScript.{' '}
         <SiteLink href="/crop-calendars" className={link}>

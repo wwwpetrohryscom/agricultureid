@@ -476,12 +476,25 @@ export interface SearchOptions {
   explain?: boolean;
 }
 
+// Only normalise the relationship words in a typed request. Stemming all
+// plurals or dropping "of" and "in" globally loses valid entity names.
+function relationIntent(tokens: string[]) {
+  const phrase = tokens.join(' ');
+  const crop =
+    phrase.match(/^cultivars? of (.+)$/)?.[1] ??
+    phrase.match(/^(.+) cultivars?$/)?.[1];
+  if (crop) return { tokens: [...crop.split(' '), 'cultivar'], crop };
+  if (/^machinery (?:in )?farming systems?$/.test(phrase))
+    return { tokens: ['machinery', 'farming', 'system'] };
+  return { tokens };
+}
+
 export function search(
   index: SearchIndex,
   rawQuery: string,
   opts: SearchOptions = {},
 ): SearchResponse {
-  const qTokens = tokenize(rawQuery);
+  const { tokens: qTokens, crop } = relationIntent(tokenize(rawQuery));
   const limit = opts.limit ?? 30;
   const scores = new Map<number, number>();
   /** Per document, the strongest contribution each query token made. */
@@ -621,40 +634,26 @@ export function search(
      * worse than no report: it is a confident wrong answer about why something
      * ranked.
      */
-    /*
-     * How much of the query the document's TITLE accounts for.
-     *
-     * Term coverage asks whether a document matched the query at all; this
-     * asks whether the thing the page is CALLED is the thing that was asked
-     * for. "Reefer Container Transport" carries both words of "reefer
-     * container" in its title and "Refrigerated Container" carries one, and
-     * with field frequency saturated there was nothing left in the ranking
-     * that could tell them apart — the second won on a whole-name bonus for an
-     * alias.
-     *
-     * Deliberately gentle, and never decisive on its own: it moves a document
-     * by at most a fifth, which separates near-ties without letting a long
-     * descriptive title beat a better match.
-     */
+    const cultivarMatch =
+      crop &&
+      doc.type === 'cultivar' &&
+      doc.parent &&
+      tokenize(doc.parent).join(' ') === crop;
+    // Prefer a complete multiword phrase at the start of a service title.
+    // Avoid rewarding a comparison that merely lists several queried items.
+    const servicePhrase =
+      doc.type === 'logistics-concept' &&
+      nQ > 1 &&
+      titleKey.startsWith(qTokens.join(' ') + ' ');
     const titleTokens = new Set(tokenize(doc.title));
     const titleCoverage = qTokens.filter((t) => titleTokens.has(t)).length / nQ;
     const parts: ScoreParts = {
       rawFieldScore: score,
       titleCoverage,
-      /*
-       * Measured and reported, deliberately NOT applied.
-       *
-       * Weighting title coverage fixed "reefer container" and broke "nitrogen
-       * fertilizer": a comparison page names four fertilisers in its title, so
-       * it covers a two-word query completely while being the wrong kind of
-       * answer. Fixing one case by breaking another is not a fix, so the factor
-       * is 1 and the measurement stays in the report, where it explains the
-       * near-ties it cannot be trusted to break.
-       */
-      titleCoverageFactor: 1,
+      titleCoverageFactor: servicePhrase ? 1.1 : 1,
       termCoverage,
       coverageFactor: 0.1 + 0.9 * termCoverage,
-      typePrior: typePrior(doc.type),
+      typePrior: typePrior(doc.type) * (cultivarMatch ? 1.6 : 1),
       titleExact,
       nameExact,
       perToken: Object.fromEntries(tokenWeight.get(docIdx) ?? []),

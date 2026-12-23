@@ -22,6 +22,7 @@ for (const study of authorityStudies) {
       await expect(
         panel.locator('a[href="/journal/regulations/' + study.journal + '"]'),
       ).toHaveCount(1);
+      await page.evaluate(() => document.fonts.ready);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(320);
@@ -43,6 +44,7 @@ for (const study of authorityStudies) {
           'a[href="/agricultural-authorities/' + study.rows[0].slug + '"]',
         )
         .click();
+      await page.evaluate(() => document.fonts.ready);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(320);

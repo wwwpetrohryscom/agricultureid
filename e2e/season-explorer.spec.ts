@@ -56,10 +56,10 @@ for (const [crop, match, count] of [
 test('missing harvest and a full year stay distinct from concentrated activity', async ({
   page,
 }) => {
-  await page.goto('/crop-calendars/sunflower');
+  await page.goto('/crop-calendars/cassava');
   const a = page.getByRole('group', { name: 'Record A' });
-  await a.getByLabel('Country').selectOption('EGY');
-  await a.locator('select').last().selectOption('fao-sunflower-egy-egy001-2');
+  await a.getByLabel('Country').selectOption('MOZ');
+  await a.locator('select').last().selectOption('fao-cassava-moz-moz0r1');
   await expect(a.getByText('Not reported')).toBeVisible();
   await page.goto('/crop-calendars/oilseed-rape');
   await a.getByLabel('Country').selectOption('ZMB');

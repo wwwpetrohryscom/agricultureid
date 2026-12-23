@@ -62,9 +62,15 @@ test('keeps missing, annual and cross-year windows separate', async ({
   await panel
     .getByRole('combobox', { name: 'Crop', exact: true })
     .selectOption('cardamom');
+  await expect(panel.getByRole('listitem')).toHaveCount(2);
+  await panel.getByLabel('Country').selectOption('MOZ');
+  await panel
+    .getByRole('combobox', { name: 'Crop', exact: true })
+    .selectOption('cassava');
   await expect(panel.getByRole('status')).toContainText(
-    'Excluded for missing harvest dates · 1',
+    'Excluded for missing harvest dates · 2',
   );
+  await panel.getByLabel('Country').selectOption('NPL');
   await panel
     .getByRole('combobox', { name: 'Crop', exact: true })
     .selectOption('buckwheat');

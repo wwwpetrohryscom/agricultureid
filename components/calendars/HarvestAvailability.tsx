@@ -11,16 +11,9 @@ import {
   type RequestWindow,
 } from '@/lib/calendars/availability';
 import { days, months } from '@/lib/calendars/timeline';
-import { seasonExplorerPath } from '@/lib/calendars/overlap';
-import type { HarvestRecord } from '@/lib/calendars/explorer';
+import { useCropRecords, type Choice } from './useCropRecords';
 import { SiteLink } from '@/components/navigation/SiteLink';
 
-type Choice = {
-  crop: string;
-  name: string;
-  countries: number;
-  records: number;
-};
 const select =
   'block min-w-0 w-full rounded-lg border border-ink-300 bg-white p-2 text-base font-normal text-forest-950';
 const button =
@@ -92,11 +85,6 @@ export function HarvestAvailability({ choices }: { choices: Choice[] }) {
   const [ready, setReady] = useState(false);
   const [warning, setWarning] = useState(false);
   const [share, setShare] = useState('');
-  const [retry, setRetry] = useState(0);
-  const [loaded, setLoaded] = useState<{
-    key: string;
-    rows?: HarvestRecord[];
-  }>();
   const choice = choices.find((c) => c.crop === query.crop)!;
   const { crop, from, to, full, seasonal } = query;
   const month = Number(from.slice(0, 2));
@@ -124,31 +112,7 @@ export function HarvestAvailability({ choices }: { choices: Choice[] }) {
     setWarning(false);
     setShare('');
   }
-  useEffect(() => {
-    if (!ready) return;
-    const controller = new AbortController();
-    fetch(seasonExplorerPath + '/records/' + crop + '.json', {
-      signal: controller.signal,
-    })
-      .then(async (res) => {
-        if (!res.ok) throw Error();
-        const rows: HarvestRecord[] = await res.json();
-        if (
-          !Array.isArray(rows) ||
-          rows.length !== choice.records ||
-          !rows.every(
-            (r) => r.crop === crop && r.id && r.code && r.country && r.place,
-          )
-        )
-          throw Error();
-        if (!controller.signal.aborted) setLoaded({ key: crop, rows });
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setLoaded({ key: crop });
-      });
-    return () => controller.abort();
-  }, [crop, ready, retry, choice.records]);
-  const data = loaded?.key === crop ? loaded : undefined;
+  const { data, reload } = useCropRecords(choice, ready);
   const result = useMemo(
     () => (data?.rows ? availability(data.rows, query) : undefined),
     [data, query],
@@ -294,14 +258,7 @@ export function HarvestAvailability({ choices }: { choices: Choice[] }) {
       ) : !result ? (
         <div role="alert" className="my-4">
           Could not load {choice.name} records.{' '}
-          <button
-            className={button}
-            type="button"
-            onClick={() => {
-              setLoaded(undefined);
-              setRetry((v) => v + 1);
-            }}
-          >
+          <button className={button} type="button" onClick={reload}>
             Retry
           </button>
         </div>

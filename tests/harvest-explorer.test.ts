@@ -38,7 +38,13 @@ describe('Harvest Calendar Explorer', () => {
   it('counts exact month edges and excludes absent harvest dates', () => {
     const rows = countryRecords('NPL');
     const q = { ...initialSelection, crop: 'cardamom' };
-    expect(recordsFor(rows, q)).toHaveLength(1);
+    expect(recordsFor(rows, q)).toHaveLength(2);
+    const missing = 'fao-cassava-moz-moz0r1';
+    const moz = countryRecords('MOZ');
+    expect(moz.find((r) => r.id === missing)?.sow).toBeDefined();
+    expect(
+      recordsFor(moz, initialSelection).some((r) => r.id === missing),
+    ).toBe(false);
     expect(recordsFor(rows, { ...q, month: 9, operation: 'sow' })).toHaveLength(
       1,
     );

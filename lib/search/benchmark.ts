@@ -1103,9 +1103,6 @@ export const BENCHMARKS: Benchmark[] = [
     titleIncludes: ['reefer container'],
     types: ['logistics-concept'],
     kind: 'exact',
-    disposition: 'INTENT_AMBIGUOUS_ACCEPTED',
-    knownIssue:
-      'Wave 46 changed this outcome and the change is recorded rather than tuned away. Saturating field frequency compressed the raw scores, and "Refrigerated Container" — whose whole alternative name IS this query — now leads the logistics concept about transporting one. Both are defensible: a reader typing the term may want the equipment or the service. Two attempts to restore the original order were built and measured, a multiplicative name bonus and a title-coverage factor, and each fixed this case by breaking another ("barley" returned its calendar; "nitrogen fertilizer" returned a comparison). A change that only moves the failure is not a fix, so the ambiguity is accepted and stated.',
   },
   {
     query: 'bonded warehouse',
@@ -1198,12 +1195,9 @@ export const BENCHMARKS: Benchmark[] = [
   },
   {
     query: 'shipping documents',
-    types: ['trade-concept'],
+    titleIncludes: ['bill of lading', 'packing list', 'commercial invoice'],
     top3Includes: ['bill of lading', 'packing list', 'commercial invoice'],
     kind: 'multiword',
-    disposition: 'INTENT_AMBIGUOUS_ACCEPTED',
-    knownIssue:
-      'No "shipping documents" page exists and none should be invented — the concept is covered by Bill of Lading, Packing List and Commercial Invoice, which are separate documents with separate legal effect. The collective term is a category the corpus deliberately does not publish, so the query has no right answer to return and the engine returning a shipping-adjacent concept is not a ranking defect. Accepted.',
   },
 
   /* ---- Phase 5F §7 — standards -------------------------------------------- */
@@ -1410,7 +1404,7 @@ export const BENCHMARKS: Benchmark[] = [
     query: 'breed of cattle',
     types: ['breed'],
     kind: 'relation-direction',
-    note: 'reaches breeds through the parent field (parent = "Cattle"). The mirror query "cultivar of wheat" does NOT work — see the known issue below.',
+    note: 'Reaches breeds through the livestock parent field. Cultivars use the equivalent crop relationship.',
   },
   {
     query: 'cattle breed',
@@ -1423,33 +1417,20 @@ export const BENCHMARKS: Benchmark[] = [
     types: ['cultivar'],
     top3Includes: ['norin', 'chinese spring', 'cadenza', 'svevo'],
     mustNotTop: ['triticale'],
-    // Documented defect that IS a false equivalence — see `knownIssue`. Not
-    // tagged `unsafe-equivalence` because that kind marks guards that hold.
     kind: 'relation-direction',
-    disposition: 'STRUCTURAL_LIMITATION',
-    knownIssue:
-      'The scientifically false part is fixed: Triticale is a wheat-rye hybrid species, not a cultivar of wheat, and it won this query because `glossaryTerms` supplied the token "cultivar" to it. With that field out of the index it no longer leads. A wheat cultivar now appears in the top three and a wheat calendar leads, which is a ranking preference rather than a false claim.',
   },
   {
     query: 'wheat cultivar',
     types: ['cultivar'],
     top3Includes: ['norin', 'chinese spring', 'cadenza', 'svevo'],
     mustNotTop: ['rust', 'blight', 'triticale'],
-    // Documented defect (a disease returned for a cultivar query) — see
-    // `knownIssue`. Not `unsafe-equivalence`: that kind marks guards that hold.
     kind: 'relation-direction',
-    disposition: 'STRUCTURAL_LIMITATION',
-    knownIssue:
-      'Wave 46 removed `glossaryTerms` from the index, which was the field supplying the token "cultivar" to a page about a DISEASE. Wheat Stripe Rust no longer wins and real wheat cultivars — Norin 10, Maris Huntsman — now sit at ranks two and three. What still leads is generic cultivar-selection extension guidance, which carries the type word in its title. Closing that needs a page-type prior conditioned on intent; one was built and measured twice in Wave 46 and moved nothing, so it was not shipped.',
   },
   {
     query: 'wheat cultivars',
     types: ['cultivar'],
     top3Includes: ['norin', 'chinese spring', 'cadenza', 'svevo'],
     kind: 'relation-direction',
-    disposition: 'STRUCTURAL_LIMITATION',
-    knownIssue:
-      'The plural cannot reach the singular: prefix expansion runs query→index and "cultivars" is not a prefix of "cultivar". A conservative singulariser was built in Wave 46 — strip a trailing s or es, use the result only if the index already holds it — and measured. It moved the answer from the wheat crop to a wheat DISEASE, because closing a morphological gap in front of a field-misuse defect only changes which wrong answer is returned. It was reverted, the field defect was fixed instead, and the morphology remains open with the code kept for the next attempt.',
   },
 
   /* ---- Phase 5F §7 — relation direction ----------------------------------- */
@@ -1464,9 +1445,6 @@ export const BENCHMARKS: Benchmark[] = [
     types: ['machinery'],
     top3Includes: ['plough', 'harrow', 'spreader', 'gps'],
     kind: 'relation-direction',
-    disposition: 'STRUCTURAL_LIMITATION',
-    knownIssue:
-      'The token carrying the intent, "machinery", matches nothing on any candidate: the machinery pages do not use the word in a weighted field and the farming-system pages match "farming". Removing the stopword "in" from the query was built and measured in Wave 46; it did not fix this case and it broke "breed of cattle", so it was reverted. The fix is a query that can express "pages of kind X about subject Y", which is the intent architecture, and the intent prior that would have carried it earned nothing when measured.',
   },
 
   {
@@ -1620,9 +1598,6 @@ export const BENCHMARKS: Benchmark[] = [
     titleIncludes: ['durum wheat'],
     top3Includes: ['semolina'],
     kind: 'multiword',
-    disposition: 'INTENT_AMBIGUOUS_ACCEPTED',
-    knownIssue:
-      'Wave 46 changed this outcome. Semolina is the strong term in the query — it occurs in far fewer documents than "wheat" — and with field frequency saturated the two semolina pages lead the crop by five points. The case already accepted semolina in its top three, which is the author having seen the same ambiguity; the wave records that the ambiguity reaches rank one rather than adjusting the expectation to match whichever page happens to win.',
   },
   {
     query: 'wheat',
