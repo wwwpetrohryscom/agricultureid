@@ -1,4 +1,8 @@
 import {
+  concentrationStudies,
+  concentrationArticles,
+} from './concentration-studies';
+import {
   diversificationStudies,
   diversificationArticles,
 } from './diversification-studies';
@@ -39,6 +43,7 @@ export type SeasonStudy = {
   pairs: [number, number][];
 };
 export const seasonStudies: SeasonStudy[] = [
+  ...concentrationStudies,
   ...diversificationStudies,
   ...resilienceStudies,
   ...gapStudies,
@@ -283,6 +288,7 @@ export const seasonStudies: SeasonStudy[] = [
 ];
 export const seasonPath = (s: SeasonStudy) => '/compare/seasons/' + s.slug;
 export const seasonArticles = new Map<string, string>([
+  ...concentrationArticles,
   ...diversificationArticles,
   ...resilienceArticles,
   ...gapArticles,

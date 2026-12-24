@@ -1,3 +1,9 @@
+import { concentrationStudies } from '@/lib/calendars/concentration-studies';
+import {
+  concentrationPath,
+  concentrationHash,
+  concentrate,
+} from '@/lib/calendars/concentration';
 import { diversificationStudies } from '@/lib/calendars/diversification-studies';
 import {
   diversificationPath,
@@ -57,6 +63,9 @@ export function SeasonDirectory() {
           href="/crop-season-comparison-explorer"
         >
           Open Crop Season Comparison Explorer →
+        </SiteLink>
+        <SiteLink className={link} href={concentrationPath}>
+          Global Crop Supply Concentration Explorer
         </SiteLink>
         <SiteLink className={link} href={diversificationPath}>
           Global Crop Supply Diversification Explorer
@@ -125,6 +134,11 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
   };
   const test = isScenario ? resilience(rows, scenario) : undefined;
   const resilienceUrl = resiliencePath + resilienceHash(scenario);
+  const selectionC = { crop, origins: codes, annual: false };
+  const concentration = concentrationStudies.some((s) => s.slug === study.slug)
+    ? concentrate(rows, selectionC)
+    : undefined;
+  const concentrationUrl = concentrationPath + concentrationHash(selectionC);
   const selectionD = { crop, origins: codes, annual: false, target: 300 };
   const group = diversificationStudies.some((s) => s.slug === study.slug)
     ? diversify(rows, selectionD)
@@ -173,6 +187,60 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
         </h2>
         <p className="mt-2 text-lg leading-8 text-ink-700">{study.answer}</p>
       </header>
+      {concentration && (
+        <section
+          aria-label="Harvest concentration"
+          className="mt-6 space-y-4 rounded-card bg-olive-50 p-4"
+        >
+          <h2 className={heading}>Who covers these dates alone?</h2>
+          <p>
+            Of <strong>{concentration.covered} covered days</strong>,{' '}
+            {concentration.single} have a single country in harvest. The
+            concentration index is{' '}
+            <strong>{concentration.score?.toLocaleString('en-US')}</strong>.
+          </p>
+          <ul className="grid gap-3 text-sm sm:grid-cols-2">
+            {concentration.ranked.map((c) => (
+              <li
+                key={c.code}
+                data-origin={c.code}
+                className="space-y-1 rounded-lg bg-white p-3"
+              >
+                <b>
+                  {c.name} · {c.share?.toFixed(1)}% of covered days
+                </b>
+                <p>
+                  {c.only.length} days alone ·{' '}
+                  {c.exclusive.join(', ') || 'All dates shared'}
+                </p>
+                <p>
+                  Without this country · {c.after.covered} days left · Index{' '}
+                  {c.after.score?.toLocaleString('en-US') ?? 'N/A'}
+                </p>
+                <SiteLink
+                  className={link}
+                  href={
+                    concentrationPath +
+                    concentrationHash({ ...selectionC, focus: c.code })
+                  }
+                >
+                  See each month without {c.name} →
+                </SiteLink>
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm">
+            Each harvest date counts once. We merge local seasons by country and
+            split shared dates equally. The index sums squared percentage shares
+            before rounding. Four equal shares score 2,500 and one country alone
+            scores 10,000. These shares describe timing only. Full-year rows are
+            excluded.
+          </p>
+          <SiteLink className={link} href={concentrationUrl}>
+            Compare country shares and export the daily calendar →
+          </SiteLink>
+        </section>
+      )}
       {group && group.exact && (
         <section
           aria-label="Country combinations"
@@ -452,6 +520,11 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
         </ul>
       </nav>
       <p className="mt-5 flex flex-wrap gap-4">
+        {!concentration && (
+          <SiteLink href={concentrationUrl} className={link}>
+            Measure harvest concentration by country →
+          </SiteLink>
+        )}
         {!group && (
           <SiteLink href={diversUrl} className={link}>
             Compare smaller groups and two-country losses →

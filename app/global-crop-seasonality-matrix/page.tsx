@@ -76,6 +76,13 @@ export default function GlobalMatrixPage() {
       </p>
       <p className="mt-4">
         <SiteLink
+          href="/global-crop-supply-concentration-explorer"
+          className={link}
+        >
+          Compare harvest shares
+        </SiteLink>
+        {' · '}
+        <SiteLink
           href="/global-crop-supply-diversification-explorer"
           className={link}
         >

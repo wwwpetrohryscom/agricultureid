@@ -201,6 +201,7 @@ describe('calendars — pages are per crop, not per crop×jurisdiction', () => {
       '/global-crop-supply-gap-explorer',
       '/global-crop-supply-resilience-explorer',
       '/global-crop-supply-diversification-explorer',
+      '/global-crop-supply-concentration-explorer',
       '/global-harvest-availability-explorer',
     ]);
     const routes = new Set(allRoutes().map((r) => r.path));

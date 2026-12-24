@@ -84,3 +84,19 @@ The national checks cover [Cameroon’s map of five zones](https://www.minader.c
 | RWA004        |                            7 |                        0 |             2 |
 | RWA005        |                            9 |                        0 |             1 |
 | RWA006        |                            9 |                        0 |             1 |
+
+## Review of the remaining 37 zone and crop combinations
+
+On 24 December 2026 the full 13,394-row export matched the pinned file. For each of the 37 incomplete matches above we retrieved the [FAO API](https://api-cropcalendar.apps.fao.org/) country sessions and a separate query filtered by zone and crop. All 37 filtered responses reproduced the country response for the given number. All 36 available French responses also reproduced those intervals. The generic Rwanda bean record was absent in French.
+
+Reproduce the check by comparing the union of sowing dates and the union of harvest dates independently across every directory zone for the same country and crop ID. Include both endpoints in a recurring non-leap year, with a February 29 end counted through February 28. Missing, invalid or empty intervals cannot independently confirm a match. See the [per-case dates and queries](../data/calendars/activity-review.ts).
+
+| Primary issue                                  | Cases | Outcome                                                                                                                 |
+| ---------------------------------------------- | ----: | ----------------------------------------------------------------------------------------------------------------------- |
+| All-year flags with narrower written intervals |    18 | A full year in the export for both operations. Do not silently substitute the short seasons.                            |
+| April 31 or June 31                            |     9 | Truncating to day 30 reproduced both activity sets in nine diagnostic trials. No evidence that this resolves geography. |
+| Missing end month for sowing                   |     6 | Harvest dates agree for four mango and two cashew cases in Zambia. Keep sowing unknown.                                 |
+| Impossible day numbers above 31                |     3 | Rwanda green bean sessions also have inconsistent flags.                                                                |
+| Mixed annual flags and conflicting intervals   |     1 | Green beans in RWA003.                                                                                                  |
+
+The five Rwanda bean combinations do not map to existing crop profiles. The other 32 checks link to 40 existing rows in 15 calendars. No new dates, crop mappings or zone aliases were accepted.

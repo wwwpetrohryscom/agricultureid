@@ -1,3 +1,4 @@
+import { concentrationTopics } from './concentration-topics';
 import { diversificationTopics } from './diversification-topics';
 import { resilienceTopics } from './resilience-topics';
 import { gapTopics } from './gap-topics';
@@ -19,6 +20,7 @@ export const researchGroups = [
   ...gapTopics,
   ...resilienceTopics,
   ...diversificationTopics,
+  ...concentrationTopics,
   {
     paths: [
       '/countries/australia/regions',

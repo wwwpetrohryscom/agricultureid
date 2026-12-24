@@ -1,4 +1,9 @@
 import {
+  concentrationTitle,
+  concentrationPath,
+  concentrationDescription,
+} from '@/lib/calendars/concentration';
+import {
   diversificationTitle,
   diversificationPath,
   diversificationDescription,
@@ -925,6 +930,24 @@ export function buildSearchDocuments(): SearchDoc[] {
       'country combinations',
     ],
     summary: diversificationDescription,
+    category: 'Crop calendar',
+    facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
+  });
+  docs.push({
+    id: 'global-crop-supply-concentration-explorer',
+    type: 'crop-calendar',
+    route: concentrationPath,
+    title: concentrationTitle,
+    names: [
+      'crop supply concentration',
+      'harvest concentration explorer',
+      'harvest shares',
+      'harvest concentration index',
+      'country dependence',
+      'single origin dates',
+      'HHI',
+    ],
+    summary: concentrationDescription,
     category: 'Crop calendar',
     facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
   });

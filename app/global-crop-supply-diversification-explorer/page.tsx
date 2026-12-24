@@ -128,6 +128,13 @@ export default function GlobalDiversificationPage() {
               Combine harvest seasons
             </SiteLink>
             {' · '}
+            <SiteLink
+              href="/global-crop-supply-concentration-explorer"
+              className={link}
+            >
+              Measure country shares
+            </SiteLink>
+            {' · '}{' '}
             <SiteLink href="/crop-calendars" className={link}>
               All calendars
             </SiteLink>

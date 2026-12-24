@@ -1,3 +1,4 @@
+import { ActivityNotes } from '@/components/calendars/ActivityChecks';
 import { zoneComparisons, zoneReview } from '@/data/calendars/zone-review';
 import { nationalEvidence } from '@/data/calendars/national-review';
 import {
@@ -215,6 +216,12 @@ export default async function CropCalendarPage({ params }: Params) {
           Which {c.title.toLowerCase()} dates survive the loss of two countries?
           →
         </Link>
+        <Link
+          href={'/global-crop-supply-concentration-explorer#crop=' + crop}
+          className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
+        >
+          Which countries cover {c.title.toLowerCase()} dates alone?
+        </Link>
       </header>
 
       {conceptNames.length > 0 && (
@@ -306,6 +313,7 @@ export default async function CropCalendarPage({ params }: Params) {
               </a>
             )}
           </div>
+          <ActivityNotes crop={crop} />
           <ZoneIdentity places={rows.map((e) => e.jurisdictionName)} />
           <div className="mt-3 overflow-x-auto">
             <table className="w-full table-fixed border-collapse text-sm">
