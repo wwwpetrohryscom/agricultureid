@@ -57,6 +57,13 @@ export default function ExplorerPage() {
       </PageIntro>
       <HarvestExplorer countries={explorerCountries} />
       <p className="mt-4">
+        <SiteLink
+          href="/global-crop-supply-resilience-explorer"
+          className={link}
+        >
+          Test a change of origin
+        </SiteLink>
+        {' · '}
         <SiteLink href="/global-crop-supply-gap-explorer" className={link}>
           Find origins that fill gaps
         </SiteLink>

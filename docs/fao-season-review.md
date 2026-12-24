@@ -36,3 +36,29 @@ All 52 open fields (31 harvest and 21 planting) were checked against national or
 A usable replacement needs the same crop and form, activity, growing area, season and defensible endpoints. Of the 22 geographic discrepancies, the Cameroonian, Rwandan and Zambian records were also compared by place name. An apparent match for Zambian cucumber still relies on assigning a different zone code. Neither that substitution nor the translated name of zone IV in São Tomé and Príncipe establishes identity. Other open cases include ten absent periods, eight incomplete or invalid dates, seven competing periods and five disagreements with the activity export.
 
 No fields were filled. A maturity interval after sprouting, monthly totals or a single village observation cannot establish an exact zone calendar. Missing planting does not invalidate a known harvest and vice versa. A new review should retain the FAO record ID, both geographic labels and the source page for any proposed correction.
+
+## Zone directory reconciliation on 24 December 2026
+
+Rechecked all 22 geographic discrepancies against the FAO Crop Calendar [country zone directories and crop sessions](https://api-cropcalendar.apps.fao.org/) in English and French. The calendar exposes the source name, both translations and the outcome of an independent lookup by geography. Record IDs and all calendar dates stay unchanged.
+
+In São Tomé and Príncipe the French name West-Bas and Lemba district resolve the translation of zone 004. The sweetcorn planting for the December harvest would start in September and cross New Year. The activity table instead spans February 15 to August 1. The location is identified and the planting interval remains unresolved.
+
+For 21 records across 11 other zone codes we compared country, crop ID, both ends of the known operation and the paired period. Only ZMB004 cucumber yielded the same complete paired period by code and by place. That date range recurs in distinct regions. It cannot determine which regional identifier should apply.
+
+The following counts compare the union of sowing dates and the union of harvest dates, independently, for every crop ID in the activity export for each disputed code. Both operations must be present and both date sets must match. These comparisons describe consistency between exports. A majority of matches cannot establish administrative identity.
+
+| Activity code | Directory by name | Crop IDs | Same code matches | Name matches |
+| ------------- | ----------------- | -------: | ----------------: | -----------: |
+| CMR003        | 004               |       23 |                20 |            7 |
+| CMR004        | 005               |       21 |                20 |            9 |
+| CMR005        | 003               |       18 |                17 |            7 |
+| ZMB001        | 004               |       46 |                39 |           16 |
+| ZMB002        | 003               |       51 |                45 |           15 |
+| ZMB003        | 001               |       33 |                29 |           15 |
+| ZMB004        | 002               |       50 |                45 |           24 |
+| RWA003        | 002               |        7 |                 1 |            0 |
+| RWA004        | 003               |        9 |                 7 |            0 |
+| RWA005        | 004               |       10 |                 9 |            0 |
+| RWA006        | 005               |       10 |                 9 |            0 |
+
+Of 278 zone and crop combinations, 241 match on code, 93 match by name and all 93 also match by code. The disputed mappings need an authoritative crosswalk before changing geographic labels. Review the [pinned comparisons](../data/calendars/zone-review.ts) when updating the source.

@@ -1,3 +1,4 @@
+import { zoneReview } from '@/data/calendars/zone-review';
 import { nationalEvidence } from '@/data/calendars/national-review';
 import {
   sessionEvidence,
@@ -200,6 +201,12 @@ export default async function CropCalendarPage({ params }: Params) {
           className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
         >
           Which countries fill gaps in the {c.title.toLowerCase()} calendar?
+        </Link>
+        <Link
+          href={'/global-crop-supply-resilience-explorer#crop=' + crop}
+          className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
+        >
+          Which {c.title.toLowerCase()} dates depend on one country? →
         </Link>
       </header>
 
@@ -414,6 +421,7 @@ function SeasonReview({ id }: { id: string }) {
     outside: 'dates disagree with activity table',
   }[status];
   const check = nationalEvidence(id);
+  const review = zoneReview(id);
   return (
     <>
       <a
@@ -423,6 +431,38 @@ function SeasonReview({ id }: { id: string }) {
         FAO season review · {operation} {reason} · zone {zone} · 23 Dec 2026
         {allCrops && <> · Country file, crop {crop}</>}
       </a>
+      {review && (
+        <details
+          className="mt-2 text-xs font-normal leading-5 text-ink-700"
+          data-zone-check={id}
+        >
+          <summary className="cursor-pointer font-semibold text-forest-900">
+            {review.translated
+              ? 'Zone translation confirmed'
+              : 'Check the two zone names'}{' '}
+            · 24 Dec 2026
+          </summary>
+          <p className="mt-1">
+            The activity table labels {review.number} “{review.source}”. The FAO
+            directory lists “{review.api}” in English and “{review.french}” in
+            French.
+          </p>
+          {!review.translated && (
+            <p>
+              The closest place name in the directory is {review.lookup} ·{' '}
+              {review.name}.
+            </p>
+          )}
+          <p>{review.finding}</p>
+          <a className="text-forest-800 underline" href={review.english}>
+            FAO zones in English
+          </a>
+          {' · '}
+          <a className="text-forest-800 underline" href={review.local}>
+            FAO zones in French
+          </a>
+        </details>
+      )}
       {check && (
         <details className="mt-2 text-xs font-normal leading-5 text-ink-700">
           <summary className="cursor-pointer font-semibold text-forest-900">

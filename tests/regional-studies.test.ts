@@ -73,6 +73,10 @@ describe('Regional agricultural potential', () => {
             if (l.href.startsWith('/journal/')) {
               expect([
                 '/journal/data/fresh-vegetables-two-origin-harvest-calendar',
+                '/journal/data/grain-harvests-between-origins',
+                '/journal/data/oilseed-harvests-counting-days-once',
+                '/journal/data/root-and-bulb-harvests-across-new-year',
+                '/journal/data/vegetable-harvest-gaps-for-a-buying-week',
                 '/journal/crops/wheat-in-the-official-record',
                 '/journal/data/agricultural-land-area-share-and-population',
                 '/journal/data/orange-and-sugarcane-scale-versus-yield',

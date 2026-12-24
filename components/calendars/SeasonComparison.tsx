@@ -1,3 +1,10 @@
+import { resilienceStudies } from '@/lib/calendars/resilience-studies';
+import {
+  resiliencePath,
+  resilienceHash,
+  resilience,
+} from '@/lib/calendars/resilience';
+import { dateRanges } from '@/lib/calendars/overlap';
 import { gapStudies } from '@/lib/calendars/gap-studies';
 import { gapPath, gapHash, compareGaps } from '@/lib/calendars/gap';
 import { Container } from '@/components/ui/Container';
@@ -44,6 +51,9 @@ export function SeasonDirectory() {
           href="/crop-season-comparison-explorer"
         >
           Open Crop Season Comparison Explorer →
+        </SiteLink>
+        <SiteLink className={link} href={resiliencePath}>
+          Global Crop Supply Resilience Explorer
         </SiteLink>
         <SiteLink className={link} href={gapPath}>
           Global Crop Supply Gap Explorer
@@ -96,6 +106,16 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
   };
   const coverage = isGap ? compareGaps(rows, selection) : undefined;
   const gapUrl = gapPath + gapHash(selection);
+  const isScenario = resilienceStudies.some((s) => s.slug === study.slug);
+  const scenario = {
+    crop,
+    origins: isScenario ? codes.slice(0, 3) : codes,
+    remove: isScenario ? codes[0] : undefined,
+    replacement: isScenario ? codes[3] : undefined,
+    annual: false,
+  };
+  const test = isScenario ? resilience(rows, scenario) : undefined;
+  const resilienceUrl = resiliencePath + resilienceHash(scenario);
   const journal = '/journal/data/' + study.journal;
   const annual = study.pairs.some(([a, b]) =>
     ['sow', 'harvest'].some((k) => {
@@ -139,6 +159,62 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
         </h2>
         <p className="mt-2 text-lg leading-8 text-ink-700">{study.answer}</p>
       </header>
+      {test && test.selected && (
+        <section className="mt-5 space-y-3 rounded-card bg-olive-50 p-4">
+          <h2 className={heading}>What if {test.removed.name} drops out?</h2>
+          <p>
+            The three starting countries cover {test.covered} dates.{' '}
+            {test.risks
+              .slice(1)
+              .map((c) => c.name)
+              .join(' and ')}{' '}
+            retain {test.removed.retained}. Adding {test.selected.name} brings
+            the revised total to <strong>{test.total} of 365 days</strong>.
+          </p>
+          <dl className="grid gap-3 text-sm sm:grid-cols-2">
+            {(
+              [
+                ['Lost with ' + test.removed.name, test.lost],
+                ['Restored by ' + test.selected.name, test.restored],
+                ['Still lost', test.exposed],
+                ['New dates outside the original', test.extra],
+              ] as const
+            ).map(([title, days]) => (
+              <div
+                key={title}
+                className="rounded-lg border border-ink-200 bg-white p-3"
+              >
+                <dt className="font-semibold">
+                  {title} · {days.size} days
+                </dt>
+                <dd>{dateRanges(days).join(', ') || 'None'}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-sm">
+            Each date counts once. Full-year records are excluded. Compare the
+            loss of each starting country separately below.
+          </p>
+          <ul className="flex flex-wrap gap-4 text-sm">
+            {test.risks.map((r) => (
+              <li key={r.code}>
+                <SiteLink
+                  className={link}
+                  href={
+                    resiliencePath +
+                    resilienceHash({ ...scenario, remove: r.code })
+                  }
+                >
+                  Without {r.name} · {r.unique.size} days lost
+                </SiteLink>
+              </li>
+            ))}
+          </ul>
+          <SiteLink className={link} href={resilienceUrl}>
+            Test another replacement in the resilience explorer →
+          </SiteLink>
+        </section>
+      )}
       {coverage && coverage.selected && (
         <section className="mt-5 space-y-2 rounded-card bg-olive-50 p-4">
           <h2 className={heading}>
@@ -312,6 +388,11 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
         </ul>
       </nav>
       <p className="mt-5 flex flex-wrap gap-4">
+        {!isScenario && (
+          <SiteLink href={resilienceUrl} className={link}>
+            Which harvest dates depend on one country? →
+          </SiteLink>
+        )}
         {!isGap && (
           <SiteLink href={gapUrl} className={link}>
             Find more origins to fill harvest gaps →

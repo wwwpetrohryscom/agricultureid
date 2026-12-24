@@ -1,3 +1,8 @@
+import {
+  resilienceTitle,
+  resiliencePath,
+  resilienceDescription,
+} from '@/lib/calendars/resilience';
 import { gapTitle, gapPath, gapDescription } from '@/lib/calendars/gap';
 import {
   supplyPath,
@@ -869,7 +874,7 @@ export function buildSearchDocuments(): SearchDoc[] {
     facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
   });
   docs.push({
-    id: 'global-crop-gap-gap-explorer',
+    id: 'global-crop-supply-gap-explorer',
     type: 'crop-calendar',
     route: gapPath,
     title: gapTitle,
@@ -881,6 +886,23 @@ export function buildSearchDocuments(): SearchDoc[] {
       'find alternative origins',
     ],
     summary: gapDescription,
+    category: 'Crop calendar',
+    facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
+  });
+  docs.push({
+    id: 'global-crop-supply-resilience-explorer',
+    type: 'crop-calendar',
+    route: resiliencePath,
+    title: resilienceTitle,
+    names: [
+      'crop supply resilience',
+      'harvest resilience explorer',
+      'alternative harvest origins',
+      'replace a country',
+      'days at risk',
+      'harvest recovery',
+    ],
+    summary: resilienceDescription,
     category: 'Crop calendar',
     facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
   });

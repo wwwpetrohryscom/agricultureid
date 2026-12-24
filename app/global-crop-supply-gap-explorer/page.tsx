@@ -112,6 +112,13 @@ export default function GlobalGapPage() {
               Compare two seasons
             </SiteLink>{' '}
             ·{' '}
+            <SiteLink
+              href="/global-crop-supply-resilience-explorer"
+              className={link}
+            >
+              Test the loss of one country
+            </SiteLink>
+            {' · '}
             <SiteLink href="/crop-calendars" className={link}>
               All calendars
             </SiteLink>

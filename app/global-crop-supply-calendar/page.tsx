@@ -106,6 +106,13 @@ export default function GlobalSupplyPage() {
               Compare two seasons
             </SiteLink>{' '}
             ·{' '}
+            <SiteLink
+              href="/global-crop-supply-resilience-explorer"
+              className={link}
+            >
+              Test a change of origin
+            </SiteLink>
+            {' · '}
             <SiteLink href="/global-crop-supply-gap-explorer" className={link}>
               Find another origin to fill gaps
             </SiteLink>

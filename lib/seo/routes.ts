@@ -1,5 +1,6 @@
 import { supplyPath } from '@/lib/calendars/supply';
 import { gapPath } from '@/lib/calendars/gap';
+import { resiliencePath } from '@/lib/calendars/resilience';
 import { availabilityPath } from '@/lib/calendars/availability';
 import { matrixPath } from '@/lib/calendars/matrix';
 import { seasonExplorerPath } from '@/lib/calendars/overlap';
@@ -189,6 +190,7 @@ const STATIC_ROUTES: Omit<RouteEntry, 'lastModified'>[] = [
   },
   { path: supplyPath, changeFrequency: 'monthly', priority: 0.7 },
   { path: gapPath, changeFrequency: 'monthly', priority: 0.7 },
+  { path: resiliencePath, changeFrequency: 'monthly', priority: 0.7 },
   { path: availabilityPath, changeFrequency: 'monthly', priority: 0.7 },
   { path: matrixPath, changeFrequency: 'monthly', priority: 0.7 },
   { path: seasonExplorerPath, changeFrequency: 'monthly', priority: 0.7 },
@@ -342,6 +344,7 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
     [CALENDARS_HUB_PATH, CALENDAR_PAGE_UPDATED],
     [supplyPath, CALENDAR_PAGE_UPDATED],
     [gapPath, CALENDAR_PAGE_UPDATED],
+    [resiliencePath, CALENDAR_PAGE_UPDATED],
     [availabilityPath, CALENDAR_PAGE_UPDATED],
     [matrixPath, CALENDAR_PAGE_UPDATED],
     [seasonExplorerPath, CALENDAR_PAGE_UPDATED],

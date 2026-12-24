@@ -378,7 +378,7 @@ export const nationalReviews = new Map<
     {
       source: 'st3',
       page: 50,
-      note: 'General maize information cannot confirm sweetcorn planting. The API renders West-Bas as “West Netherlands”, leaving the zone identity uncertain.',
+      note: 'General maize information cannot confirm the sweetcorn planting dates. The French FAO zone directory identifies West-Bas, but the activity export and season table disagree on the planting interval.',
     },
   ],
   [

@@ -332,6 +332,12 @@ export default function HomePage() {
               Global Crop Supply Gap Explorer
             </Link>
             <Link
+              href="/global-crop-supply-resilience-explorer"
+              className="hover:underline"
+            >
+              Global Crop Supply Resilience Explorer
+            </Link>
+            <Link
               href="/global-harvest-availability-explorer"
               className="hover:underline"
             >
