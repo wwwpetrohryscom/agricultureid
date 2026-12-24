@@ -1,3 +1,5 @@
+import { GroupBrowser } from '@/components/navigation/GroupBrowser';
+import { CalendarTools } from '@/components/navigation/Directories';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro } from '@/components/content/PageIntro';
@@ -58,42 +60,69 @@ export default function ToolsPage() {
       <PageIntro
         eyebrow="Tools"
         title={TITLE}
-        lead="Educational calculators built on a versioned formula registry. Each tool shows its formula, assumptions, limitations, and sources, and produces sensible significant digits — never fake precision. Results are references, not prescriptions."
+        lead="Choose a calculator or find a harvest tool. Each calculator explains the formula, units, assumptions and sources."
         crumbs={pageBreadcrumbs(TITLE, PATH)}
       />
-      <div className="mt-8 space-y-8">
-        {CATEGORIES.map((cat) => {
-          const tools = TOOLS.filter((t) => t.category === cat.key);
-          if (tools.length === 0) return null;
-          return (
-            <section key={cat.key} aria-labelledby={`c-${cat.key}`}>
-              <h2
-                id={`c-${cat.key}`}
-                className="text-sm font-semibold uppercase tracking-wide text-olive-700"
-              >
-                {cat.label}
-              </h2>
-              <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {tools.map((t) => (
-                  <li key={t.slug}>
-                    <Link
-                      href={`/tools/${t.slug}`}
-                      className="block h-full rounded-card border border-ink-100 bg-white p-4 transition hover:border-olive-300 hover:shadow-sm"
-                    >
-                      <span className="font-semibold text-forest-950">
-                        {t.title}
-                      </span>
-                      <span className="mt-1 block text-sm leading-6 text-ink-600">
-                        {t.purpose}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
-      </div>
+      <nav
+        className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-forest-800"
+        aria-label="Tool types"
+      >
+        <a href="#calculators" className="underline underline-offset-4">
+          Calculators ({TOOLS.length})
+        </a>
+        <a href="#calendar-tools" className="underline underline-offset-4">
+          Calendar tools ↓
+        </a>
+      </nav>
+      <section id="calculators">
+        <GroupBrowser
+          label="Find a calculator"
+          placeholder="Try seed rate or irrigation"
+          all="All categories"
+        >
+          <div className="mt-8 space-y-8">
+            {CATEGORIES.map((cat) => {
+              const tools = TOOLS.filter((t) => t.category === cat.key);
+              if (tools.length === 0) return null;
+              return (
+                <section
+                  data-browse-group={cat.label}
+                  key={cat.key}
+                  aria-labelledby={`c-${cat.key}`}
+                >
+                  <h2
+                    id={`c-${cat.key}`}
+                    className="text-sm font-semibold uppercase tracking-wide text-olive-700"
+                  >
+                    {cat.label}
+                  </h2>
+                  <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {tools.map((t) => (
+                      <li key={t.slug}>
+                        <Link
+                          href={`/tools/${t.slug}`}
+                          className="block h-full rounded-card border border-ink-100 bg-white p-4 transition hover:border-olive-300 hover:shadow-sm"
+                        >
+                          <span className="font-semibold text-forest-950">
+                            {t.title}
+                          </span>
+                          <span className="mt-1 block text-sm leading-6 text-ink-600">
+                            {t.purpose}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
+        </GroupBrowser>
+      </section>
+      <h2 className="mb-4 mt-10 font-serif text-2xl font-bold text-forest-950">
+        Calendar tools
+      </h2>
+      <CalendarTools />
     </Container>
   );
 }

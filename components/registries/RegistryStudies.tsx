@@ -42,7 +42,11 @@ function CountryDirectory({ slug }: { slug: string }) {
 }
 export function RegistryDirectory() {
   return (
-    <section className="mt-8" aria-labelledby="registry-comparisons">
+    <section
+      data-browse-group="Registries"
+      className="mt-8"
+      aria-labelledby="registry-comparisons"
+    >
       <h2 className={heading} id="registry-comparisons">
         Compare agricultural registries and databases
       </h2>

@@ -8,27 +8,19 @@ import { pageBreadcrumbs } from '@/lib/seo/breadcrumbs';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { PUBLISHED_CONTENT, contentUrlPath } from '@/lib/content/registry';
 import { allSemanticEdges, edgesByRelation } from '@/lib/content/relations';
-import {
-  CONTENT_TYPE_LABEL_PLURAL,
-  CONTENT_TYPE_ROUTE,
-  CONTENT_TYPES,
-} from '@/lib/site';
-
-const TITLE = 'Explore the knowledge graph';
+import { TopicIndex, SearchForm } from '@/components/navigation/Directories';
+import { topicGroups } from '@/lib/navigation';
+const TITLE = 'All topics';
 const PATH = '/explore';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Explore',
+  title: 'All topics and tools',
   description:
-    'Browse AgricultureID by entity type and relationship. A relation-aware view of the agricultural knowledge graph — crops, soils, diseases, pests, nutrients, and their evidence-backed connections.',
+    'Find crop profiles, calendars, calculators, country data, market statistics, regulatory resources and Journal articles in the AgricultureID topic directory.',
   path: PATH,
 });
 
 export default function ExplorePage() {
-  const byType = new Map<string, number>();
-  for (const c of PUBLISHED_CONTENT)
-    byType.set(c.contentType, (byType.get(c.contentType) ?? 0) + 1);
-
   const relationCounts = Object.entries(edgesByRelation()).sort(
     (a, b) => b[1] - a[1],
   );
@@ -64,77 +56,75 @@ export default function ExplorePage() {
         })}
       />
       <PageIntro
-        eyebrow="Knowledge graph"
+        eyebrow="AgricultureID directory"
         title={TITLE}
-        lead={`Browse by entity type or relationship. The graph holds ${totalEdges.toLocaleString('en')} evidence-backed semantic edges across a controlled relation vocabulary.`}
-        crumbs={pageBreadcrumbs('Explore', PATH)}
+        lead="Choose a subject below, or search for a crop, country or question."
+        crumbs={pageBreadcrumbs('All topics', PATH)}
       />
-
-      <p className="mt-6 text-sm">
+      <div className="mt-5">
+        <SearchForm />
         <Link
           href="/search"
-          className="font-medium text-olive-800 underline underline-offset-2"
+          className="mt-2 inline-block text-sm font-medium text-forest-800 underline underline-offset-4"
         >
-          Full-text search →
+          Search with filters →
         </Link>
-      </p>
-
-      <section className="mt-8">
-        <h2 className="font-serif text-2xl font-bold text-ink-900">By type</h2>
-        <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-          {CONTENT_TYPES.filter((t) => byType.get(t)).map((t) => (
-            <li key={t}>
-              <Link
-                href={`/${CONTENT_TYPE_ROUTE[t]}`}
-                className="flex items-baseline justify-between rounded-card border border-ink-100 bg-white px-3 py-2 text-sm hover:border-olive-300"
+      </div>
+      <nav aria-label="Jump to topic" className="mt-5 flex flex-wrap gap-2">
+        {topicGroups.map((g) => (
+          <a
+            href={'#' + g.id}
+            key={g.id}
+            className="rounded-full border border-forest-100 bg-forest-50 px-3 py-2 text-sm font-medium text-forest-800 hover:bg-forest-100"
+          >
+            {g.title}
+          </a>
+        ))}
+      </nav>
+      <TopicIndex />
+      <details className="mt-10 border-t border-ink-200 py-5">
+        <summary className="cursor-pointer font-semibold text-forest-900">
+          Explore how entries are connected · {totalEdges.toLocaleString('en')}{' '}
+          links
+        </summary>
+        <section className="mt-10">
+          <h2 className="font-serif text-2xl font-bold text-ink-900">
+            Relationship types
+          </h2>
+          <p className="mt-1 text-sm text-ink-500">
+            These labels describe the connections between profiles.
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {relationCounts.map(([rel, n]) => (
+              <li
+                key={rel}
+                className="rounded-full border border-ink-200 px-3 py-1 text-sm text-ink-700"
               >
-                <span className="font-medium text-forest-950">
-                  {CONTENT_TYPE_LABEL_PLURAL[t]}
-                </span>
-                <span className="text-xs text-ink-400">{byType.get(t)}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+                {rel} <span className="text-ink-400">· {n}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-2xl font-bold text-ink-900">
-          Relationship types
-        </h2>
-        <p className="mt-1 text-sm text-ink-500">
-          The controlled vocabulary of semantic edges, with counts.
-        </p>
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {relationCounts.map(([rel, n]) => (
-            <li
-              key={rel}
-              className="rounded-full border border-ink-200 px-3 py-1 text-sm text-ink-700"
-            >
-              {rel} <span className="text-ink-400">· {n}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-2xl font-bold text-ink-900">
-          Most-connected entries
-        </h2>
-        <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {topEntities.map((e) => (
-            <li key={e.href}>
-              <Link
-                href={e.href}
-                className="flex items-baseline justify-between rounded-card border border-ink-100 bg-white px-3 py-2 text-sm hover:border-olive-300"
-              >
-                <span className="font-medium text-forest-950">{e.title}</span>
-                <span className="text-xs text-ink-400">{e.degree} links</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section className="mt-10">
+          <h2 className="font-serif text-2xl font-bold text-ink-900">
+            Most-connected entries
+          </h2>
+          <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {topEntities.map((e) => (
+              <li key={e.href}>
+                <Link
+                  href={e.href}
+                  className="flex items-baseline justify-between rounded-card border border-ink-100 bg-white px-3 py-2 text-sm hover:border-olive-300"
+                >
+                  <span className="font-medium text-forest-950">{e.title}</span>
+                  <span className="text-xs text-ink-400">{e.degree} links</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </details>
     </Container>
   );
 }

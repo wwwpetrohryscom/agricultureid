@@ -63,7 +63,11 @@ function Sources({ row }: { row: RecordGuide }) {
 }
 export function AuthorityDirectory() {
   return (
-    <section className="mt-8" aria-labelledby="regulatory-systems">
+    <section
+      data-browse-group="Regulation"
+      className="mt-8"
+      aria-labelledby="regulatory-systems"
+    >
       <h2 className={heading} id="regulatory-systems">
         Compare agricultural regulatory systems
       </h2>

@@ -1,3 +1,4 @@
+import { CalendarTools } from '@/components/navigation/Directories';
 import { ActivityNotes } from '@/components/calendars/ActivityChecks';
 import { zoneComparisons, zoneReview } from '@/data/calendars/zone-review';
 import { nationalEvidence } from '@/data/calendars/national-review';
@@ -153,7 +154,14 @@ export default async function CropCalendarPage({ params }: Params) {
                 ? 'Compare regions and seasons'
                 : 'View dates and download CSV'}
             </a>
-            <a href="#country-index">Browse all countries</a>
+            {groups.length > 1 ? (
+              <a href="#country-index">Browse all countries</a>
+            ) : (
+              groups[0] && (
+                <a href={'#country-' + groups[0][0]}>View local records</a>
+              )
+            )}
+            <a href="#calendar-sources">Sources</a>
           </p>
         )}
         {season && (
@@ -165,63 +173,15 @@ export default async function CropCalendarPage({ params }: Params) {
             <a href="#season-progress">Compare with a reported season</a>
           </nav>
         )}
-        <Link
-          href="/harvest-calendar-explorer"
-          className="mt-3 inline-block text-sm font-semibold text-forest-800 underline underline-offset-4"
-        >
-          Explore planting and harvest by country and month
-        </Link>
-        {entries.length > 1 && (
-          <Link
-            href={'/crop-season-comparison-explorer#crop=' + crop}
-            className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
-          >
-            Compare {c.title.toLowerCase()} dates in two local records →
-          </Link>
-        )}
-        <Link
-          href={'/global-crop-seasonality-matrix#crop=' + crop}
-          className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
-        >
-          View {c.title.toLowerCase()} by month in the global matrix →
-        </Link>
-        <Link
-          href={'/global-harvest-availability-explorer#crop=' + crop}
-          className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
-        >
-          Find countries harvesting {c.title.toLowerCase()} on specific dates →
-        </Link>
-        <Link
-          href={'/global-crop-supply-calendar#crop=' + crop}
-          className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
-        >
-          Combine {c.title.toLowerCase()} harvests across origins →
-        </Link>
-        <Link
-          href={'/global-crop-supply-gap-explorer#crop=' + crop}
-          className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
-        >
-          Which countries fill gaps in the {c.title.toLowerCase()} calendar?
-        </Link>
-        <Link
-          href={'/global-crop-supply-resilience-explorer#crop=' + crop}
-          className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
-        >
-          Which {c.title.toLowerCase()} dates depend on one country? →
-        </Link>
-        <Link
-          href={'/global-crop-supply-diversification-explorer#crop=' + crop}
-          className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
-        >
-          Which {c.title.toLowerCase()} dates survive the loss of two countries?
-          →
-        </Link>
-        <Link
-          href={'/global-crop-supply-concentration-explorer#crop=' + crop}
-          className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
-        >
-          Which countries cover {c.title.toLowerCase()} dates alone?
-        </Link>
+        <details className="mt-4 rounded-lg border border-forest-100 bg-white p-3">
+          <summary className="cursor-pointer text-sm font-semibold text-forest-800">
+            Explore {c.title.toLowerCase()} by month, compare seasons or check
+            supply gaps
+          </summary>
+          <div className="mt-4">
+            <CalendarTools crop={crop} allowPair={entries.length > 1} />
+          </div>
+        </details>
       </header>
 
       {conceptNames.length > 0 && (
@@ -378,7 +338,7 @@ export default async function CropCalendarPage({ params }: Params) {
           </div>
         </section>
       ))}
-      <section className="mt-10">
+      <section className="mt-10" id="calendar-sources">
         <h2 className="font-serif text-xl text-forest-900">
           Sources and dates
         </h2>

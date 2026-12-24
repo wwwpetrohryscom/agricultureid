@@ -1,89 +1,124 @@
 'use client';
-
-import { useEffect, useState } from 'react';
-import { SiteLink } from '@/components/navigation/SiteLink';
-import type { NavSection } from '@/lib/site';
-
-interface MobileMenuProps {
-  sections: NavSection[];
-}
-
-/**
- * The only interactive client component in the shell: a disclosure menu for
- * small screens. Kept tiny and dependency-free.
- */
-export function MobileMenu({ sections }: MobileMenuProps) {
+import { useEffect, useRef, useState } from 'react';
+import { SiteLink } from './SiteLink';
+import type { Destination } from '@/lib/navigation';
+export function MobileMenu({
+  links,
+  groups,
+}: {
+  links: Destination[];
+  groups: { id: string; title: string; links: Destination[] }[];
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-
-  // Close on Escape and lock scroll while open.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+    const media = window.matchMedia('(min-width:1024px)');
+    const resize = () => {
+      if (media.matches) dialog.current?.close();
     };
-    document.addEventListener('keydown', onKey);
+    const old = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    media.addEventListener('change', resize);
     return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
+      document.body.style.overflow = old;
+      media.removeEventListener('change', resize);
     };
   }, [open]);
-
+  const close = () => dialog.current?.close();
   return (
     <div className="lg:hidden">
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
+        aria-haspopup="dialog"
         aria-controls="mobile-menu"
-        className="inline-flex h-10 w-10 items-center justify-center rounded-md text-ink-700 hover:bg-[#FAFAF7]"
+        onClick={(event) => {
+          // WebKit does not always focus a tapped button. Give the native
+          // dialog a reliable focus target to restore on dismissal.
+          event.currentTarget.focus({ preventScroll: true });
+          dialog.current?.showModal();
+          setOpen(true);
+        }}
+        className="flex h-11 w-11 items-center justify-center rounded-lg text-forest-950 hover:bg-forest-50"
       >
-        <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
+        <span className="sr-only">Open menu</span>
         <svg
           width="24"
           height="24"
           viewBox="0 0 24 24"
           fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
           aria-hidden="true"
         >
-          {open ? (
-            <path
-              d="M6 6l12 12M18 6L6 18"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          ) : (
-            <path
-              d="M4 7h16M4 12h16M4 17h16"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          )}
+          <path d="M3 5h18M3 12h18M3 19h18" />
         </svg>
       </button>
-
-      {open && (
-        <div
-          id="mobile-menu"
-          className="absolute inset-x-0 top-full z-40 border-t border-ink-100 bg-white shadow-card"
-        >
-          <ul className="max-h-[70vh] space-y-0.5 overflow-y-auto px-4 py-4">
-            {sections.map((s) => (
-              <li key={s.href}>
-                <SiteLink
-                  href={s.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-md px-3 py-2.5 text-base font-medium text-ink-800 hover:bg-[#FAFAF7] hover:text-forest-800"
-                >
-                  {s.label}
-                </SiteLink>
-              </li>
+      <dialog
+        id="mobile-menu"
+        ref={dialog}
+        onClose={() => setOpen(false)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) close();
+        }}
+        aria-label="Site menu"
+        className="m-0 ml-auto h-dvh max-h-dvh w-full max-w-md overflow-y-auto overscroll-contain bg-white text-ink-900 backdrop:bg-forest-950/50"
+      >
+        <div className="min-h-full px-4 pb-8">
+          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ink-100 bg-white py-3">
+            <span className="font-serif text-xl font-bold text-forest-900">
+              AgricultureID
+            </span>
+            <button
+              type="button"
+              onClick={close}
+              className="rounded-md px-3 py-3 text-sm font-medium text-forest-900"
+            >
+              Close menu ✕
+            </button>
+          </div>
+          <nav aria-label="Quick links" className="my-4 grid grid-cols-2 gap-2">
+            {links.map((l) => (
+              <SiteLink
+                href={l.href}
+                key={l.href}
+                onClick={close}
+                className="rounded-lg bg-forest-50 px-3 py-3 text-sm font-semibold text-forest-900"
+              >
+                {l.label}
+              </SiteLink>
             ))}
-          </ul>
+          </nav>
+          <SiteLink
+            href="/explore"
+            className="flex items-center justify-between rounded-lg bg-forest-800 px-4 py-3 font-semibold text-white"
+            onClick={close}
+          >
+            All topics <span aria-hidden="true">→</span>
+          </SiteLink>
+          {groups.map((g) => (
+            <details key={g.id} className="border-b border-ink-100">
+              <summary className="cursor-pointer py-4 font-medium text-forest-950">
+                {g.title}
+              </summary>
+              {g.links
+                .filter((l) => l.href !== '/journal')
+                .map((l) => (
+                  <SiteLink
+                    href={l.href}
+                    key={l.href}
+                    className="block rounded-md px-4 py-3 text-sm text-forest-800 hover:bg-forest-50"
+                    onClick={close}
+                  >
+                    {l.label}
+                  </SiteLink>
+                ))}
+            </details>
+          ))}
         </div>
-      )}
+      </dialog>
     </div>
   );
 }

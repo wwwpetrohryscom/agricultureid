@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
+import { SiteLink } from '@/components/navigation/SiteLink';
 import {
   buildIndex,
   search,
@@ -60,6 +60,7 @@ function highlight(text: string, terms: string[]) {
 }
 
 export function SearchApp({ initialQuery = '' }: { initialQuery?: string }) {
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [q, setQ] = useState(initialQuery);
   // The page is prerendered once (static export), so `?q=` is read here, in
   // the browser, rather than from server-side searchParams. Until it has been
@@ -116,7 +117,13 @@ export function SearchApp({ initialQuery = '' }: { initialQuery?: string }) {
         type="search"
         value={q}
         autoFocus
-        onChange={(e) => setQ(e.target.value)}
+        onChange={(e) => {
+          setQ(e.target.value);
+          if (!e.target.value.trim()) {
+            setFacet({});
+            setFiltersOpen(false);
+          }
+        }}
         placeholder="Search crops, breeds, cultivars, countries, tools…"
         className="w-full rounded-card border border-ink-200 bg-white px-4 py-3 text-base focus:border-olive-500 focus:outline-none focus:ring-1 focus:ring-olive-500"
       />
@@ -141,9 +148,22 @@ export function SearchApp({ initialQuery = '' }: { initialQuery?: string }) {
       )}
 
       {(activeFacets.length > 0 || (response && response.total > 0)) && (
-        <div className="mt-4 grid gap-6 lg:grid-cols-[16rem_1fr]">
+        <div className="mt-4 grid gap-4 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-6">
           {/* Facets */}
-          <aside className="space-y-4">
+          <button
+            type="button"
+            className="justify-self-start rounded-lg border border-forest-100 bg-forest-50 px-4 py-2 text-sm font-semibold text-forest-800 lg:hidden"
+            aria-controls="search-filters"
+            aria-expanded={filtersOpen}
+            onClick={() => setFiltersOpen(!filtersOpen)}
+          >
+            {filtersOpen ? 'Hide filters' : 'Show filters'}
+            {activeFacets.length > 0 ? ' (' + activeFacets.length + ')' : ''}
+          </button>
+          <aside
+            id="search-filters"
+            className={'space-y-4 ' + (filtersOpen ? '' : 'hidden lg:block')}
+          >
             {activeFacets.length > 0 && (
               <button
                 type="button"
@@ -167,6 +187,7 @@ export function SearchApp({ initialQuery = '' }: { initialQuery?: string }) {
                         <li key={v.value}>
                           <button
                             type="button"
+                            aria-pressed={facet[f] === v.value}
                             onClick={() =>
                               setFacet((prev) => ({
                                 ...prev,
@@ -194,6 +215,13 @@ export function SearchApp({ initialQuery = '' }: { initialQuery?: string }) {
                   </div>
                 );
               })}
+            <button
+              type="button"
+              onClick={() => setFiltersOpen(false)}
+              className="rounded-lg bg-forest-800 px-4 py-2 font-semibold text-white lg:hidden"
+            >
+              See results ({response?.total ?? 0})
+            </button>
           </aside>
 
           {/* Results */}
@@ -201,7 +229,7 @@ export function SearchApp({ initialQuery = '' }: { initialQuery?: string }) {
             <ul className="space-y-3">
               {response?.results.map((r) => (
                 <li key={r.doc.id}>
-                  <Link
+                  <SiteLink
                     href={r.doc.route}
                     className="block rounded-card border border-ink-100 bg-white p-4 transition hover:border-olive-300 hover:shadow-sm"
                   >
@@ -226,7 +254,7 @@ export function SearchApp({ initialQuery = '' }: { initialQuery?: string }) {
                     <span className="mt-1 block text-sm leading-6 text-ink-600">
                       {highlight(r.doc.summary, terms)}
                     </span>
-                  </Link>
+                  </SiteLink>
                 </li>
               ))}
             </ul>

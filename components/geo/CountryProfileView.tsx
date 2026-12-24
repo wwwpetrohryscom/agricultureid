@@ -1,3 +1,5 @@
+import { SectionMenu } from '@/components/content/TableOfContents';
+import { cerealHarvest } from '@/lib/geo/cereal-harvest';
 import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import { CountryCalendars } from '@/components/calendars/CalendarLinks';
 import { CountryRegions } from '@/components/geo/GeographyLinks';
@@ -120,6 +122,31 @@ export function CountryProfileView({
             Harvest table updated {HARVEST_REVIEWED}
           </span>
         </div>
+        <SectionMenu
+          items={[
+            !!cerealHarvest(profile.countryCode) && {
+              id: 'cereal-harvest',
+              heading: 'Cereal harvest',
+            },
+            { id: 'systems', heading: 'Farming systems' },
+            { id: 'latest-data', heading: 'Latest verified data' },
+            !!(seriesIndicator && seriesSnap && seriesStat) && {
+              id: 'time-series',
+              heading: 'Changes over time',
+            },
+            !!derived && { id: 'derived', heading: 'Derived indicator' },
+            crops.length > 0 && {
+              id: 'commodities',
+              heading: 'Crops & livestock',
+            },
+            profile.agriculturalInstitutions.length > 0 && {
+              id: 'institutions',
+              heading: 'Institutions',
+            },
+            { id: 'limitations', heading: 'Data coverage & limitations' },
+            { id: 'sources', heading: 'Sources' },
+          ]}
+        />
       </header>
 
       <CerealHarvest profile={profile} />

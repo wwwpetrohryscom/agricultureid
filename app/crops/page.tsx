@@ -36,10 +36,8 @@ export default function CropsPage() {
               Browse by group, family or genus
             </h2>
             <p className="mt-1 text-sm text-ink-700">
-              {CROP_HUBS.length} hubs, each covering enough crops to be worth
-              navigating and saying something true of the group rather than of
-              its largest member. The corpus holds 74 families and 213 genera; a
-              taxon existing is not a reason to publish a page about it.
+              Find related crops across {CROP_HUBS.length} groups, families and
+              genera.
             </p>
             {HUB_KINDS.map((kind) => {
               const hs = hubsOfKind(kind);

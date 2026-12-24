@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { BrowseList } from '@/components/navigation/BrowseList';
 import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import { ContentCard } from '@/components/cards/ContentCard';
 import { PageIntro } from '@/components/content/PageIntro';
@@ -55,18 +57,70 @@ export function HubIndex({
         </p>
       </PageIntro>
 
-      {note && (
-        <p className="mt-6 max-w-3xl text-sm leading-7 text-ink-600">{note}</p>
+      {path === '/crops' && (
+        <nav
+          aria-label="Crop resources"
+          className="mt-4 flex flex-wrap gap-3 text-sm font-semibold text-forest-800"
+        >
+          <Link
+            href="/crop-calendars"
+            className="rounded-full bg-forest-50 px-4 py-2"
+          >
+            Crop calendars →
+          </Link>
+          <Link
+            href="/cultivars"
+            className="rounded-full bg-forest-50 px-4 py-2"
+          >
+            Varieties →
+          </Link>
+          <Link
+            href="/compare#g-crop"
+            className="rounded-full bg-forest-50 px-4 py-2"
+          >
+            Compare crops →
+          </Link>
+        </nav>
       )}
-
-      {aside}
-
+      {path !== '/crops' && note && (
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-ink-600">{note}</p>
+      )}
+      {aside && (
+        <details className="mt-4 rounded-lg border border-ink-100 bg-white p-3">
+          <summary className="cursor-pointer font-semibold text-forest-800">
+            {path === '/crops'
+              ? 'Browse crop groups, families and verified names'
+              : 'More ways to explore ' + title.toLowerCase()}
+          </summary>
+          {path === '/crops' && note && (
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-ink-600">
+              {note}
+            </p>
+          )}
+          {aside}
+        </details>
+      )}
       {items.length > 0 ? (
-        <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <BrowseList
+          label={'Filter ' + title.toLowerCase()}
+          placeholder={'Search ' + title.toLowerCase() + ' by name or topic'}
+          entries={items.map((i) => ({
+            name: i.title,
+            group: i.category,
+            keywords: [
+              i.scientificName,
+              ...(i.alternativeNames ?? []),
+              i.slug,
+              i.slug === 'maize' ? 'corn' : '',
+              i.slug === 'groundnut' ? 'peanut' : '',
+              i.slug === 'cassava' ? 'manioc' : '',
+            ].join(' '),
+          }))}
+        >
           {items.map((item) => (
             <ContentCard key={item.id} item={item} />
           ))}
-        </ul>
+        </BrowseList>
       ) : (
         <p className="mt-8 text-ink-600">
           Entries in this section are in preparation.

@@ -36,7 +36,14 @@ export function SiteFooter() {
           </div>
 
           <FooterColumn title="Explore" links={HEADER_NAV} />
-          <FooterColumn title="Resources" links={RESOURCE_LINKS} />
+          <FooterColumn
+            title="Resources"
+            links={[
+              { label: 'Crop calendars', href: '/crop-calendars' },
+              { label: 'Countries', href: '/countries' },
+              ...RESOURCE_LINKS,
+            ]}
+          />
           <FooterColumn title="About" links={ABOUT_LINKS} />
         </div>
 

@@ -6,6 +6,38 @@ interface TableOfContentsProps {
   extra?: { id: string; heading: string }[];
 }
 
+type SectionLink = { id: string; heading: string };
+export function SectionMenu({
+  items,
+}: {
+  items: (SectionLink | false | undefined)[];
+}) {
+  return (
+    <details className="mt-4 rounded-lg border border-forest-100 bg-white px-4 text-forest-900">
+      <summary className="cursor-pointer py-3 font-semibold">
+        On this page
+      </summary>
+      <nav
+        aria-label="On this page"
+        className="grid border-t border-forest-100 text-sm sm:grid-cols-2 sm:gap-x-5"
+      >
+        {items.map(
+          (item) =>
+            item && (
+              <a
+                key={item.id}
+                className="py-3 font-medium hover:underline"
+                href={'#' + item.id}
+              >
+                {item.heading}
+              </a>
+            ),
+        )}
+      </nav>
+    </details>
+  );
+}
+
 /** Static, no-JS on-page navigation built from section anchors. */
 export function TableOfContents({
   sections,

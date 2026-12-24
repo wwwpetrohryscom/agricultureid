@@ -30,7 +30,11 @@ export function RegionalDirectory({ country }: { country?: string }) {
   );
   if (!matches.length) return null;
   return (
-    <section className="mt-8" aria-labelledby="regional-directory">
+    <section
+      data-browse-group="Regional yields"
+      className="mt-8"
+      aria-labelledby="regional-directory"
+    >
       <h2 className={heading} id="regional-directory">
         Compare regional agricultural potential
       </h2>

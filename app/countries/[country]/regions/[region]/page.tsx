@@ -1,3 +1,5 @@
+import { SectionMenu } from '@/components/content/TableOfContents';
+import { regionalProfiles } from '@/lib/geo/potential';
 import { RegionalEvidence } from '@/components/geo/RegionalStudies';
 import { regionalDescription } from '@/lib/geo/potential';
 import { NearbyProfiles } from '@/components/geo/GeographyLinks';
@@ -94,9 +96,28 @@ export default async function RegionPage({ params }: Params) {
         <p className="mt-3 max-w-3xl text-lg leading-8 text-ink-700">
           {r.climateContext}
         </p>
+        <SectionMenu
+          items={[
+            { id: 'systems', heading: 'Crops & livestock' },
+            regionalProfiles(path).length > 0 && {
+              id: 'regional-evidence',
+              heading: 'Regional data & comparisons',
+            },
+            crops.length > 0 && {
+              id: 'commodities',
+              heading: 'Documented crops & livestock',
+            },
+            r.officialInstitutions.length > 0 && {
+              id: 'institutions',
+              heading: 'Official institutions',
+            },
+            { id: 'limitations', heading: 'Limitations' },
+            { id: 'sources', heading: 'Sources' },
+          ]}
+        />
       </header>
 
-      <div className="mt-6 grid gap-6 sm:grid-cols-2">
+      <div id="systems" className="mt-6 grid scroll-mt-24 gap-6 sm:grid-cols-2">
         <div>
           <h2 className="text-sm font-semibold text-ink-800">
             Major crop systems
@@ -155,7 +176,7 @@ export default async function RegionPage({ params }: Params) {
       )}
 
       {crops.length > 0 && (
-        <section className="mt-6">
+        <section id="commodities" className="mt-6 scroll-mt-24">
           <h2 className="text-sm font-semibold text-ink-800">
             Documented crops & livestock
           </h2>
@@ -175,7 +196,7 @@ export default async function RegionPage({ params }: Params) {
       )}
 
       {r.officialInstitutions.length > 0 && (
-        <section className="mt-6">
+        <section id="institutions" className="mt-6 scroll-mt-24">
           <h2 className="text-sm font-semibold text-ink-800">
             Official institutions
           </h2>
@@ -192,7 +213,10 @@ export default async function RegionPage({ params }: Params) {
         </section>
       )}
 
-      <section className="mt-6 rounded-card border border-clay-200 bg-[#FAFAF7] p-5">
+      <section
+        id="limitations"
+        className="mt-6 scroll-mt-24 rounded-card border border-clay-200 bg-[#FAFAF7] p-5"
+      >
         <h2 className="font-serif text-lg font-bold text-ink-900">
           Data coverage & limitations
         </h2>

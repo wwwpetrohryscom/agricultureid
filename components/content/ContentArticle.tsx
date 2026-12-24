@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { calendarsForCrop, cropCalendarPath } from '@/lib/calendars/registry';
 import { ResearchLinks } from '@/components/navigation/ResearchLinks';
 import { CultivarReading } from './CultivarReading';
 import { BreedReading } from './BreedReading';
@@ -16,7 +18,10 @@ import { RelatedContent } from '@/components/content/RelatedContent';
 import { RelationPanels } from '@/components/graph/RelationPanels';
 import { SubEntityPanel } from '@/components/content/SubEntityPanel';
 import { SourceList } from '@/components/content/SourceList';
-import { TableOfContents } from '@/components/content/TableOfContents';
+import {
+  TableOfContents,
+  SectionMenu,
+} from '@/components/content/TableOfContents';
 import { Badge } from '@/components/ui/Badge';
 import { Container } from '@/components/ui/Container';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -52,6 +57,10 @@ export function ContentArticle({ item }: { item: AnyContent }) {
   const path = contentUrlPath(item);
   const crumbs = contentBreadcrumbs(item.contentType, item.title, item.slug);
 
+  const extra = [
+    { id: 'scope-and-limitations', heading: 'Scope & limitations' },
+    { id: 'sources', heading: 'Sources' },
+  ];
   const schema: Record<string, unknown>[] = [
     webPageSchema({ name: item.title, description: item.summary, path }),
   ];
@@ -87,19 +96,26 @@ export function ContentArticle({ item }: { item: AnyContent }) {
           {item.reviewedAt && <span>Last reviewed: {item.reviewedAt}</span>}
           <span>Updated: {item.updatedAt}</span>
         </div>
+        {item.contentType === 'crop' &&
+          calendarsForCrop(item.slug).length > 0 && (
+            <Link
+              prefetch={false}
+              href={cropCalendarPath(item.slug)}
+              className="mt-4 inline-block rounded-lg bg-forest-50 px-4 py-3 text-sm font-semibold text-forest-900 hover:underline"
+            >
+              Planting &amp; harvest dates →
+            </Link>
+          )}
+        <div className="lg:hidden">
+          <SectionMenu items={[...item.sections, ...extra]} />
+        </div>
       </header>
 
       <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_18rem]">
-        <aside className="space-y-6 lg:sticky lg:top-20 lg:order-2 lg:self-start">
+        <aside className="space-y-6 lg:sticky lg:top-20 lg:order-2 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto">
           <KeyFacts facts={item.keyFacts} />
           <div className="hidden lg:block">
-            <TableOfContents
-              sections={item.sections}
-              extra={[
-                { id: 'scope-and-limitations', heading: 'Scope & limitations' },
-                { id: 'sources', heading: 'Sources' },
-              ]}
-            />
+            <TableOfContents sections={item.sections} extra={extra} />
           </div>
         </aside>
 

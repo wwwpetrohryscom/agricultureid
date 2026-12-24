@@ -1,3 +1,4 @@
+import { GroupBrowser } from '@/components/navigation/GroupBrowser';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro } from '@/components/content/PageIntro';
@@ -36,7 +37,7 @@ export default function CountriesPage() {
       <PageIntro
         eyebrow="Geographic intelligence"
         title="Country agriculture profiles"
-        lead="Each profile separates a stable, descriptive overview of a country’s farming systems from dated, versioned statistics drawn from official datasets. Statistics always carry a year, unit, source, and dataset version."
+        lead="Choose a country for farming systems and official statistics. Select a region name to explore its profile."
         crumbs={pageBreadcrumbs(TITLE, PATH)}
       />
 
@@ -45,39 +46,58 @@ export default function CountriesPage() {
           Country profiles are being prepared.
         </p>
       ) : (
-        <div className="mt-8 space-y-8">
-          {regions.map((r) => {
-            const inRegion = profiles.filter((p) => p.region === r.name);
-            if (inRegion.length === 0) return null;
-            return (
-              <section key={r.slug} aria-labelledby={`r-${r.slug}`}>
-                <h2
-                  id={`r-${r.slug}`}
-                  className="font-serif text-xl font-bold text-ink-900"
+        <GroupBrowser
+          label="Find a country"
+          placeholder="Country or region"
+          all="All regions"
+        >
+          <div className="mt-6 space-y-6">
+            {regions.map((r) => {
+              const inRegion = profiles.filter((p) => p.region === r.name);
+              if (inRegion.length === 0) return null;
+              return (
+                <section
+                  data-browse-group={r.name}
+                  key={r.slug}
+                  aria-labelledby={`r-${r.slug}`}
                 >
-                  <Link
-                    href={regionPath(r.slug)}
-                    className="hover:text-forest-700"
+                  <h2
+                    id={`r-${r.slug}`}
+                    className="font-serif text-xl font-bold text-ink-900"
                   >
-                    {r.name}
-                  </Link>
-                </h2>
-                <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-                  {inRegion.map((p) => (
-                    <li key={p.slug}>
-                      <Link
-                        href={countryPath(p.slug)}
-                        className="block rounded-card border border-ink-100 bg-white px-3 py-2 text-sm font-medium text-forest-950 transition hover:border-olive-300"
+                    <Link
+                      href={regionPath(r.slug)}
+                      className="hover:text-forest-700"
+                    >
+                      {r.name}
+                    </Link>
+                  </h2>
+                  <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+                    {inRegion.map((p) => (
+                      <li
+                        key={p.slug}
+                        data-keywords={
+                          p.slug === 'united-states'
+                            ? 'US USA'
+                            : p.slug === 'united-kingdom'
+                              ? 'UK'
+                              : p.slug.replaceAll('-', ' ')
+                        }
                       >
-                        {p.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            );
-          })}
-        </div>
+                        <Link
+                          href={countryPath(p.slug)}
+                          className="block rounded-card border border-ink-100 bg-white px-3 py-2 text-sm font-medium text-forest-950 transition hover:border-olive-300"
+                        >
+                          {p.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
+        </GroupBrowser>
       )}
     </Container>
   );

@@ -1,3 +1,4 @@
+import { SiteLink } from '@/components/navigation/SiteLink';
 import type { Metadata } from 'next';
 import { PageIntro } from '@/components/content/PageIntro';
 import { Container } from '@/components/ui/Container';
@@ -27,9 +28,22 @@ export default function SearchPage() {
       <PageIntro
         eyebrow="Search"
         title="Search AgricultureID"
-        lead="Full-text search across every entity — with synonyms (corn → maize), scientific names, conservative typo tolerance, and faceted filtering."
+        lead="Try a common or scientific name, a country or a topic. Use filters to narrow your results."
         crumbs={pageBreadcrumbs(TITLE, PATH)}
       />
+      <noscript>
+        <p>
+          Search needs JavaScript.{' '}
+          <SiteLink href="/explore" className="underline">
+            Browse all topics
+          </SiteLink>{' '}
+          or{' '}
+          <SiteLink href="/journal#archive" className="underline">
+            open the Journal archive
+          </SiteLink>
+          .
+        </p>
+      </noscript>
       <SearchApp />
     </Container>
   );

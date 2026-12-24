@@ -1,20 +1,17 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
-import { BrandMark } from '@/components/ui/Logo';
 import {
-  contentUrlPath,
-  cropsSorted,
-  diseasesSorted,
-  livestockSorted,
-  pestsSorted,
-  PUBLISHED_CONTENT,
-  soilsSorted,
-} from '@/lib/content/registry';
+  TaskLinks,
+  SearchForm,
+  CalendarTools,
+} from '@/components/navigation/Directories';
+import { SiteLink } from '@/components/navigation/SiteLink';
+import { topicGroups } from '@/lib/navigation';
+import { contentUrlPath, PUBLISHED_CONTENT } from '@/lib/content/registry';
 import { SOURCES } from '@/lib/sources/registry';
-import { CONTENT_TYPE_LABEL, SECTIONS } from '@/lib/site';
+import { CONTENT_TYPE_LABEL } from '@/lib/site';
 import type { AnyContent } from '@/types/content';
-
 const HERO_IMAGE = {
   src: '/images/agriculture-fields-golden-hour.jpg',
   alt: 'Golden-hour agricultural fields with harvested rows and distant hills in Pomar de Valdivia, Spain',
@@ -24,81 +21,6 @@ const HERO_IMAGE = {
   license: 'CC BY 4.0',
   licenseUrl: 'https://creativecommons.org/licenses/by/4.0/deed.en',
 } as const;
-
-const TYPE_COUNTS: Record<string, number> = {
-  '/crops': cropsSorted().length,
-  '/soils': soilsSorted().length,
-  '/plant-diseases': diseasesSorted().length,
-  '/pests': pestsSorted().length,
-  '/livestock': livestockSorted().length,
-};
-
-const EVIDENCE_POINTS = [
-  'Evidence-led content',
-  'Traceable sources',
-  'Global scope',
-  'Clearly dated updates',
-] as const;
-
-const TOPICS = [
-  {
-    href: '/crops',
-    label: 'Crops',
-    note: 'Crop profiles, agronomy, uses, and linked risks.',
-    className: 'lg:col-span-5',
-  },
-  {
-    href: '/soils',
-    label: 'Soils',
-    note: 'Texture, fertility, management, and crop suitability.',
-    className: 'lg:col-span-3',
-  },
-  {
-    href: '/plant-diseases',
-    label: 'Plant Diseases',
-    note: 'Identification, biology, hosts, and prevention principles.',
-    className: 'lg:col-span-4',
-  },
-  {
-    href: '/pests',
-    label: 'Pests',
-    note: 'Monitoring, host crops, and integrated management context.',
-    className: 'lg:col-span-3',
-  },
-  {
-    href: '/livestock',
-    label: 'Livestock',
-    note: 'Species, husbandry, nutrition, and welfare context.',
-    className: 'lg:col-span-4',
-  },
-  {
-    href: '/farm-systems',
-    label: 'Farming Systems',
-    note: 'How production systems connect crops, soils, water, and inputs.',
-    className: 'lg:col-span-5',
-  },
-] as const;
-
-const SYSTEM_NOTES = [
-  {
-    title: 'Global references',
-    text: 'Entries describe broadly applicable concepts while naming the geographic scope and limitations of each page.',
-  },
-  {
-    title: 'Local decisions',
-    text: 'Rates, dates, varieties, pest thresholds, and regulatory controls remain local decisions tied to field conditions.',
-  },
-  {
-    title: 'Connected context',
-    text: 'Crops, soils, pests, diseases, and livestock are linked through typed relationships validated by the content graph.',
-  },
-] as const;
-
-function sectionMeta(href: string): string {
-  const count = TYPE_COUNTS[href];
-  if (count === undefined) return 'Overview hub';
-  return `${count} published ${count === 1 ? 'entry' : 'entries'}`;
-}
 
 function formatDate(date: string): string {
   return new Intl.DateTimeFormat('en', {
@@ -116,17 +38,12 @@ function sortByUpdatedDate(a: AnyContent, b: AnyContent): number {
 }
 
 export default function HomePage() {
-  const wheat = cropsSorted().find((item) => item.slug === 'wheat');
   const latest = [...PUBLISHED_CONTENT].sort(sortByUpdatedDate).slice(0, 4);
-  const topics = TOPICS.flatMap((topic) => {
-    const section = SECTIONS.find((item) => item.href === topic.href);
-    return section ? [{ ...topic, section }] : [];
-  });
   const sourceSample = SOURCES.slice(0, 6);
 
   return (
     <>
-      <section className="relative isolate min-h-[570px] overflow-hidden bg-forest-950 text-white">
+      <section className="relative isolate overflow-hidden bg-forest-950 text-white">
         <Image
           src={HERO_IMAGE.src}
           alt={HERO_IMAGE.alt}
@@ -140,44 +57,50 @@ export default function HomePage() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(13,31,22,0.86) 0%, rgba(13,31,22,0.62) 42%, rgba(13,31,22,0.16) 100%)',
+              'linear-gradient(90deg, rgba(13,31,22,0.86) 0%, rgba(13,31,22,0.58) 45%, rgba(13,31,22,0.08) 100%)',
           }}
           aria-hidden="true"
         />
 
-        <Container className="relative z-10 flex min-h-[570px] items-center py-16 lg:py-20">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-3">
-              <BrandMark className="h-12 w-12 shrink-0 sm:h-14 sm:w-14" />
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#e8d89e]">
-                AgricultureID
-              </p>
-            </div>
-            <h1 className="mt-6 font-serif text-5xl font-bold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-7xl">
-              Global Agriculture Knowledge
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-parchment-100">
-              Evidence-based agricultural knowledge, practical context, and
-              structured reference data for crops, soils, plant health,
-              livestock, and farming systems.
+        <Container className="relative z-10 pb-16 pt-9 sm:py-16 lg:py-[4.5rem]">
+          <div className="max-w-3xl">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#eee1a9]">
+              <span aria-hidden="true" className="h-px w-8 bg-[#dbc277]" />
+              AgricultureID reference library
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <h1 className="mt-4 font-serif text-[2.4rem] font-bold leading-[1.07] tracking-tight text-white sm:text-6xl lg:text-[4.2rem]">
+              Global Agriculture
+              <br />
+              Knowledge
+            </h1>
+            <p className="mb-6 mt-4 max-w-xl text-base leading-6 text-parchment-100 sm:text-lg sm:leading-7">
+              Find a crop, check local harvest dates or compare official data
+              across countries.
+            </p>
+            <SearchForm hero />
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-parchment-100">
+              <span className="text-parchment-200">Try</span>
               <Link
-                href="#explore"
-                className="rounded-md bg-forest-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-800"
+                className="font-medium underline underline-offset-4"
+                href="/crops/wheat"
               >
-                Explore Agriculture
+                Wheat
               </Link>
               <Link
-                href="/crops"
-                className="rounded-md border border-white/60 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white hover:text-forest-950"
+                className="font-medium underline underline-offset-4"
+                href="/crop-calendars/maize"
               >
-                Browse Crops
+                Maize calendar
+              </Link>
+              <Link
+                className="font-medium underline underline-offset-4"
+                href="/countries/ukraine"
+              >
+                Ukraine
               </Link>
             </div>
           </div>
         </Container>
-
         <p className="absolute bottom-3 right-4 z-10 max-w-[18rem] text-right text-[0.6875rem] leading-4 text-white/75">
           Photo:{' '}
           <a href={HERO_IMAGE.sourceUrl} className="underline hover:text-white">
@@ -198,64 +121,48 @@ export default function HomePage() {
         </p>
       </section>
 
-      <section className="border-b border-ink-100 bg-white">
-        <Container className="py-5">
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {EVIDENCE_POINTS.map((point) => (
-              <li key={point} className="flex items-center gap-3">
-                <span
-                  className="h-2.5 w-2.5 rounded-full bg-[#c7a44a]"
-                  aria-hidden="true"
-                />
-                <span className="text-sm font-semibold text-ink-800">
-                  {point}
-                </span>
-              </li>
-            ))}
-          </ul>
+      <section className="border-b border-ink-100 bg-[#f7f8f3]">
+        <Container id="explore" className="scroll-mt-24 py-8 sm:py-10">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-serif text-2xl font-bold text-forest-950 sm:text-3xl">
+              Explore agriculture
+            </h2>
+            <Link
+              href="/explore"
+              className="text-sm font-semibold text-forest-800 underline underline-offset-4"
+            >
+              All topics →
+            </Link>
+          </div>
+          <TaskLinks />
         </Container>
       </section>
-
-      <Container id="explore" className="scroll-mt-20 py-16 lg:py-20">
-        <SectionHeading
-          eyebrow="Explore key topics"
-          title="Explore agriculture by topic"
-          description="Start with a crop, soil or farming system, then follow its connections to pests, plant diseases and field conditions."
-        />
-        <div className="mt-9 grid grid-cols-1 gap-4 lg:grid-cols-12">
-          {topics.map((topic) => (
-            <Link
-              key={topic.href}
-              href={topic.href}
-              className={`${topic.className} group rounded-card border border-ink-100 bg-white p-6 transition-colors hover:border-forest-200 hover:bg-[#FAFAF7]`}
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-olive-700">
-                    {sectionMeta(topic.href)}
-                  </p>
-                  <h3 className="mt-2 font-serif text-2xl font-bold text-forest-950 group-hover:text-forest-800">
-                    {topic.label}
-                  </h3>
-                </div>
-                <span
-                  className="mt-1 text-lg text-[#c7a44a] transition-transform group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                >
-                  &rarr;
-                </span>
-              </div>
-              <p className="mt-4 text-sm leading-6 text-ink-600">
-                {topic.section.description}
-              </p>
-              <p className="mt-5 border-t border-ink-100 pt-4 text-sm font-medium text-ink-800">
-                {topic.note}
-              </p>
-            </Link>
+      <Container className="py-9">
+        <h2 className="font-serif text-2xl font-bold text-forest-950 sm:text-3xl">
+          Browse by topic
+        </h2>
+        <div className="mt-4 grid items-start gap-x-7 md:grid-cols-2 lg:grid-cols-3">
+          {topicGroups.map((g) => (
+            <details key={g.id} className="border-b border-ink-200">
+              <summary className="cursor-pointer py-4 font-medium text-forest-900 hover:text-forest-700">
+                {g.title}
+              </summary>
+              <ul className="space-y-1 pb-4 pl-4">
+                {g.links.map((l) => (
+                  <li key={l.href}>
+                    <SiteLink
+                      href={l.href}
+                      className="block py-2 text-sm text-forest-800 hover:underline"
+                    >
+                      {l.label}
+                    </SiteLink>
+                  </li>
+                ))}
+              </ul>
+            </details>
           ))}
         </div>
       </Container>
-
       <section
         className="border-t border-ink-100 bg-white"
         aria-labelledby="questions-heading"
@@ -306,179 +213,32 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-olive-800">
-            <Link href="/tools" className="hover:underline">
-              All calculators
-            </Link>
-            <Link href="/crop-calendars" className="hover:underline">
-              Crop calendars
-            </Link>
-            <Link
-              href="/crop-season-comparison-explorer"
-              className="hover:underline"
-            >
-              Crop Season Comparison Explorer
-            </Link>
-            <Link
-              href="/global-crop-supply-calendar"
-              className="hover:underline"
-            >
-              Global Crop Supply Calendar
-            </Link>
-            <Link
-              href="/global-crop-supply-gap-explorer"
-              className="hover:underline"
-            >
-              Global Crop Supply Gap Explorer
-            </Link>
-            <Link
-              href="/global-crop-supply-concentration-explorer"
-              className="hover:underline"
-            >
-              Global Crop Supply Concentration Explorer
-            </Link>
-            <Link
-              href="/global-crop-supply-diversification-explorer"
-              className="hover:underline"
-            >
-              Global Crop Supply Diversification Explorer
-            </Link>
-            <Link
-              href="/global-crop-supply-resilience-explorer"
-              className="hover:underline"
-            >
-              Global Crop Supply Resilience Explorer
-            </Link>
-            <Link
-              href="/global-harvest-availability-explorer"
-              className="hover:underline"
-            >
-              Global Harvest Availability Explorer
-            </Link>
-            <Link
-              href="/global-crop-seasonality-matrix"
-              className="hover:underline"
-            >
-              Global Crop Seasonality Matrix
-            </Link>
-            <Link href="/harvest-calendar-explorer" className="hover:underline">
-              Harvest Calendar Explorer
-            </Link>
+          <details className="mt-6 rounded-xl border border-ink-200 p-4">
+            <summary className="cursor-pointer font-semibold text-forest-900">
+              Which calendar tool should I use?
+            </summary>
+            <div className="mt-4">
+              <CalendarTools />
+            </div>
+          </details>
+          <div className="mt-6 flex flex-wrap gap-5 text-sm font-semibold text-forest-800">
             <Link href="/agricultural-markets" className="hover:underline">
-              Commodity statistics
+              Commodity statistics →
             </Link>
+            <SiteLink href="/journal#archive" className="hover:underline">
+              Browse the Journal →
+            </SiteLink>
           </div>
         </Container>
       </section>
-
-      {wheat && (
-        <section className="border-y border-ink-100 bg-[#FAFAF7]">
-          <Container className="py-16 lg:py-20">
-            <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-wide text-olive-700">
-                  Featured crop
-                </p>
-                <h2 className="mt-2 font-serif text-4xl font-bold tracking-tight text-forest-950">
-                  {wheat.title}
-                </h2>
-                {wheat.scientificName && (
-                  <p className="mt-2 text-base italic text-ink-600">
-                    {wheat.scientificName}
-                  </p>
-                )}
-                <p className="mt-5 max-w-xl leading-7 text-ink-700">
-                  {wheat.summary}
-                </p>
-                <dl className="mt-7 space-y-3">
-                  {wheat.keyFacts.slice(0, 4).map((fact) => (
-                    <div key={fact.label}>
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-ink-500">
-                        {fact.label}
-                      </dt>
-                      <dd className="mt-1 text-sm leading-6 text-ink-800">
-                        {fact.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                <Link
-                  href={contentUrlPath(wheat)}
-                  className="mt-8 inline-flex rounded-md bg-forest-800 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-950"
-                >
-                  Read the wheat guide
-                </Link>
-              </div>
-
-              <div className="rounded-card border border-ink-100 bg-white p-6 lg:p-8">
-                <h3 className="font-serif text-2xl font-bold text-forest-950">
-                  Why it matters in the registry
-                </h3>
-                <p className="mt-4 leading-7 text-ink-700">
-                  Wheat links crop biology, soil suitability, water context,
-                  plant disease, pest pressure, and source methodology in one
-                  validated page. The article avoids universal rates and dates
-                  where decisions are local.
-                </p>
-                <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                  <FactPanel
-                    title="Geographic scope"
-                    text={wheat.geographicScope}
-                  />
-                  {wheat.climateContext && (
-                    <FactPanel
-                      title="Climate context"
-                      text={wheat.climateContext}
-                    />
-                  )}
-                </div>
-                <p className="mt-6 text-sm text-ink-500">
-                  Updated {formatDate(wheat.updatedAt)}
-                  {wheat.reviewedAt
-                    ? `; reviewed ${formatDate(wheat.reviewedAt)}`
-                    : ''}
-                </p>
-              </div>
-            </div>
-          </Container>
-        </section>
-      )}
-
-      <section className="bg-white">
-        <Container className="py-16 lg:py-20">
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-            <SectionHeading
-              eyebrow="Global knowledge and local context"
-              title="A reference system built for regional judgment"
-              description="AgricultureID separates stable reference knowledge from field decisions that depend on climate, regulation, soil tests, varieties, and production goals."
-            />
-            <div className="grid gap-4 sm:grid-cols-3">
-              {SYSTEM_NOTES.map((item) => (
-                <div
-                  key={item.title}
-                  className="border-l border-[#c7a44a] pl-5"
-                >
-                  <h3 className="font-serif text-xl font-bold text-forest-950">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-6 text-ink-600">
-                    {item.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </section>
-
       {latest.length > 0 && (
         <section className="border-t border-ink-100 bg-white">
-          <Container className="py-16 lg:py-20">
+          <Container className="py-10 lg:py-12">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <SectionHeading
                 eyebrow="Latest knowledge"
                 title="Recently updated entries"
-                description="Selected from published registry entries using their recorded update dates."
+                description="Open a profile to check its key facts and sources."
               />
               <Link
                 href="/sources"
@@ -497,14 +257,14 @@ export default function HomePage() {
       )}
 
       <section className="bg-forest-950 text-parchment-100">
-        <Container className="py-16 lg:py-20">
+        <Container className="py-10 lg:py-12">
           <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-start">
             <div>
               <p className="text-sm font-semibold uppercase tracking-wide text-[#c7a44a]">
                 Source methodology
               </p>
               <h2 className="mt-3 font-serif text-4xl font-bold tracking-tight text-white">
-                Every claim needs provenance
+                How we check the facts
               </h2>
               <p className="mt-5 max-w-2xl leading-8 text-parchment-200">
                 AgricultureID cites sources through a structured registry. The
@@ -572,17 +332,6 @@ function SectionHeading({
       {description && (
         <p className="mt-4 leading-7 text-ink-600">{description}</p>
       )}
-    </div>
-  );
-}
-
-function FactPanel({ title, text }: { title: string; text: string }) {
-  return (
-    <div className="rounded-card border border-ink-100 bg-[#FAFAF7] p-4">
-      <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-500">
-        {title}
-      </h4>
-      <p className="mt-2 text-sm leading-6 text-ink-700">{text}</p>
     </div>
   );
 }

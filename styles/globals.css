@@ -114,3 +114,23 @@
 #wmid-consent-wm_e5zinq4tbv63jqtx {
   display: none !important;
 }
+
+/* Keep filtered rows out of both the visual and accessibility trees. */
+[data-group-browser] [hidden] {
+  display: none !important;
+}
+/* A hash jump may span thousands of pixels on a directory or profile.
+   Follow it immediately and let the browser restore the previous position. */
+html:has([data-group-browser]),
+html:has(article header details) {
+  scroll-behavior: auto;
+}
+
+@media (scripting: none) {
+  header button[aria-controls='site-search-panel'],
+  header button[aria-controls='mobile-menu'],
+  main form[role='search'][action='/search'],
+  main #site-search {
+    display: none;
+  }
+}

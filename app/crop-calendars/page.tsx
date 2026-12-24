@@ -1,3 +1,8 @@
+import { BrowseList } from '@/components/navigation/BrowseList';
+import { CalendarTools } from '@/components/navigation/Directories';
+import { GroupBrowser } from '@/components/navigation/GroupBrowser';
+import { countryName } from '@/lib/geo/registry';
+import { pageBreadcrumbs } from '@/lib/seo/breadcrumbs';
 import { seasonalCalendars } from '@/lib/calendars/season-studies';
 import { SeasonDirectory } from '@/components/calendars/SeasonComparison';
 import { SeasonArticles } from '@/components/calendars/CalendarLinks';
@@ -14,7 +19,6 @@ import {
   cropsWithCalendars,
   calendarsForCrop,
   calendarCoverage,
-  seasonsForCrop,
   cropCalendarPath,
 } from '@/lib/calendars/registry';
 import { PUBLISHED_CONTENT } from '@/lib/content/registry';
@@ -48,84 +52,118 @@ export default function CropCalendarsPage() {
 
       <PageIntro
         title={TITLE}
-        lead="When a crop is usually sown and harvested, by jurisdiction."
+        lead="Find planting and harvest dates for a crop, then choose a country or growing zone."
+        crumbs={pageBreadcrumbs(TITLE, PATH)}
+      />
+      <nav
+        aria-label="Calendar shortcuts"
+        className="mt-4 flex flex-wrap gap-2 text-sm font-semibold text-forest-800"
       >
-        <p>
-          Windows are transcribed from official agricultural statistics at the
-          granularity the source publishes — begin, most-active and end dates
-          per jurisdiction. Nothing here is generalised from a national average,
-          and no date was derived from a seasonal description.
-        </p>
-        <p>
-          Where a crop has distinct winter and spring forms, they are kept
-          separate: conflating them would put an autumn sowing date on a spring
-          crop.
-        </p>
-      </PageIntro>
-
-      <aside
-        className="mt-6 rounded-lg border border-olive-200 bg-olive-50/60 p-4 text-sm text-ink-700"
-        aria-label="Timing caveat"
-      >
-        {CALENDAR_CAVEAT}
-      </aside>
-
-      <Link
-        className="mt-5 inline-block rounded-lg bg-forest-800 px-5 py-3 font-semibold text-white hover:bg-forest-950"
-        href="/harvest-calendar-explorer"
-      >
-        Open Harvest Calendar Explorer →
-      </Link>
-      <SeasonArticles />
-      <SeasonDirectory />
-      <h2 className="mt-8 font-serif text-2xl font-bold text-forest-950">
-        Explore individual crop records
-      </h2>
-      <p className="mt-2 text-sm text-ink-700">
-        Select a crop to compare regions or seasons and download the complete
-        table as CSV.
-      </p>
-      <ul className="mt-3 flex flex-wrap gap-2">
-        {Array.from(
-          [...calendarStudies.keys(), ...seasonalCalendars.keys()],
-          (slug) => (
-            <li key={slug}>
+        <a
+          href="#calendar-tools"
+          className="rounded-full bg-forest-50 px-3 py-2"
+        >
+          Calendar tools ↓
+        </a>
+        <a
+          href="#season-directory"
+          className="rounded-full bg-forest-50 px-3 py-2"
+        >
+          Seasonal comparisons ↓
+        </a>
+        <Link
+          href="/harvest-calendar-explorer"
+          className="rounded-full bg-forest-50 px-3 py-2"
+        >
+          Browse by month →
+        </Link>
+      </nav>
+      <section className="mt-6">
+        <h2 className="font-serif text-xl font-bold text-forest-950">
+          All crop calendars
+        </h2>
+        <BrowseList
+          label="Find a crop calendar"
+          groupLabel="All crop groups"
+          pageSize={12}
+          placeholder="Search crops or countries"
+          entries={crops.map((slug) => {
+            const crop = PUBLISHED_CONTENT.find(
+              (c) => c.contentType === 'crop' && c.slug === slug,
+            );
+            const origins = new Set(
+              calendarsForCrop(slug).flatMap((row) => [
+                row.countryCode,
+                countryName(row.countryCode),
+              ]),
+            );
+            return {
+              name: titleOf(slug),
+              group: crop?.category,
+              keywords: [
+                slug,
+                slug === 'maize' ? 'corn' : '',
+                slug === 'groundnut' ? 'peanut' : '',
+                crop?.scientificName,
+                ...(crop?.alternativeNames ?? []),
+                ...origins,
+              ].join(' '),
+            };
+          })}
+        >
+          {crops.map((slug) => (
+            <li
+              key={slug}
+              className="rounded-lg border border-ink-100 bg-white p-4 hover:border-forest-300"
+            >
               <Link
                 prefetch={false}
-                href={cropCalendarPath(slug) + '#compare-seasons'}
-                className="inline-block rounded-full border border-olive-300 bg-olive-50 px-3 py-2 text-sm text-forest-800 hover:underline"
+                href={cropCalendarPath(slug)}
+                className="block font-serif text-lg font-bold text-forest-900 hover:underline"
               >
                 {titleOf(slug)}
               </Link>
-            </li>
-          ),
-        )}
-      </ul>
-      <h2 className="mt-8 font-serif text-2xl font-bold text-forest-950">
-        All crop calendars
-      </h2>
-      <ul className="mt-8 divide-y divide-ink-100 border-y border-ink-100">
-        {crops.map((slug) => {
-          const entries = calendarsForCrop(slug);
-          const seasons = seasonsForCrop(slug);
-          return (
-            <li key={slug} className="py-4">
-              <p className="font-medium text-ink-900">
-                <Link
-                  href={cropCalendarPath(slug)}
-                  className="text-forest-800 hover:underline"
-                >
-                  {titleOf(slug)}
-                </Link>
-              </p>
               <p className="mt-1 text-sm text-ink-600">
-                {calendarCoverage(entries)}
-                {seasons.length > 0 && <> · {seasons.join(', ')}</>}
+                {calendarCoverage(calendarsForCrop(slug))}
               </p>
+              {(calendarStudies.has(slug) || seasonalCalendars.has(slug)) && (
+                <Link
+                  prefetch={false}
+                  className="mt-2 inline-block text-sm text-forest-800 underline underline-offset-4"
+                  href={cropCalendarPath(slug) + '#compare-seasons'}
+                  aria-label={
+                    'Compare dates and download ' + titleOf(slug) + ' records'
+                  }
+                >
+                  Dates &amp; CSV →
+                </Link>
+              )}
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </BrowseList>
+      </section>
+      <aside
+        aria-label="Timing caveat"
+        className="mt-5 max-w-3xl text-sm leading-6 text-ink-600"
+      >
+        {CALENDAR_CAVEAT} Winter and spring forms are listed separately where
+        the source distinguishes them.
+      </aside>
+      <h2 className="mb-4 mt-10 font-serif text-2xl font-bold text-forest-950">
+        Calendar tools
+      </h2>
+      <CalendarTools />
+      <div className="mt-10">
+        <GroupBrowser
+          label="Search seasonal comparisons"
+          placeholder="Crop, country or topic"
+          all="All seasonal studies"
+          limit={6}
+        >
+          <SeasonDirectory />
+        </GroupBrowser>
+      </div>
+      <SeasonArticles />
     </Container>
   );
 }

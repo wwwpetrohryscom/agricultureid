@@ -46,6 +46,7 @@ const heading = 'font-serif text-2xl font-bold leading-tight text-forest-950';
 export function SeasonDirectory() {
   return (
     <section
+      data-browse-group="Seasons"
       id="season-directory"
       aria-labelledby="crop-season-title"
       className="mt-8 scroll-mt-24"
@@ -57,42 +58,15 @@ export function SeasonDirectory() {
         Compare the original local records within and across countries. Each
         study includes a timeline and a CSV download.
       </p>
-      <p className="mt-3 flex flex-wrap items-center gap-4">
-        <SiteLink
-          className="inline-block rounded-lg bg-forest-800 px-4 py-3 font-semibold text-white hover:bg-forest-950"
-          href="/crop-season-comparison-explorer"
-        >
-          Open Crop Season Comparison Explorer →
-        </SiteLink>
-        <SiteLink className={link} href={concentrationPath}>
-          Global Crop Supply Concentration Explorer
-        </SiteLink>
-        <SiteLink className={link} href={diversificationPath}>
-          Global Crop Supply Diversification Explorer
-        </SiteLink>
-        <SiteLink className={link} href={resiliencePath}>
-          Global Crop Supply Resilience Explorer
-        </SiteLink>
-        <SiteLink className={link} href={gapPath}>
-          Global Crop Supply Gap Explorer
-        </SiteLink>
-        {' · '}
-        <SiteLink className={link} href="/global-crop-supply-calendar">
-          Global Crop Supply Calendar
-        </SiteLink>
-        <SiteLink className={link} href="/global-harvest-availability-explorer">
-          Global Harvest Availability Explorer
-        </SiteLink>
-        <SiteLink className={link} href="/global-crop-seasonality-matrix">
-          Global Crop Seasonality Matrix
-        </SiteLink>
-        <SiteLink className={link} href="/harvest-calendar-explorer">
-          Find crops by country and month
-        </SiteLink>
-      </p>
       <ul className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
         {seasonStudies.map((s) => (
-          <li key={s.slug} className="rounded-card border border-ink-200 p-4">
+          <li
+            key={s.slug}
+            data-keywords={Array.from(
+              new Set(studyRows(s).flatMap((r) => [r.crop, r.country, r.code])),
+            ).join(' ')}
+            className="rounded-card border border-ink-200 p-4"
+          >
             <SiteLink className={link} href={seasonPath(s)}>
               {s.title}
             </SiteLink>
