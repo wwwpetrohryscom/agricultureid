@@ -1,4 +1,9 @@
 import {
+  diversificationTitle,
+  diversificationPath,
+  diversificationDescription,
+} from '@/lib/calendars/diversification';
+import {
   resilienceTitle,
   resiliencePath,
   resilienceDescription,
@@ -903,6 +908,23 @@ export function buildSearchDocuments(): SearchDoc[] {
       'harvest recovery',
     ],
     summary: resilienceDescription,
+    category: 'Crop calendar',
+    facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
+  });
+  docs.push({
+    id: 'global-crop-supply-diversification-explorer',
+    type: 'crop-calendar',
+    route: diversificationPath,
+    title: diversificationTitle,
+    names: [
+      'crop supply diversification',
+      'harvest diversification explorer',
+      'two country losses',
+      'minimum harvest countries',
+      'diversify harvest origins',
+      'country combinations',
+    ],
+    summary: diversificationDescription,
     category: 'Crop calendar',
     facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
   });

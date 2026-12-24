@@ -1,3 +1,4 @@
+import { diversificationTopics } from './diversification-topics';
 import { resilienceTopics } from './resilience-topics';
 import { gapTopics } from './gap-topics';
 import { supplyTopics } from './supply-topics';
@@ -17,6 +18,7 @@ export const researchGroups = [
   ...supplyTopics,
   ...gapTopics,
   ...resilienceTopics,
+  ...diversificationTopics,
   {
     paths: [
       '/countries/australia/regions',

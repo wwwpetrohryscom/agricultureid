@@ -158,3 +158,63 @@ export function zoneReview(id: string) {
         : 'The lookup by place returned no complete paired period for this crop and known season. Dates remain open.',
   };
 }
+
+// Compare both date sets across the entire directory for each crop.
+// A unique calendar match still cannot establish a geographic identity.
+const countryNotes = {
+  CM: {
+    country: 'CMR',
+    publication: 'MINADER · five agroecological zones, p. 2',
+    note: 'The national map identifies five zones. The three disputed activity labels rotate among directory entries 003, 004 and 005.',
+  },
+  RW: {
+    country: 'RWA',
+    publication: 'Rwanda Irrigation Master Plan, p. 44',
+    note: 'The national plan distinguishes the Kivu, Birunga, Congo-Nile and plateau areas. In these four cases, the activity name is closest to the preceding directory entry.',
+  },
+  ZM: {
+    country: 'ZMB',
+    publication: 'Zambia Statistics Agency · map 2.3, p. 28',
+    note: 'The national map separates I, IIa, IIb and III. Their order in the FAO activity export differs from the directory.',
+  },
+};
+const nationalSources = {
+  CM: 'https://www.minader.cm/wp-content/uploads/2021/12/Plaquette-CICC.pdf#page=2',
+  RW: 'https://www.minagri.gov.rw/fileadmin/user_upload/Minagri/Publications/Policies_and_strategies/Rwanda_Irrigation_Master_Plan.pdf#page=44',
+  ZM: 'https://www.zamstats.gov.zm/wp-content/uploads/2023/12/Compedium-of-Environment-Statistics-FDES-2013.pdf#page=28',
+};
+const zoneMatches = {
+  CM003: { total: 23, byNumber: 20, byLabel: 7, unique: 13 },
+  CM004: { total: 21, byNumber: 20, byLabel: 9, unique: 11 },
+  CM005: { total: 18, byNumber: 17, byLabel: 7, unique: 8 },
+  ZM001: { total: 46, byNumber: 39, byLabel: 16, unique: 15 },
+  ZM002: { total: 51, byNumber: 45, byLabel: 15, unique: 15 },
+  ZM003: { total: 33, byNumber: 29, byLabel: 15, unique: 11 },
+  ZM004: { total: 50, byNumber: 45, byLabel: 24, unique: 21 },
+  RW003: { total: 7, byNumber: 1, byLabel: 0, unique: 1 },
+  RW004: { total: 9, byNumber: 7, byLabel: 0, unique: 7 },
+  RW005: { total: 10, byNumber: 9, byLabel: 0, unique: 9 },
+  RW006: { total: 10, byNumber: 9, byLabel: 0, unique: 9 },
+};
+export const zoneComparisons = Object.entries(zoneMatches).map(
+  ([id, counts]) => {
+    const l = locations[id as keyof typeof zoneMatches],
+      country = l.code as keyof typeof countryNotes;
+    const info = countryNotes[country];
+    return {
+      ...counts,
+      ...l,
+      ...info,
+      activity: info.country + l.number,
+      reference: nationalSources[country],
+      directory:
+        'https://api-cropcalendar.apps.fao.org/api/v1/countries/' +
+        country +
+        '/aez?language=en',
+      sessions:
+        'https://api-cropcalendar.apps.fao.org/api/v1/cropCalendar?countries=' +
+        country +
+        '&language=en',
+    };
+  },
+);

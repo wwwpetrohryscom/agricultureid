@@ -1,3 +1,9 @@
+import { diversificationStudies } from '@/lib/calendars/diversification-studies';
+import {
+  diversificationPath,
+  diversificationHash,
+  diversify,
+} from '@/lib/calendars/diversification';
 import { resilienceStudies } from '@/lib/calendars/resilience-studies';
 import {
   resiliencePath,
@@ -51,6 +57,9 @@ export function SeasonDirectory() {
           href="/crop-season-comparison-explorer"
         >
           Open Crop Season Comparison Explorer →
+        </SiteLink>
+        <SiteLink className={link} href={diversificationPath}>
+          Global Crop Supply Diversification Explorer
         </SiteLink>
         <SiteLink className={link} href={resiliencePath}>
           Global Crop Supply Resilience Explorer
@@ -116,6 +125,11 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
   };
   const test = isScenario ? resilience(rows, scenario) : undefined;
   const resilienceUrl = resiliencePath + resilienceHash(scenario);
+  const selectionD = { crop, origins: codes, annual: false, target: 300 };
+  const group = diversificationStudies.some((s) => s.slug === study.slug)
+    ? diversify(rows, selectionD)
+    : undefined;
+  const diversUrl = diversificationPath + diversificationHash(selectionD);
   const journal = '/journal/data/' + study.journal;
   const annual = study.pairs.some(([a, b]) =>
     ['sow', 'harvest'].some((k) => {
@@ -159,6 +173,56 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
         </h2>
         <p className="mt-2 text-lg leading-8 text-ink-700">{study.answer}</p>
       </header>
+      {group && group.exact && (
+        <section
+          aria-label="Country combinations"
+          className="mt-6 space-y-4 rounded-card bg-olive-50 p-4"
+        >
+          <h2 className={heading}>
+            Which harvest dates survive two exclusions?
+          </h2>
+          <p>
+            The four countries cover <strong>{group.covered} days</strong>. A
+            minimum of {group.exact.keep.length} can keep them all. One such
+            group is {group.names(group.exact.keep)}.
+          </p>
+          <p>
+            <strong>{group.stable.length} days</strong> have at least three
+            countries in harvest and survive every two-country loss. These dates
+            are {dateRanges(group.stable).join(', ')}.
+          </p>
+          <ul className="grid gap-3 text-sm sm:grid-cols-2">
+            {group.pairs.map((g) => (
+              <li key={g.bits} className="space-y-1 rounded-lg bg-white p-3">
+                <b>
+                  {group.names(g.keep)} · {g.count} days left
+                </b>
+                <p>
+                  Lost dates ·{' '}
+                  {dateRanges(group.lostDays(g.bits)).join(', ') || 'None'}
+                </p>
+                <SiteLink
+                  className={link}
+                  href={
+                    diversificationPath +
+                    diversificationHash({ ...selectionD, drop: g.drop })
+                  }
+                >
+                  Test without {group.names(g.drop)} →
+                </SiteLink>
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm">
+            Each country counts once per day across its local zones. Full-year
+            records are excluded. Both endpoints count. The six remaining pairs
+            can cover different dates even when the totals match.
+          </p>
+          <SiteLink className={link} href={diversUrl}>
+            Set a harvest target and compare all combinations →
+          </SiteLink>
+        </section>
+      )}
       {test && test.selected && (
         <section className="mt-5 space-y-3 rounded-card bg-olive-50 p-4">
           <h2 className={heading}>What if {test.removed.name} drops out?</h2>
@@ -388,6 +452,11 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
         </ul>
       </nav>
       <p className="mt-5 flex flex-wrap gap-4">
+        {!group && (
+          <SiteLink href={diversUrl} className={link}>
+            Compare smaller groups and two-country losses →
+          </SiteLink>
+        )}
         {!isScenario && (
           <SiteLink href={resilienceUrl} className={link}>
             Which harvest dates depend on one country? →

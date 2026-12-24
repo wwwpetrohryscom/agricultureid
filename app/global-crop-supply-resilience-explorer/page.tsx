@@ -120,6 +120,13 @@ export default function GlobalResiliencePage() {
               Combine harvest seasons
             </SiteLink>
             {' · '}
+            <SiteLink
+              href="/global-crop-supply-diversification-explorer"
+              className={link}
+            >
+              Test a two-country loss
+            </SiteLink>
+            {' · '}{' '}
             <SiteLink href="/crop-calendars" className={link}>
               All calendars
             </SiteLink>

@@ -62,3 +62,25 @@ The following counts compare the union of sowing dates and the union of harvest 
 | RWA006        | 005               |       10 |                 9 |            0 |
 
 Of 278 zone and crop combinations, 241 match on code, 93 match by name and all 93 also match by code. The disputed mappings need an authoritative crosswalk before changing geographic labels. Review the [pinned comparisons](../data/calendars/zone-review.ts) when updating the source.
+
+## Comparing the 11 disputed codes against every national directory entry
+
+On 24 December 2026, the full FAO crop activity export still matched the pinned file. We rechecked English, French, Portuguese and Spanish zone lists, and the English and French session labels for Cameroon, Rwanda and Zambia. For exact date tests we used the English sessions because crop coverage differs between languages.
+
+For each activity code and crop ID in the preceding table, compare every directory zone in the same country. Merge inclusive dates within sowing and within harvesting separately. Require both nonempty sets to match exactly for that crop. This tests 1,246 combinations across 55 possible zone mappings. The same number has the most matches for each of the 11 codes. Of 278 crops within codes, 120 match only that number, 121 also match other zones, and 37 have no complete match. No comparison matches only the similar name. RWA003 has just one full match out of seven crops.
+
+The national checks cover [Cameroon’s map of five zones](https://www.minader.cm/wp-content/uploads/2021/12/Plaquette-CICC.pdf#page=2), [Rwanda’s irrigation plan](https://www.minagri.gov.rw/fileadmin/user_upload/Minagri/Publications/Policies_and_strategies/Rwanda_Irrigation_Master_Plan.pdf#page=44) and [Zambia’s map 2.3](https://www.zamstats.gov.zm/wp-content/uploads/2023/12/Compedium-of-Environment-Statistics-FDES-2013.pdf#page=28). They help distinguish the named places. They do not give a conversion between the activity CSV and the FAO directory. The 331 local records bearing the 11 codes retain their original labels. Keep the 21 open operations unresolved and do not infer missing dates from a nearby name.
+
+| Activity code | Only the same number matches | Other numbers also match | No full match |
+| ------------- | ---------------------------: | -----------------------: | ------------: |
+| CMR003        |                           13 |                        7 |             3 |
+| CMR004        |                           11 |                        9 |             1 |
+| CMR005        |                            8 |                        9 |             1 |
+| ZMB001        |                           15 |                       24 |             7 |
+| ZMB002        |                           15 |                       30 |             6 |
+| ZMB003        |                           11 |                       18 |             4 |
+| ZMB004        |                           21 |                       24 |             5 |
+| RWA003        |                            1 |                        0 |             6 |
+| RWA004        |                            7 |                        0 |             2 |
+| RWA005        |                            9 |                        0 |             1 |
+| RWA006        |                            9 |                        0 |             1 |

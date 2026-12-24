@@ -1,4 +1,4 @@
-import { zoneReview } from '@/data/calendars/zone-review';
+import { zoneComparisons, zoneReview } from '@/data/calendars/zone-review';
 import { nationalEvidence } from '@/data/calendars/national-review';
 import {
   sessionEvidence,
@@ -208,6 +208,13 @@ export default async function CropCalendarPage({ params }: Params) {
         >
           Which {c.title.toLowerCase()} dates depend on one country? →
         </Link>
+        <Link
+          href={'/global-crop-supply-diversification-explorer#crop=' + crop}
+          className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
+        >
+          Which {c.title.toLowerCase()} dates survive the loss of two countries?
+          →
+        </Link>
       </header>
 
       {conceptNames.length > 0 && (
@@ -299,6 +306,7 @@ export default async function CropCalendarPage({ params }: Params) {
               </a>
             )}
           </div>
+          <ZoneIdentity places={rows.map((e) => e.jurisdictionName)} />
           <div className="mt-3 overflow-x-auto">
             <table className="w-full table-fixed border-collapse text-sm">
               <caption className="sr-only">
@@ -478,5 +486,55 @@ function SeasonReview({ id }: { id: string }) {
         </details>
       )}
     </>
+  );
+}
+
+function ZoneIdentity({ places }: { places: string[] }) {
+  const list = zoneComparisons.filter((z) =>
+    places.some((p) => p.endsWith('(' + z.activity + ')')),
+  );
+  const first = list[0];
+  if (!first) return null;
+  const link = 'font-medium text-forest-800 underline underline-offset-4';
+  return (
+    <details className="mt-3 space-y-3 rounded-lg bg-olive-50 p-3 text-sm leading-6 text-ink-700">
+      <summary className="cursor-pointer font-semibold text-forest-950">
+        Geographic check · {list.map((r) => r.activity).join(', ')} · FAO labels
+        differ
+      </summary>
+      <p>
+        {first.note} The national source gives geographic context. It does not
+        link the two FAO numbering schemes. We retain the original activity
+        labels and dates. Confirm the location before using a zone locally.
+      </p>
+      <ul className="space-y-3">
+        {list.map((r) => (
+          <li key={r.activity} data-aez={r.activity}>
+            <b>
+              {r.activity} · {r.source}
+            </b>
+            . Directory {r.number} is {r.api}. The closest name is {r.name} (
+            {r.lookup}). Across {r.total} crops, both sowing and harvest dates
+            agree for {r.byNumber} by number and {r.byLabel} by name. Only{' '}
+            {r.unique} match this number alone across the country.
+          </li>
+        ))}
+      </ul>
+      <p>
+        Checked 24 December 2026. A match requires the same set of days for each
+        activity across all seasons of the same crop.
+      </p>
+      <p className="flex flex-wrap gap-3">
+        <a className={link} href={first.reference}>
+          {first.publication}
+        </a>
+        <a className={link} href={first.directory}>
+          FAO directory
+        </a>
+        <a className={link} href={first.sessions}>
+          FAO country seasons
+        </a>
+      </p>
+    </details>
   );
 }

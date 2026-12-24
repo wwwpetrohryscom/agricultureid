@@ -1,3 +1,4 @@
+import { diversificationPath } from '@/lib/calendars/diversification';
 import { resiliencePath } from '@/lib/calendars/resilience';
 import { gapPath } from '@/lib/calendars/gap';
 import { supplyPath } from '@/lib/calendars/supply';
@@ -384,6 +385,30 @@ export function registryNavModel(): Map<string, Set<string>> {
   add(supplyPath, resiliencePath);
   add(resiliencePath, gapPath);
   add(gapPath, resiliencePath);
+  for (const p of [
+    '/',
+    CALENDARS_HUB_PATH,
+    explorerPath,
+    seasonExplorerPath,
+    matrixPath,
+    availabilityPath,
+    '/compare',
+  ])
+    add(p, diversificationPath);
+  for (const p of [
+    explorerPath,
+    seasonExplorerPath,
+    matrixPath,
+    availabilityPath,
+    CALENDARS_HUB_PATH,
+  ])
+    add(diversificationPath, p);
+  add(diversificationPath, supplyPath);
+  add(supplyPath, diversificationPath);
+  add(diversificationPath, gapPath);
+  add(gapPath, diversificationPath);
+  add(diversificationPath, resiliencePath);
+  add(resiliencePath, diversificationPath);
   add('/', explorerPath);
   add(CALENDARS_HUB_PATH, explorerPath);
   add(explorerPath, CALENDARS_HUB_PATH);
@@ -397,6 +422,7 @@ export function registryNavModel(): Map<string, Set<string>> {
     add(cropCalendarPath(cropSlug), supplyPath);
     add(cropCalendarPath(cropSlug), gapPath);
     add(cropCalendarPath(cropSlug), resiliencePath);
+    add(cropCalendarPath(cropSlug), diversificationPath);
     if (calendarsForCrop(cropSlug).length > 1)
       add(cropCalendarPath(cropSlug), seasonExplorerPath);
     add(cropCalendarPath(cropSlug), CALENDARS_HUB_PATH);

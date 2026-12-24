@@ -113,6 +113,13 @@ export default function GlobalGapPage() {
             </SiteLink>{' '}
             ·{' '}
             <SiteLink
+              href="/global-crop-supply-diversification-explorer"
+              className={link}
+            >
+              Compare country combinations
+            </SiteLink>
+            {' · '}
+            <SiteLink
               href="/global-crop-supply-resilience-explorer"
               className={link}
             >
