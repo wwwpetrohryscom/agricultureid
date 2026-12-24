@@ -12,7 +12,7 @@ import type { CropCalendarEntry } from '@/types/calendar';
 
 export { CROP_CALENDARS };
 
-export const CALENDAR_PAGE_UPDATED = '2026-12-23';
+export const CALENDAR_PAGE_UPDATED = '2026-12-24';
 export const CALENDARS_HUB_PATH = '/crop-calendars';
 
 export function cropCalendarPath(cropSlug: string): string {

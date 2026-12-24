@@ -1,3 +1,4 @@
+import { nationalEvidence } from '@/data/calendars/national-review';
 import {
   sessionEvidence,
   sessionReviews,
@@ -192,7 +193,13 @@ export default async function CropCalendarPage({ params }: Params) {
           href={'/global-crop-supply-calendar#crop=' + crop}
           className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
         >
-          Find gaps between {c.title.toLowerCase()} harvests across origins →
+          Combine {c.title.toLowerCase()} harvests across origins →
+        </Link>
+        <Link
+          href={'/global-crop-supply-gap-explorer#crop=' + crop}
+          className="mt-3 block text-sm font-semibold text-forest-800 underline underline-offset-4"
+        >
+          Which countries fill gaps in the {c.title.toLowerCase()} calendar?
         </Link>
       </header>
 
@@ -406,13 +413,30 @@ function SeasonReview({ id }: { id: string }) {
     no_period: 'period unavailable',
     outside: 'dates disagree with activity table',
   }[status];
+  const check = nationalEvidence(id);
   return (
-    <a
-      className="mt-1 block text-xs font-normal text-forest-800 underline underline-offset-2"
-      href={href}
-    >
-      FAO season review · {operation} {reason} · zone {zone} · 23 Dec 2026
-      {allCrops && <> · Country file, crop {crop}</>}
-    </a>
+    <>
+      <a
+        className="mt-1 block text-xs font-normal text-forest-800 underline underline-offset-2"
+        href={href}
+      >
+        FAO season review · {operation} {reason} · zone {zone} · 23 Dec 2026
+        {allCrops && <> · Country file, crop {crop}</>}
+      </a>
+      {check && (
+        <details className="mt-2 text-xs font-normal leading-5 text-ink-700">
+          <summary className="cursor-pointer font-semibold text-forest-900">
+            National source check · 24 Dec 2026
+          </summary>
+          <p className="mt-1">{check.note}</p>
+          <a
+            className="text-forest-800 underline underline-offset-2"
+            href={check.href}
+          >
+            {check.label}
+          </a>
+        </details>
+      )}
+    </>
   );
 }

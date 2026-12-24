@@ -1,3 +1,5 @@
+import { gapStudies } from '@/lib/calendars/gap-studies';
+import { gapPath, gapHash, compareGaps } from '@/lib/calendars/gap';
 import { Container } from '@/components/ui/Container';
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs';
 import { ResearchLinks } from '@/components/navigation/ResearchLinks';
@@ -43,6 +45,10 @@ export function SeasonDirectory() {
         >
           Open Crop Season Comparison Explorer →
         </SiteLink>
+        <SiteLink className={link} href={gapPath}>
+          Global Crop Supply Gap Explorer
+        </SiteLink>
+        {' · '}
         <SiteLink className={link} href="/global-crop-supply-calendar">
           Global Crop Supply Calendar
         </SiteLink>
@@ -77,6 +83,19 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
   const path = seasonPath(study);
   const source = requireSource('fao-crop-calendar');
   const rows = studyRows(study);
+  const crop = rows[0]!.crop;
+  const codes = Array.from(
+    new Set(rows.filter((r) => r.crop === crop).map((r) => r.code)),
+  );
+  const isGap = gapStudies.some((s) => s.slug === study.slug);
+  const selection = {
+    crop,
+    origins: isGap ? codes.slice(0, 2) : codes,
+    candidate: isGap ? codes[2] : undefined,
+    annual: false,
+  };
+  const coverage = isGap ? compareGaps(rows, selection) : undefined;
+  const gapUrl = gapPath + gapHash(selection);
   const journal = '/journal/data/' + study.journal;
   const annual = study.pairs.some(([a, b]) =>
     ['sow', 'harvest'].some((k) => {
@@ -120,6 +139,32 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
         </h2>
         <p className="mt-2 text-lg leading-8 text-ink-700">{study.answer}</p>
       </header>
+      {coverage && coverage.selected && (
+        <section className="mt-5 space-y-2 rounded-card bg-olive-50 p-4">
+          <h2 className={heading}>
+            What changes with {coverage.selected.name}?
+          </h2>
+          <p>
+            {coverage.countries.map((c) => c.name).join(' and ')} cover{' '}
+            {coverage.covered} days. Adding {coverage.selected.name} takes the
+            total to <strong>{coverage.total} of 365 days</strong>.
+          </p>
+          <p>
+            <strong>New coverage</strong> · {coverage.added.join(', ')}
+          </p>
+          <p>
+            <strong>Still open</strong> ·{' '}
+            {coverage.remaining.join(', ') || 'No gaps'}
+          </p>
+          <p className="text-sm">
+            Whole-year records excluded. All dates count once across the
+            selected zones.
+          </p>
+          <SiteLink className={link} href={gapUrl}>
+            Try another country in the gap explorer →
+          </SiteLink>
+        </section>
+      )}
       <section className="mt-7" aria-labelledby="dates-title">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className={heading} id="dates-title">
@@ -267,6 +312,11 @@ export function SeasonComparison({ study }: { study: SeasonStudy }) {
         </ul>
       </nav>
       <p className="mt-5 flex flex-wrap gap-4">
+        {!isGap && (
+          <SiteLink href={gapUrl} className={link}>
+            Find more origins to fill harvest gaps →
+          </SiteLink>
+        )}
         <SiteLink
           href={'/crop-season-comparison-explorer#crop=' + rows[0]!.crop}
           className={link}

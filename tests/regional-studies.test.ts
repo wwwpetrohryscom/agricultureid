@@ -72,6 +72,7 @@ describe('Regional agricultural potential', () => {
             // Journal is published separately and has its own sitemap.
             if (l.href.startsWith('/journal/')) {
               expect([
+                '/journal/data/fresh-vegetables-two-origin-harvest-calendar',
                 '/journal/crops/wheat-in-the-official-record',
                 '/journal/data/agricultural-land-area-share-and-population',
                 '/journal/data/orange-and-sugarcane-scale-versus-yield',

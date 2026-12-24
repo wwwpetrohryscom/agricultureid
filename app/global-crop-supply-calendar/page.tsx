@@ -106,6 +106,10 @@ export default function GlobalSupplyPage() {
               Compare two seasons
             </SiteLink>{' '}
             ·{' '}
+            <SiteLink href="/global-crop-supply-gap-explorer" className={link}>
+              Find another origin to fill gaps
+            </SiteLink>
+            {' · '}
             <SiteLink href="/crop-calendars" className={link}>
               All calendars
             </SiteLink>

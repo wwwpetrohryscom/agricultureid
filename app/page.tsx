@@ -326,6 +326,12 @@ export default function HomePage() {
               Global Crop Supply Calendar
             </Link>
             <Link
+              href="/global-crop-supply-gap-explorer"
+              className="hover:underline"
+            >
+              Global Crop Supply Gap Explorer
+            </Link>
+            <Link
               href="/global-harvest-availability-explorer"
               className="hover:underline"
             >

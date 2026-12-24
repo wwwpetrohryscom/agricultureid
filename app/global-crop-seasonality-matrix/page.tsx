@@ -75,6 +75,10 @@ export default function GlobalMatrixPage() {
         </SiteLink>
       </p>
       <p className="mt-4">
+        <SiteLink href="/global-crop-supply-gap-explorer" className={link}>
+          Find origins that fill gaps
+        </SiteLink>
+        {' · '}
         <SiteLink href="/global-crop-supply-calendar" className={link}>
           Compare harvest coverage and gaps across origins →
         </SiteLink>

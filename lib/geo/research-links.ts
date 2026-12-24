@@ -1,3 +1,4 @@
+import { gapTopics } from './gap-topics';
 import { supplyTopics } from './supply-topics';
 import { availabilityTopics } from './availability-topics';
 import { matrixTopics } from './matrix-topics';
@@ -13,6 +14,7 @@ export const researchGroups = [
   ...matrixTopics,
   ...availabilityTopics,
   ...supplyTopics,
+  ...gapTopics,
   {
     paths: [
       '/countries/australia/regions',

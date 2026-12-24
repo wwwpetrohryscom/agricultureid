@@ -1,3 +1,4 @@
+import { gapTitle, gapPath, gapDescription } from '@/lib/calendars/gap';
 import {
   supplyPath,
   supplyTitle,
@@ -864,6 +865,22 @@ export function buildSearchDocuments(): SearchDoc[] {
       'harvest by origin',
     ],
     summary: supplyDescription,
+    category: 'Crop calendar',
+    facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
+  });
+  docs.push({
+    id: 'global-crop-gap-gap-explorer',
+    type: 'crop-calendar',
+    route: gapPath,
+    title: gapTitle,
+    names: [
+      'crop supply gaps',
+      'harvest gap explorer',
+      'seasonal coverage',
+      'additional harvest days',
+      'find alternative origins',
+    ],
+    summary: gapDescription,
     category: 'Crop calendar',
     facets: { entityType: ['crop-calendar'], category: ['Crop calendar'] },
   });

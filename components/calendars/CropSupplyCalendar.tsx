@@ -9,6 +9,7 @@ import {
   supplyPath,
   type SupplyQuery,
 } from '@/lib/calendars/supply';
+import { download } from './download';
 import { seasonsCsv } from '@/lib/calendars/timeline';
 import { SiteLink } from '@/components/navigation/SiteLink';
 import { useCropRecords, type Choice } from './useCropRecords';
@@ -29,16 +30,6 @@ const examples = [
     query: { crop: 'rice', origins: ['EGY', 'PAK'], annual: false },
   },
 ];
-function download(name: string, text: string) {
-  const href = URL.createObjectURL(
-    new Blob(['\uFEFF', text], { type: 'text/csv;charset=utf-8' }),
-  );
-  const a = document.createElement('a');
-  a.href = href;
-  a.download = name + '.csv';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(href), 1000);
-}
 export function CropSupplyCalendar({ choices }: { choices: Choice[] }) {
   const [query, setQuery] = useState<SupplyQuery>(initialSupply);
   const [ready, setReady] = useState(false);

@@ -1,3 +1,4 @@
+import { gapStudies, gapArticles } from './gap-studies';
 import { supplyStudies, supplyArticles } from './supply-studies';
 import {
   availabilityStudies,
@@ -21,7 +22,7 @@ import {
 } from './international';
 // These editorial comparisons pin source record IDs. Dates, CSV rows and
 // overlap counts are resolved from the same FAO records as the calendars.
-export const seasonReviewed = '2026-12-23';
+export const seasonReviewed = '2026-12-24';
 export type SeasonStudy = {
   slug: string;
   title: string;
@@ -33,6 +34,7 @@ export type SeasonStudy = {
   pairs: [number, number][];
 };
 export const seasonStudies: SeasonStudy[] = [
+  ...gapStudies,
   ...supplyStudies,
   ...availabilityStudies,
   ...matrixStudies,
@@ -274,6 +276,7 @@ export const seasonStudies: SeasonStudy[] = [
 ];
 export const seasonPath = (s: SeasonStudy) => '/compare/seasons/' + s.slug;
 export const seasonArticles = new Map<string, string>([
+  ...gapArticles,
   ...supplyArticles,
   ...availabilityArticles,
   ...matrixArticles,
