@@ -30,6 +30,9 @@ const colors = {
   Lost: '#c4552a',
   Open: '#e4e6df',
 };
+function dayCount(n: number) {
+  return n + (n === 1 ? ' day' : ' days');
+}
 function intervals(values: number[]) {
   return dateRanges(values).join(', ') || 'None';
 }
@@ -256,19 +259,45 @@ export function SupplyDiversificationExplorer({
                   ))}
                 </select>
               </label>
-              <label className={label}>
-                Harvest target · {query.target} days
-                <input
-                  type="range"
-                  min="1"
-                  max="365"
-                  value={query.target}
-                  className="block h-10 w-full accent-forest-800"
-                  onChange={(e) =>
-                    choose({ ...state, target: e.target.valueAsNumber })
-                  }
-                />
-              </label>
+              <div className={label}>
+                <label htmlFor="harvest-target">
+                  Harvest target · {dayCount(query.target)}
+                </label>
+                <div className="flex items-center gap-2">
+                  <button
+                    className={button}
+                    aria-label="Decrease target by one day"
+                    disabled={query.target === 1}
+                    onClick={() =>
+                      choose({ ...state, target: query.target - 1 })
+                    }
+                  >
+                    −
+                  </button>
+                  <input
+                    id="harvest-target"
+                    aria-valuetext={dayCount(query.target)}
+                    type="range"
+                    min="1"
+                    max="365"
+                    value={query.target}
+                    className="block h-10 w-full min-w-0 accent-forest-800"
+                    onChange={(e) =>
+                      choose({ ...state, target: e.target.valueAsNumber })
+                    }
+                  />
+                  <button
+                    className={button}
+                    aria-label="Increase target by one day"
+                    disabled={query.target === 365}
+                    onClick={() =>
+                      choose({ ...state, target: query.target + 1 })
+                    }
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
             </div>
             <div
               role="status"
@@ -394,27 +423,30 @@ export function SupplyDiversificationExplorer({
             </dl>
             <section className="space-y-2 rounded-xl bg-olive-50 p-4 text-sm leading-6">
               <h3 className="font-serif text-xl font-bold text-forest-950">
-                How few countries can reach {query.target} days?
+                How few countries can reach {dayCount(query.target)}?
               </h3>
               {result.sufficient ? (
                 <p>
                   <b>
                     {result.sufficient.keep.length} of {codes.length}
                   </b>{' '}
-                  · {result.names(result.sufficient.keep)} covers{' '}
-                  {result.sufficient.count} days.
+                  · {result.names(result.sufficient.keep)} ·{' '}
+                  {dayCount(result.sufficient.count)}.
                 </p>
               ) : (
                 <p>
-                  This group falls {query.target - result.covered} days short.
-                  Try adding a country or lowering the target.
+                  This group falls {dayCount(query.target - result.covered)}{' '}
+                  short. Try adding a country or lowering the target.
                 </p>
               )}
               {result.exact && (
                 <p>
-                  To keep all {result.covered} original dates, the minimum is{' '}
-                  <b>{result.exact.keep.length}</b>. One option is{' '}
-                  {result.names(result.exact.keep)}.
+                  To keep{' '}
+                  {result.covered === 1
+                    ? 'the original date'
+                    : 'all ' + result.covered + ' original dates'}
+                  , the minimum is <b>{result.exact.keep.length}</b>. One option
+                  is {result.names(result.exact.keep).replace(/\.$/, '')}.
                 </p>
               )}
               <p>
@@ -424,12 +456,14 @@ export function SupplyDiversificationExplorer({
               </p>
               <details>
                 <summary className="cursor-pointer font-semibold text-forest-900">
-                  Compare all {result.groups.length} combinations
+                  {result.groups.length === 1
+                    ? 'View the only combination'
+                    : 'Compare all ' + result.groups.length + ' combinations'}
                 </summary>
                 <ol className="mt-3 divide-y divide-ink-200">
                   {result.groups.map((g) => (
                     <li key={g.bits} className="py-2">
-                      <b>{result.names(g.keep)}</b> · {g.count} days{' '}
+                      <b>{result.names(g.keep)}</b> · {dayCount(g.count)}{' '}
                       {g.count >= query.target ? ' · Meets target' : ''}
                       <div className="text-xs">
                         Lost dates · {intervals(result.lostDays(g.bits))}
@@ -487,8 +521,9 @@ export function SupplyDiversificationExplorer({
             )}
             <details className="rounded-lg border border-ink-200 p-3 text-sm">
               <summary className="cursor-pointer font-semibold text-forest-900">
-                Check {result.records.length} local records · {result.excluded}{' '}
-                full-year excluded · {result.missing} missing
+                Check {result.records.length} local{' '}
+                {result.records.length === 1 ? 'record' : 'records'} ·{' '}
+                {result.excluded} full-year excluded · {result.missing} missing
               </summary>
               <ul className="mt-3 divide-y divide-ink-200">
                 {result.records.map((r) => (

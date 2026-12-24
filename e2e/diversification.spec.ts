@@ -18,6 +18,15 @@ test('compares all cucumber groups, changes target, retains the pair and exports
   const s = await readFile(await (await csv).path(), 'utf8');
   expect(s.trim().split('\n')).toHaveLength(16);
   expect(s).toContain('MAR TCD,PAK TUN,334,31,yes,May 1 – May 31');
+  await box.getByRole('button', { name: 'Increase target by one day' }).click();
+  await expect(box.getByRole('slider')).toHaveValue('301');
+  await box.getByRole('slider').press('Home');
+  await expect(
+    box.getByRole('button', { name: 'Decrease target by one day' }),
+  ).toBeDisabled();
+  await expect(
+    box.getByText('How few countries can reach 1 day?'),
+  ).toBeVisible();
   await box.getByRole('slider').press('End');
   await expect(
     box.getByText('How few countries can reach 365 days?'),
