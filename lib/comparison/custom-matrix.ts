@@ -8,6 +8,7 @@
  *
  * Server-only: imports the content layer.
  */
+import { cardSearch } from '@/lib/content/card-facts';
 import { contentPath, getContentByType } from '@/lib/content/registry';
 import { countryName, getProfileByCode } from '@/lib/geo/registry';
 import { countryPath } from '@/lib/geo/paths';
@@ -29,6 +30,12 @@ function entityMatrix(type: EntityMatrix['type']): EntityMatrix {
   for (const item of getContentByType(type as ContentType)) {
     entities[item.slug] = {
       title: item.title,
+      keywords: [
+        ...(item.alternativeNames ?? []),
+        item.scientificName,
+        cardSearch(item).keywords,
+        item.slug === 'maize' ? 'corn' : '',
+      ].join(' '),
       route: contentPath(item.contentType, item.slug),
       cells: dims.map((d) => d.resolve(item)),
     };

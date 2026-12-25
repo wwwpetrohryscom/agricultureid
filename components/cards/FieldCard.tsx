@@ -200,6 +200,15 @@ export function FieldCard({ item }: { item: CropContent | FertilizerContent }) {
       </div>
       <div className="mx-4 flex min-h-14 flex-wrap items-center justify-between gap-1 border-t border-ink-100 py-1 text-sm font-semibold text-forest-800 sm:mx-5">
         <span aria-hidden="true">View profile →</span>
+        <a
+          href={
+            '/compare/custom?type=' + item.contentType + '&ids=' + item.slug
+          }
+          className={secondary}
+          aria-label={'Compare ' + item.title}
+        >
+          Compare
+        </a>
         {calendar && (
           <Link
             className={secondary}

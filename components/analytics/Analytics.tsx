@@ -23,7 +23,8 @@ import { syncWebmasterID } from '@/lib/analytics/webmasterid';
  */
 export function Analytics() {
   const { hydrated, state } = useConsent();
-  const privatePage = usePathname() === LIBRARY;
+  const path = usePathname();
+  const privatePage = path === LIBRARY || path === '/compare/custom';
 
   useEffect(() => {
     // Personal lists use a separate full document, without the analytics SDK.

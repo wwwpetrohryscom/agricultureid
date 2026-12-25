@@ -1,3 +1,4 @@
+import { fertilizerGroups } from '@/lib/content/card-facts';
 import Link from 'next/link';
 import { ProvenanceNote } from '@/components/geo/ProvenanceNote';
 import type { ResolvedComparison } from '@/types/comparison';
@@ -14,6 +15,7 @@ export function ComparisonTable({
   resolved: ResolvedComparison;
 }) {
   const { comparison, columns, rows, provenance } = resolved;
+  const custom = comparison.comparisonId === 'custom';
   const isCountry = comparison.entityType === 'country';
 
   if (rows.length === 0) {
@@ -32,7 +34,10 @@ export function ComparisonTable({
         aria-label={comparison.title}
         tabIndex={0}
       >
-        <table className="w-full min-w-[36rem] border-collapse text-sm">
+        <table
+          data-custom-comparison={custom || undefined}
+          className="w-full min-w-[36rem] border-collapse text-sm"
+        >
           <caption className="sr-only">{comparison.title}</caption>
           <thead>
             <tr className="border-b border-ink-200 text-left">
@@ -60,7 +65,12 @@ export function ComparisonTable({
               <tr key={row.key} className="border-b border-ink-100 align-top">
                 <th
                   scope="row"
-                  className="py-2 pr-4 text-left font-medium text-ink-700"
+                  className={
+                    'py-2 pr-4 text-left font-medium text-ink-700 ' +
+                    (custom
+                      ? 'sticky left-0 z-10 min-w-24 max-w-32 bg-white sm:min-w-32'
+                      : '')
+                  }
                 >
                   {row.label}
                   {row.unit && (
@@ -75,8 +85,31 @@ export function ComparisonTable({
                   )}
                 </th>
                 {row.cells.map((cell, i) => (
-                  <td key={i} className="py-2 pr-4 tabular-nums text-ink-700">
-                    {cell}
+                  <td
+                    key={i}
+                    className={
+                      'py-2 pr-4 tabular-nums text-ink-700 ' +
+                      (custom ? 'min-w-40' : '')
+                    }
+                  >
+                    {custom && (
+                      <span
+                        className="font-semibold text-forest-900 md:hidden"
+                        aria-hidden="true"
+                      >
+                        {columns[i]?.title}
+                      </span>
+                    )}
+                    <span>
+                      {custom &&
+                      row.key === 'fertilizerClass' &&
+                      cell &&
+                      Object.hasOwn(fertilizerGroups, cell)
+                        ? fertilizerGroups[
+                            cell as keyof typeof fertilizerGroups
+                          ].label
+                        : cell}
+                    </span>
                     {row.note && i === 0 && (
                       <span className="mt-1 block text-xs italic text-ink-500">
                         {row.note}

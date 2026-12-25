@@ -1,3 +1,4 @@
+import { ReferenceCard } from '@/components/cards/ReferenceCard';
 import { FieldCard } from '@/components/cards/FieldCard';
 import { cardSearch } from '@/lib/content/card-facts';
 import Link from 'next/link';
@@ -33,6 +34,14 @@ export function HubIndex({
   aside,
 }: HubIndexProps) {
   const isField = path === '/crops' || path === '/fertilizers';
+  const reference =
+    path === '/soils'
+      ? 'soil'
+      : path === '/breeds'
+        ? 'breed'
+        : path === '/cultivars'
+          ? 'cultivar'
+          : undefined;
   // Keep the first row useful for a first visit, with A–Z just one click away.
   const picks =
     path === '/crops'
@@ -167,6 +176,57 @@ export function HubIndex({
           </Link>
         </nav>
       )}
+      {isField && (
+        <nav
+          aria-label="Personal shortcuts"
+          className="mt-3 flex flex-wrap gap-2"
+        >
+          <a
+            className="inline-flex min-h-11 items-center rounded-xl bg-forest-800 px-3 text-sm font-semibold text-white"
+            href={'/my-agricultureid#' + path.slice(1)}
+          >
+            My {title} →
+          </a>
+          <a
+            className="inline-flex min-h-11 items-center rounded-xl border border-forest-100 px-3 text-sm font-semibold text-forest-800"
+            href={
+              '/compare/custom?type=' +
+              (path === '/crops' ? 'crop' : 'fertilizer')
+            }
+          >
+            {path === '/crops' ? 'Compare 2–4 crops' : 'Compare nutrient costs'}
+          </a>
+        </nav>
+      )}
+      {reference && (
+        <nav
+          aria-label="Related directories"
+          className="mt-4 flex flex-wrap gap-2"
+        >
+          <a
+            className="inline-flex min-h-11 items-center rounded-xl bg-forest-800 px-3 text-sm font-semibold text-white"
+            href={'/compare/custom?type=' + reference}
+          >
+            Compare {title.toLowerCase()} →
+          </a>
+          {[
+            ['Breeds', '/breeds'],
+            ['Varieties', '/cultivars'],
+            ['Soils', '/soils'],
+          ].map(
+            ([label, href]) =>
+              href !== path && (
+                <Link
+                  key={href}
+                  href={href!}
+                  className="inline-flex min-h-11 items-center rounded-xl bg-forest-50 px-3 text-sm font-semibold text-forest-800"
+                >
+                  {label}
+                </Link>
+              ),
+          )}
+        </nav>
+      )}
       {!isField && note && (
         <p className="mt-3 max-w-3xl text-sm leading-6 text-ink-600">{note}</p>
       )}
@@ -201,10 +261,18 @@ export function HubIndex({
               ? 'All fertilizer classes'
               : path === '/crops'
                 ? 'All crop groups'
-                : 'All groups'
+                : reference === 'breed'
+                  ? 'All livestock'
+                  : reference === 'cultivar'
+                    ? 'All parent crops'
+                    : reference === 'soil'
+                      ? 'All soil groups'
+                      : 'All groups'
           }
           layout={
-            isField ? 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3' : undefined
+            isField || reference
+              ? 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3'
+              : undefined
           }
           entries={items.map((i) => {
             const { group, keywords } = cardSearch(i);
@@ -226,6 +294,10 @@ export function HubIndex({
           {items.map((item) =>
             item.contentType === 'crop' || item.contentType === 'fertilizer' ? (
               <FieldCard key={item.id} item={item} />
+            ) : item.contentType === 'breed' ||
+              item.contentType === 'cultivar' ||
+              item.contentType === 'soil' ? (
+              <ReferenceCard key={item.id} item={item} />
             ) : (
               <ContentCard key={item.id} item={item} />
             ),

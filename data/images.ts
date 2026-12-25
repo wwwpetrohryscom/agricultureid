@@ -1,3 +1,4 @@
+import { CROP_PHOTOS } from './crop-photos';
 import type { ImageMeta } from '@/types/content';
 
 /**
@@ -8,6 +9,7 @@ import type { ImageMeta } from '@/types/content';
  * scripts/fetch-images.mjs and audited by scripts/audit-images.mjs; do not hand-edit.
  */
 export const IMAGE_MAP: Record<string, ImageMeta> = {
+  ...CROP_PHOTOS,
   'climate:drought': {
     src: '/images/drought.jpg',
     alt: 'Cracked, drought-affected soil',

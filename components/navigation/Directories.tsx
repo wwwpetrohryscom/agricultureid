@@ -48,7 +48,7 @@ const tasks = [
   [
     '/my-agricultureid',
     'My AgricultureID',
-    'Open saved pages and recently viewed articles',
+    'Open My Farm Dashboard, saved pages and recent reads',
     'M5 4Q5 3 6 3H18Q19 3 19 4V21L12 16.5L5 21Z',
   ],
 ] as const;

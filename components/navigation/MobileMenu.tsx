@@ -105,6 +105,13 @@ export function MobileMenu({
           >
             All topics <span aria-hidden="true">→</span>
           </SiteLink>
+          <a
+            className="flex items-center justify-between rounded-lg bg-forest-50 p-3 font-semibold text-forest-900"
+            href={'/my-agricultureid#farm'}
+            onClick={close}
+          >
+            My Farm Dashboard <span aria-hidden="true">→</span>
+          </a>
           {groups.map((g) => (
             <details key={g.id} className="border-b border-ink-100">
               <summary className="cursor-pointer py-4 font-medium text-forest-950">

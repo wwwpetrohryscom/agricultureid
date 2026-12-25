@@ -138,3 +138,47 @@ html:has(article header details) {
     display: none;
   }
 }
+
+/* Keep each value beside its profile name on smaller screens. */
+@media (max-width: 767px) {
+  table[data-custom-comparison] {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  table[data-custom-comparison] thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  table[data-custom-comparison] tbody,
+  table[data-custom-comparison] tr {
+    display: block;
+    width: 100%;
+  }
+  table[data-custom-comparison] th[scope='row'] {
+    display: block;
+    position: static;
+    max-width: none;
+    padding: 0.65rem;
+    background: #edf5ee;
+    color: #153a26;
+    font-weight: 700;
+  }
+  table[data-custom-comparison] td {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.6rem 0.35rem;
+    overflow-wrap: anywhere;
+  }
+  table[data-custom-comparison] td + td {
+    border-top: 1px solid #e8ede7;
+  }
+  table[data-custom-comparison] td > span:nth-child(3) {
+    grid-column: 1/-1;
+  }
+}

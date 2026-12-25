@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
+import { cropsSorted, contentTypeSorted } from '@/lib/content/registry';
+import { cropsWithCalendars } from '@/lib/calendars/registry';
+import { fertilizerInfo } from '@/lib/content/card-facts';
+import type { FarmProfile } from '@/components/library/Farm';
 import { Library } from '@/components/library/Library';
 import { LIBRARY } from '@/lib/library/store';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -15,6 +19,28 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 export default function LibraryPage() {
+  const calendars = new Set(cropsWithCalendars());
+  const profiles: FarmProfile[] = [
+    ...cropsSorted().map((crop) => ({
+      path: '/crops/' + crop.slug,
+      title: crop.title,
+      detail: [crop.scientificName, crop.lifecycle].filter(Boolean).join(' · '),
+      ...(calendars.has(crop.slug)
+        ? { calendar: '/crop-calendars/' + crop.slug }
+        : {}),
+    })),
+    ...contentTypeSorted('fertilizer').flatMap((item) => {
+      if (item.contentType !== 'fertilizer') return [];
+      const info = fertilizerInfo(item);
+      return [
+        {
+          path: '/fertilizers/' + item.slug,
+          title: item.title,
+          detail: [info.label, info.grade].filter(Boolean).join(' · '),
+        },
+      ];
+    }),
+  ];
   return (
     <Container className="py-8 lg:py-12">
       <p className="mb-3 text-sm text-ink-500">
@@ -39,7 +65,7 @@ export default function LibraryPage() {
           .
         </p>
       </noscript>
-      <Library />
+      <Library profiles={profiles} />
       <p className="mt-8 max-w-2xl text-sm leading-6 text-ink-600">
         This list is shared with the Journal on this device. Clearing site data
         or closing a private browsing session can erase it.{' '}

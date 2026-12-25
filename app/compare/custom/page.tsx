@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   ...buildMetadata({
     title: 'Custom comparison',
     description:
-      'Build an ad-hoc comparison of compatible agricultural entities.',
+      'Compare two to four crops, fertilizers, breeds, varieties, soils or countries and calculate fertilizer cost per kg of nutrient.',
     path: PATH,
   }),
   robots: { index: false, follow: true },
@@ -37,7 +37,8 @@ export default function CustomComparePage() {
           Custom comparison
         </h1>
         <p className="mt-2 text-sm text-ink-600">
-          This page is not indexed. For durable, cited comparisons, see the{' '}
+          Pick two to four profiles. For fertilizers, enter your own prices to
+          compare nutrient costs. You can also browse our{' '}
           <Link
             href="/compare"
             className="text-olive-800 underline underline-offset-2"
@@ -47,6 +48,10 @@ export default function CustomComparePage() {
           .
         </p>
       </header>
+      <noscript>
+        Enable JavaScript to choose your own profiles or open a curated
+        comparison above.
+      </noscript>
       <CustomComparison />
     </Container>
   );

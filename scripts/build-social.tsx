@@ -187,7 +187,11 @@ async function build() {
   // Utility pages also need a generic preview when shared. Their private
   // content is never available to this static build or an image renderer.
   const urls = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]);
-  urls.push(SITE.url + '/my-agricultureid', SITE.url + '/search');
+  urls.push(
+    SITE.url + '/compare/custom',
+    SITE.url + '/my-agricultureid',
+    SITE.url + '/search',
+  );
   for (const loc of urls) {
     if (!loc?.startsWith(SITE.url + '/'))
       throw new Error('Unexpected canonical ' + loc);

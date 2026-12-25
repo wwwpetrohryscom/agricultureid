@@ -48,7 +48,12 @@ export interface EntityMatrix {
   /** Published entities by slug; `cells` is aligned with `dimensions`. */
   entities: Record<
     string,
-    { title: string; route: string; cells: (string | null)[] }
+    {
+      title: string;
+      route: string;
+      cells: (string | null)[];
+      keywords?: string;
+    }
   >;
 }
 

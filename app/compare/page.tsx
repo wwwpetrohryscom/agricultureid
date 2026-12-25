@@ -49,6 +49,34 @@ export default function ComparePage() {
         lead="Find a comparison by crop, country or topic. Choose a category to narrow the results."
         crumbs={pageBreadcrumbs(TITLE, PATH)}
       />
+      <nav
+        aria-label="Custom comparisons"
+        className="mt-5 grid gap-2 sm:grid-cols-2"
+      >
+        {[
+          [
+            'crop',
+            'Compare crops',
+            'Choose 2–4 crops and check soils, pests and growing cycles.',
+          ],
+          [
+            'fertilizer',
+            'Compare fertilizer costs',
+            'Compare grades and calculate the cost per kg of nutrient.',
+          ],
+        ].map(([type, title, note]) => (
+          <a
+            key={type}
+            href={'/compare/custom?type=' + type}
+            className="rounded-xl border border-forest-100 bg-forest-50 p-4 text-forest-900 hover:border-forest-500"
+          >
+            <span className="block font-serif text-lg font-bold">
+              {title} →
+            </span>
+            <span className="mt-1 block text-sm">{note}</span>
+          </a>
+        ))}
+      </nav>
       <GroupBrowser
         label="Find a comparison"
         all="All categories"

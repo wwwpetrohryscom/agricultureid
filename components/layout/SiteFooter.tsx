@@ -40,6 +40,8 @@ export function SiteFooter() {
             title="Resources"
             links={[
               { label: 'My AgricultureID', href: '/my-agricultureid' },
+              { label: 'My Farm Dashboard', href: '/my-agricultureid#farm' },
+              { label: 'Build a comparison', href: '/compare/custom' },
               { label: 'Recently Viewed', href: '/my-agricultureid#recent' },
               { label: 'Fertilizers', href: '/fertilizers' },
               { label: 'Crop calendars', href: '/crop-calendars' },

@@ -11,7 +11,11 @@ export function SiteLink({
   href,
   ...props
 }: Omit<ComponentPropsWithoutRef<'a'>, 'href'> & { href: string }) {
-  if (href.startsWith('/my-agricultureid')) return <a href={href} {...props} />;
+  if (
+    href.startsWith('/my-agricultureid') ||
+    href.startsWith('/compare/custom')
+  )
+    return <a href={href} {...props} />;
   if (/^\/journal(?:[/?#]|$)/.test(href)) return <a href={href} {...props} />;
   return <Link href={href} {...props} />;
 }

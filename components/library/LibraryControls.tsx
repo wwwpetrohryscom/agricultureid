@@ -185,6 +185,7 @@ export function PageActions({
         );
         const title = document.querySelector('main h1')?.textContent?.trim();
         if (
+          actual === '/compare/custom' ||
           !readable(actual) ||
           !title ||
           !canonical ||

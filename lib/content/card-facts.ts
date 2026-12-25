@@ -96,6 +96,34 @@ export function cardSearch(item: AnyContent) {
       ].join(' '),
     };
   }
+  if (item.contentType === 'breed' || item.contentType === 'cultivar') {
+    const breed = item.contentType === 'breed';
+    const parent = breed ? item.parentLivestock : item.parentCrop;
+    const group = parent.slug
+      .replace(/-/g, ' ')
+      .replace(/^./, (c) => c.toUpperCase());
+    return {
+      group,
+      keywords: [
+        item.originCountry,
+        item.originRegion,
+        ...(breed
+          ? [item.species, item.breedType, ...(item.primaryUses ?? [])]
+          : [
+              item.cultivarType,
+              item.botanicalTaxon,
+              ...(item.intendedUse ?? []),
+            ]),
+      ].join(' '),
+    };
+  }
+  if (item.contentType === 'soil')
+    return {
+      group: item.category,
+      keywords: [item.texture, ...item.suitedCrops.map((s) => s.slug)].join(
+        ' ',
+      ),
+    };
   return { group: item.category, keywords: '' };
 }
 export function thumbnail(slug: string) {

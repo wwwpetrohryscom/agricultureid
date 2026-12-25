@@ -171,6 +171,13 @@ export default function PrivacyPage() {
           omits search terms, query parameters, URL fragments and visit times.
         </p>
         <p>
+          My Crops and My Fertilizers show the corresponding saved profiles. My
+          Farm Dashboard groups saved pages and displays links to available
+          calendars. These views use the same local list. The comparison tool
+          keeps entered prices, weights and label edits in the open page.
+          Copying a comparison link includes the profile selection only.
+        </p>
+        <p>
           The library works independently of analytics. Its code does not upload
           your lists or sync them across devices. Anyone using the same browser
           profile can see them. Opening a page makes a normal website request as
