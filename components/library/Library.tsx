@@ -1,4 +1,5 @@
 'use client';
+import { Planner } from './Planner';
 import { Farm, farmEntries, type FarmProfile, type FarmView } from './Farm';
 import { useEffect, useState } from 'react';
 import { Bookmark, change, SaveButton, useLibrary } from './LibraryControls';
@@ -18,7 +19,9 @@ const start = [
 
 export function Library({ profiles }: { profiles: FarmProfile[] }) {
   const { ready, remember, saved, recent, error } = useLibrary();
-  const [view, setView] = useState<FarmView | 'recent' | 'saved'>('saved');
+  const [view, setView] = useState<
+    FarmView | 'fields' | 'calendar' | 'recent' | 'saved'
+  >('saved');
   const historyTab = view === 'recent';
   const libraryTab = historyTab || view === 'saved';
   const [query, setQuery] = useState('');
@@ -35,7 +38,9 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
     const fromHash = () => {
       const tab = window.location.hash.slice(1);
       setView(
-        tab === 'farm' ||
+        tab === 'fields' ||
+          tab === 'calendar' ||
+          tab === 'farm' ||
           tab === 'recent' ||
           tab === 'crops' ||
           tab === 'fertilizers'
@@ -104,6 +109,51 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
         ))}
       </nav>
       <nav
+        aria-label="Farm planning"
+        className="mb-2 grid grid-cols-[2fr_3fr] gap-2 sm:grid-cols-2"
+      >
+        {(
+          [
+            ['fields', 'My Fields'],
+            ['calendar', 'My Farm Calendar'],
+          ] as const
+        ).map(([id, label]) => (
+          <a
+            key={id}
+            href={'#' + id}
+            aria-current={view === id ? 'page' : undefined}
+            className={
+              'flex min-h-12 items-center justify-center gap-2 rounded-xl border px-1 text-center text-sm font-semibold ' +
+              (view === id
+                ? 'border-forest-800 bg-forest-800 text-white'
+                : 'border-forest-100 bg-white text-forest-900 hover:bg-forest-50')
+            }
+          >
+            <svg
+              aria-hidden="true"
+              className="hidden min-[380px]:block"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+            >
+              <path
+                d={
+                  id === 'fields'
+                    ? 'M3 9 10 3 21 7 19 18 10 21 3 16Z M4 10l15 7M7 6l12 6M10 13l-4 5'
+                    : 'M3 5h18v16H3z M3 10h18 M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2'
+                }
+              />
+            </svg>
+            {label}
+          </a>
+        ))}
+      </nav>
+      <nav
         aria-label="My library"
         className="grid grid-cols-[2fr_3fr] gap-1 rounded-xl bg-parchment-100 p-1 sm:grid-cols-2"
       >
@@ -143,7 +193,11 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
         </p>
       )}
       {!libraryTab ? (
-        <Farm view={view} profiles={profiles} />
+        view === 'fields' || view === 'calendar' ? (
+          <Planner view={view} profiles={profiles} />
+        ) : (
+          <Farm view={view} profiles={profiles} />
+        )
       ) : (
         <>
           {(!remember || historyTab) && (

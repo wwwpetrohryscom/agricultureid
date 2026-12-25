@@ -12,7 +12,11 @@
 import { mkdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { cropsSorted, resolveImage } from '../lib/content/registry';
+import {
+  cropsSorted,
+  contentTypeSorted,
+  resolveImage,
+} from '../lib/content/registry';
 import { thumbnail } from '../lib/content/card-facts';
 import {
   VARIANT_SOURCES,
@@ -48,12 +52,19 @@ async function main(): Promise<void> {
     }
   }
   // Derive one compact card image per licensed photo. Credits and the
-  // original image stay on the linked crop profile.
-  for (const crop of cropsSorted()) {
+  // full image stay on the linked profile.
+  const profiles = [
+    ...cropsSorted(),
+    ...contentTypeSorted('breed'),
+    ...contentTypeSorted('cultivar'),
+    ...contentTypeSorted('fertilizer'),
+    ...contentTypeSorted('soil'),
+  ];
+  for (const crop of profiles) {
     const image = resolveImage(crop);
     if (!image) continue;
     const input = join(PUBLIC, image.src),
-      output = join(PUBLIC, thumbnail(crop.slug));
+      output = join(PUBLIC, thumbnail(crop.slug, crop.contentType));
     if (
       existsSync(output) &&
       statSync(output).mtimeMs >= statSync(input).mtimeMs
@@ -62,13 +73,43 @@ async function main(): Promise<void> {
       continue;
     }
     await sharp(input)
-      .resize(480, 270, { fit: 'cover', position: 'centre' })
+      .resize(480, 270, {
+        fit: 'cover',
+        position:
+          crop.contentType === 'breed' &&
+          [
+            'anglo-nubian',
+            'angora-goat',
+            'australorp',
+            'brahma-chicken',
+            'clydesdale',
+            'dairy-shorthorn',
+            'duroc',
+            'gir-cattle',
+            'haflinger',
+            'leghorn',
+            'marans',
+            'new-hampshire-chicken',
+            'nigerian-dwarf',
+            'orpington',
+            'percheron',
+            'rhode-island-red',
+            'shire-horse',
+            'silkie',
+            'sussex-chicken',
+            'thoroughbred',
+            'toggenburg',
+            'wyandotte',
+          ].includes(crop.slug)
+            ? 'north'
+            : 'centre',
+      })
       .webp({ quality: 76 })
       .toFile(output);
     written++;
   }
   console.log(
-    `image-variants: hero and crop cards, ${written} written, ${skipped} up to date`,
+    `image-variants: hero and profile cards, ${written} written, ${skipped} up to date`,
   );
 }
 

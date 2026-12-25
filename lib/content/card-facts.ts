@@ -126,6 +126,6 @@ export function cardSearch(item: AnyContent) {
     };
   return { group: item.category, keywords: '' };
 }
-export function thumbnail(slug: string) {
-  return '/_img/crop-' + slug + '-480.webp';
+export function thumbnail(slug: string, kind: string = 'crop') {
+  return '/_img/' + kind + '-' + slug + '-480.webp';
 }

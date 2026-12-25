@@ -1,4 +1,5 @@
 'use client';
+import { Planner } from './Planner';
 import { SiteLink } from '@/components/navigation/SiteLink';
 import { useState } from 'react';
 import { SaveButton, useLibrary } from './LibraryControls';
@@ -111,8 +112,8 @@ export function Farm({
           My Farm Dashboard
         </h2>
         <p className="mt-2 text-sm leading-6 text-forest-50">
-          Your saved crops, fertilizers, calendars and tools in one place.
-          Select a bookmark to add or remove a page.
+          Plan fieldwork and keep your crops, fertilizers, calendars and tools
+          in one place. Select a bookmark to add or remove a page.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <a className={button} href="#crops">
@@ -123,6 +124,7 @@ export function Farm({
           </a>
         </div>
       </div>
+      <Planner view="farm" profiles={profiles} />
       <div className="grid gap-4 md:grid-cols-2">
         <SavedBlock
           title="My Crops"

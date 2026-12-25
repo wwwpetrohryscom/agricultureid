@@ -178,6 +178,22 @@ export default function PrivacyPage() {
           Copying a comparison link includes the profile selection only.
         </p>
         <p>
+          My Fields and My Farm Calendar use a separate localStorage entry,{' '}
+          <code>agricultureid_farm_v1</code>. When you save a field or task,
+          this browser records the field name, area, unit, chosen crop and soil,
+          task dates, labels, completion status and local record IDs. These
+          entries are separate from bookmarks and browsing history. Delete
+          fields and tasks individually to remove the plan. Removing a field
+          keeps its tasks under General. Clearing site data also deletes the
+          plan. There is no account backup.
+        </p>
+        <p>
+          The reference calendar loads one public file for all crops and
+          regions. Filtering it happens on this device. The planner does not
+          send your entries to AgricultureID. Anyone using this browser profile
+          can see the plan. Avoid sensitive details on a shared device.
+        </p>
+        <p>
           The library works independently of analytics. Its code does not upload
           your lists or sync them across devices. Anyone using the same browser
           profile can see them. Opening a page makes a normal website request as

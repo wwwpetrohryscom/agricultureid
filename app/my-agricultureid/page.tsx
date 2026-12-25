@@ -40,6 +40,11 @@ export default function LibraryPage() {
         },
       ];
     }),
+    ...contentTypeSorted('soil').map((item) => ({
+      path: '/soils/' + item.slug,
+      title: item.title,
+      detail: item.category,
+    })),
   ];
   return (
     <Container className="py-8 lg:py-12">
@@ -53,8 +58,8 @@ export default function LibraryPage() {
         My AgricultureID
       </h1>
       <p className="mt-3 max-w-2xl text-ink-700">
-        Your saved pages and reading history stay in this browser. No sign-in
-        required.
+        Your fields, farm calendar and bookmarks stay in this browser. No
+        sign-in required.
       </p>
       <noscript>
         <p className="mt-5">
@@ -67,8 +72,8 @@ export default function LibraryPage() {
       </noscript>
       <Library profiles={profiles} />
       <p className="mt-8 max-w-2xl text-sm leading-6 text-ink-600">
-        This list is shared with the Journal on this device. Clearing site data
-        or closing a private browsing session can erase it.{' '}
+        The Journal shares your bookmarks and optional reading history. Clearing
+        site data or closing a private session can erase your plan and lists.{' '}
         <Link
           className="underline underline-offset-2"
           href="/privacy#my-agricultureid"

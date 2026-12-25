@@ -1,3 +1,4 @@
+import { ProfilePhoto } from './ProfilePhoto';
 import Link from 'next/link';
 import { SaveButton } from '@/components/library/LibraryControls';
 import { contentUrlPath, resolveRef } from '@/lib/content/registry';
@@ -62,11 +63,12 @@ export function ReferenceCard({ item }: { item: Reference }) {
       data-reference-card={item.slug}
       className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-sm focus-within:ring-2 focus-within:ring-forest-500 hover:border-forest-500"
     >
-      <div className={'flex min-h-20 items-center gap-3 p-4 ' + tone}>
+      <ProfilePhoto item={item} />
+      <div className={'flex min-h-12 items-center gap-2 px-4 py-2 ' + tone}>
         <svg
           aria-hidden="true"
-          width="36"
-          height="36"
+          width="23"
+          height="23"
           className="shrink-0"
           fill="none"
           stroke="currentColor"
@@ -78,7 +80,7 @@ export function ReferenceCard({ item }: { item: Reference }) {
           <path d={icon} />
         </svg>
         <span className="mr-auto text-sm font-bold">{label}</span>
-        <div className="relative z-10">
+        <div className="absolute right-3 top-3 z-10">
           <SaveButton compact item={{ path, title: item.title }} />
         </div>
       </div>

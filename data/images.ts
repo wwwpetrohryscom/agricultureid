@@ -1,3 +1,4 @@
+import { PROFILE_PHOTOS } from './profile-photos';
 import { CROP_PHOTOS } from './crop-photos';
 import type { ImageMeta } from '@/types/content';
 
@@ -3948,4 +3949,5 @@ export const IMAGE_MAP: Record<string, ImageMeta> = {
     modifications:
       'Downloaded from Wikimedia Commons; resized to a maximum width of 1280 px and recompressed as JPEG for web delivery. Content unaltered.',
   },
+  ...PROFILE_PHOTOS,
 };

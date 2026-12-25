@@ -112,6 +112,22 @@ export function MobileMenu({
           >
             My Farm Dashboard <span aria-hidden="true">→</span>
           </a>
+          <div className="my-2 grid grid-cols-[2fr_3fr] gap-2 text-sm text-forest-900">
+            <a
+              className="flex min-h-11 items-center justify-center rounded-lg border border-forest-100 font-semibold"
+              onClick={close}
+              href="/my-agricultureid#fields"
+            >
+              My Fields
+            </a>
+            <a
+              className="flex min-h-11 items-center justify-center rounded-lg border border-forest-100 font-semibold"
+              onClick={close}
+              href="/my-agricultureid#calendar"
+            >
+              My Farm Calendar
+            </a>
+          </div>
           {groups.map((g) => (
             <details key={g.id} className="border-b border-ink-100">
               <summary className="cursor-pointer py-4 font-medium text-forest-950">

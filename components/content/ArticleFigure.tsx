@@ -32,12 +32,17 @@ export function ArticleFigure({ item }: { item: AnyContent }) {
         height={image.height}
         loading="lazy"
         decoding="async"
-        className="h-auto w-full rounded-card border border-ink-100 bg-parchment-100 object-cover"
+        className="h-auto max-h-[36rem] w-full rounded-card border border-ink-100 bg-parchment-100 object-contain"
       />
       <figcaption
         id="photo-credit"
         className="mt-2 scroll-mt-24 text-xs leading-5 text-ink-500"
       >
+        {image.caption && (
+          <span className="mb-1 block text-sm font-medium text-ink-800">
+            {image.caption}
+          </span>
+        )}
         {item.contentType === 'crop' && (
           <span className="block">
             The catalogue thumbnail is a centred crop resized to 480 × 270

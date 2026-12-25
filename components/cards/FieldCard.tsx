@@ -1,3 +1,4 @@
+import { ProfilePhoto } from './ProfilePhoto';
 import Link from 'next/link';
 import { SaveButton } from '@/components/library/LibraryControls';
 import { fertilizerInfo, thumbnail, cropGroup } from '@/lib/content/card-facts';
@@ -101,13 +102,14 @@ export function FieldCard({ item }: { item: CropContent | FertilizerContent }) {
       <div className="absolute right-3 top-3 z-10">
         <SaveButton item={{ path, title: item.title }} compact />
       </div>
+      {item.contentType === 'fertilizer' && <ProfilePhoto item={item} />}
       {item.contentType === 'crop' ? (
         <CropCover crop={item} />
       ) : (
         fertilizer && (
           <div
             className={
-              'flex min-h-28 items-center gap-3 p-4 pr-16 ' + fertilizer.tone
+              'flex min-h-20 items-center gap-3 p-3 ' + fertilizer.tone
             }
           >
             <span
