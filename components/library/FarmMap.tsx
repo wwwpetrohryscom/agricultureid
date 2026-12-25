@@ -351,11 +351,10 @@ export default function FarmMap({ plan, save, field, select }: Props) {
               ref={node}
               role="region"
               aria-label="Interactive field map"
-              className={
-                'h-[340px] w-full sm:h-[440px] ' +
-                (editing ? '!cursor-crosshair' : '')
-              }
-              style={grid}
+              // Leaflet adds container and touch classes here. Replacing the
+              // class attribute during editing would strip its tile sizing rules.
+              className="h-[340px] w-full sm:h-[440px]"
+              style={{ ...grid, cursor: editing ? 'crosshair' : undefined }}
             />
             <div className="pointer-events-none absolute right-3 top-3 z-[1000] rounded-lg bg-white px-2 py-1 text-xs font-bold text-forest-900 shadow-sm">
               {editing ? 'Drawing · ' + points.length : 'N ↑'} ·{' '}

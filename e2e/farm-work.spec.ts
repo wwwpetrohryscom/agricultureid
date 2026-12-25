@@ -198,3 +198,31 @@ test('standalone fuel works without fields and restores from a v4 backup', async
   await expect(p.locator('main')).toContainText('18.5 L');
   await verify();
 });
+test('tiles keep their dimensions and controls work across drawing mode changes', async ({
+  page: p,
+}) => {
+  await p.route('https://tile.openstreetmap.org/**', (r) =>
+    r.fulfill({
+      contentType: 'image/svg+xml',
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#bea"/></svg>',
+    }),
+  );
+  await open(p, 'farm-map');
+  await get(p, 'Latitude').fill('48.86');
+  await get(p, 'Longitude').fill('2.335');
+  await click(p, 'Go to centre');
+  await click(p, 'Show OpenStreetMap');
+  const tile = p.locator('img.leaflet-tile-loaded').first();
+  const check = async () => {
+    await expect(tile).toHaveCSS('width', '256px');
+    await expect(tile).toBeVisible();
+    await expect(get(p, 'Interactive field map')).toHaveClass(
+      /leaflet-container/,
+    );
+  };
+  await check();
+  await click(p, '+ Draw boundary');
+  await check();
+  await click(p, 'Cancel');
+  await check();
+});
