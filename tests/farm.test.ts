@@ -39,12 +39,16 @@ describe('Nutrient costs on the pack basis', () => {
     expect(costFor('-10', '5', '40').unit).toBeUndefined();
   });
 });
-it('keeps a local photo and a source link for every published crop', () => {
+it('keeps a distinct local photo and a source link for every published crop', () => {
+  const seen = new Map<string, string>();
   for (const crop of cropsSorted()) {
     const image = resolveImage(crop);
-    expect(image?.originalPage, crop.slug).toMatch(
+    const source = image?.originalPage ?? '';
+    expect(source, crop.slug).toMatch(
       /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
     );
+    expect(seen.get(source), crop.slug).toBeUndefined();
+    seen.set(source, crop.slug);
     expect(existsSync('public' + image!.src), crop.slug).toBe(true);
   }
 });

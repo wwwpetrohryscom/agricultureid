@@ -531,7 +531,7 @@ export const IMAGE_MAP: Record<string, ImageMeta> = {
   },
   'crop:chili-pepper': {
     src: '/images/chili-pepper.jpg',
-    alt: 'Chili peppers on the plant',
+    alt: 'Baskets of fresh chili peppers at a market in São Paulo',
     width: 1280,
     height: 1015,
     creator: 'Wilfredor',
@@ -1831,20 +1831,20 @@ export const IMAGE_MAP: Record<string, ImageMeta> = {
   },
   'crop:sweet-pepper': {
     src: '/images/sweet-pepper.jpg',
-    alt: 'Sweet (bell) peppers on the plant',
+    alt: 'Green, yellow and red bell peppers',
     width: 1280,
-    height: 1015,
-    creator: 'Wilfredor',
+    height: 853,
+    creator: 'Kham Tran - www.khamtran.com',
     sourceUrl:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Capsicum_baccatum_in_Sa%C3%BAde_flea_market%2C_S%C3%A3o_Paulo%2C_Brazil.jpg/1280px-Capsicum_baccatum_in_Sa%C3%BAde_flea_market%2C_S%C3%A3o_Paulo%2C_Brazil.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/8/85/Green-Yellow-Red-Pepper-2009.jpg',
     originalPage:
-      'https://commons.wikimedia.org/wiki/File:Capsicum_baccatum_in_Sa%C3%BAde_flea_market,_S%C3%A3o_Paulo,_Brazil.jpg',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
-    attribution: 'Wilfredor, via Wikimedia Commons (CC BY-SA 4.0)',
-    subject: 'bell pepper plant capsicum',
-    modifications:
-      'Downloaded from Wikimedia Commons; resized to a maximum width of 1280 px and recompressed as JPEG for web delivery. Content unaltered.',
+      'https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg',
+    license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    attribution:
+      '“Green-Yellow-Red-Pepper-2009.jpg” by Kham Tran (www.khamtran.com) via Wikimedia Commons',
+    subject: 'Sweet peppers (Capsicum annuum)',
+    modifications: 'Wikimedia Commons JPEG resized to 1280 pixels wide.',
   },
   'crop:sweet-potato': {
     src: '/images/sweet-potato.jpg',
