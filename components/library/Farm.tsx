@@ -8,6 +8,7 @@ import { section, type Entry } from '@/lib/library/store';
 export type FarmProfile = Entry & {
   detail: string;
   family?: string;
+  analysis?: string;
   calendar?: string;
 };
 export type FarmView = 'farm' | 'crops' | 'fertilizers';

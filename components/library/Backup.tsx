@@ -22,6 +22,8 @@ function stats({ plan, saved }: Pick<BackupData, 'plan' | 'saved'>) {
     plan.tasks.length,
     plan.seasons?.filter((r) => r.status === 'recorded').length ?? 0,
     plan.seasons?.filter((r) => r.status === 'planned').length ?? 0,
+    plan.books?.reduce((a, b) => a + b.inputs.length, 0) ?? 0,
+    plan.books?.reduce((a, b) => a + b.entries.length, 0) ?? 0,
     saved.length,
   ];
 }
@@ -112,8 +114,9 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
         <div className={panel}>
           <h3 className={title}>Save a copy</h3>
           <p className={hint}>
-            Includes fields, calendar tasks, crop history, rotation plans, My
-            Crops, My Fertilizers and other saved pages.
+            Includes fields, calendar tasks, crop history, rotation plans,
+            fertilizer and budget entries, My Crops, My Fertilizers and other
+            saved pages.
           </p>
           <button className={primary + ' mt-4'} onClick={download}>
             Download backup (.json)
@@ -174,6 +177,8 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
                     'Tasks',
                     'History',
                     'Planned seasons',
+                    'Fertilizer rows',
+                    'Financial entries',
                     'Saved pages',
                   ].map((name, i) => (
                     <tr className="border-t border-ink-100" key={name}>
@@ -198,7 +203,7 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
                 </legend>
                 {(
                   [
-                    ['Farm plan, history and rotation', farm, setFarm],
+                    ['Farm plan, history, rotation and budgets', farm, setFarm],
                     ['Saved pages', saved, setSaved],
                   ] as const
                 ).map(([text, value, set]) => (

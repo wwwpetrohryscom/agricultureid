@@ -141,6 +141,23 @@ export function MobileMenu({
             >
               Crop rotation
             </a>
+            {(
+              [
+                ['fertilizer-plan', 'Fertilizer plan'],
+                ['economics', 'Farm economics'],
+                ['yields', 'Yield analytics'],
+                ['reports', 'Farm reports'],
+              ] as const
+            ).map(([id, label]) => (
+              <a
+                key={id}
+                className="flex min-h-11 items-center justify-center rounded-lg border border-forest-100 px-1 text-center font-semibold"
+                onClick={close}
+                href={'/my-agricultureid#' + id}
+              >
+                {label}
+              </a>
+            ))}
             <a
               className="col-span-2 flex min-h-11 items-center justify-center rounded-lg border border-forest-100 font-semibold"
               onClick={close}

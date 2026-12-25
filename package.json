@@ -111,7 +111,9 @@
     "crops:aliases:validate": "tsx scripts/crops-aliases-validate.ts"
   },
   "dependencies": {
+    "fflate": "0.8.4",
     "next": "^15.1.6",
+    "pdfmake": "0.2.23",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -121,6 +123,7 @@
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
     "@types/node": "^22.10.5",
+    "@types/pdfmake": "0.2.13",
     "@types/react": "^19.0.7",
     "@types/react-dom": "^19.0.3",
     "autoprefixer": "^10.4.20",

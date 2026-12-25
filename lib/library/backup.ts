@@ -5,7 +5,7 @@ export const backupLimit = 12 * 1024 * 1024;
 type Records = { plan: Plan; saved: Entry[] };
 export type Backup = Records & {
   format: 'AgricultureID';
-  version: 1;
+  version: 1 | 2;
   created: string;
 };
 export type Snapshot = { farm: string | null; library: string | null };
@@ -40,7 +40,7 @@ export function exportBackup(snapshot: Snapshot): Backup {
   const { plan, saved } = localRecords(snapshot);
   return {
     format: 'AgricultureID',
-    version: 1,
+    version: plan.books?.length ? 2 : 1,
     created: new Date().toISOString(),
     plan,
     saved,
@@ -51,13 +51,20 @@ export function importBackup(text: string, profiles: Set<string>): Backup {
   const file = JSON.parse(text.replace(/^\uFEFF/, ''));
   if (
     file?.format !== 'AgricultureID' ||
-    file.version !== 1 ||
+    (file.version !== 1 && file.version !== 2) ||
     typeof file.created !== 'string' ||
     new Date(file.created).toISOString() !== file.created ||
     !file.plan
   )
     throw Error('Invalid format');
   const plan = readPlan(JSON.stringify(file.plan));
+  if (
+    (plan.books?.length ? 2 : 1) !== file.version ||
+    plan.books?.some((b) =>
+      b.inputs.some((i) => !profiles.has('/fertilizers/' + i.product)),
+    )
+  )
+    throw Error('Invalid budget references');
   const crops = [...plan.fields, ...(plan.seasons ?? [])];
   if (
     crops.some((r) => r.crop && !profiles.has('/crops/' + r.crop)) ||
@@ -66,7 +73,7 @@ export function importBackup(text: string, profiles: Set<string>): Backup {
     throw Error('Unknown reference');
   return {
     format: 'AgricultureID',
-    version: 1,
+    version: file.version,
     created: file.created,
     plan,
     saved: savedPages(file.saved),

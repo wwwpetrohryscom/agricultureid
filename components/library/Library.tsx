@@ -1,4 +1,5 @@
 'use client';
+import { tools, isTool, type Tool } from './Business';
 import { Backup } from './Backup';
 import { Planner } from './Planner';
 import { Farm, farmEntries, type FarmProfile, type FarmView } from './Farm';
@@ -22,6 +23,7 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
   const { ready, remember, saved, recent, error } = useLibrary();
   const [view, setView] = useState<
     | FarmView
+    | Tool
     | 'history'
     | 'rotation'
     | 'backup'
@@ -53,7 +55,8 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
     const fromHash = () => {
       const tab = window.location.hash.slice(1);
       setView(
-        tab === 'history' ||
+        isTool(tab) ||
+          tab === 'history' ||
           tab === 'rotation' ||
           tab === 'backup' ||
           tab === 'fields' ||
@@ -178,6 +181,26 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
         ))}
       </nav>
       <nav
+        aria-label="Farm business"
+        className="mb-2 grid grid-cols-2 gap-2 lg:grid-cols-4"
+      >
+        {Object.entries(tools).map(([id, [label]]) => (
+          <a
+            key={id}
+            href={'#' + id}
+            aria-current={view === id ? 'page' : undefined}
+            className={
+              'flex min-h-12 items-center justify-center rounded-xl border px-1 text-center text-sm font-semibold ' +
+              (view === id
+                ? 'border-forest-800 bg-forest-800 text-white'
+                : 'border-forest-100 bg-white text-forest-900 hover:bg-forest-50')
+            }
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      <nav
         aria-label="My library"
         className="grid grid-cols-[2fr_3fr] gap-1 rounded-xl bg-parchment-100 p-1 sm:grid-cols-3"
       >
@@ -231,7 +254,8 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
       {!libraryTab ? (
         view === 'backup' ? (
           <Backup profiles={profiles} />
-        ) : view === 'history' ||
+        ) : isTool(view) ||
+          view === 'history' ||
           view === 'rotation' ||
           view === 'fields' ||
           view === 'calendar' ? (

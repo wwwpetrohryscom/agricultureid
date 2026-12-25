@@ -11,6 +11,7 @@ import {
   type Field,
   type Season,
 } from '@/lib/library/planner';
+import { Business, isTool, type Tool } from './Business';
 import { Seasons } from './Seasons';
 import { CalendarExport } from './CalendarExport';
 import { usePlan } from './usePlan';
@@ -126,7 +127,7 @@ function Reference({ profile }: { profile: FarmProfile }) {
   );
 }
 type Props = {
-  view: 'fields' | 'calendar' | 'farm' | 'history' | 'rotation';
+  view: Tool | 'fields' | 'calendar' | 'farm' | 'history' | 'rotation';
   profiles: FarmProfile[];
 };
 export function Planner({ view, profiles }: Props) {
@@ -220,6 +221,8 @@ export function Planner({ view, profiles }: Props) {
       type === 'field'
         ? (plan.seasons?.filter((s) => s.field === key).length ?? 0)
         : 0;
+    const accounts =
+      type === 'field' ? plan.books?.filter((b) => b.field === key).length : 0;
     return deleting !== key ? (
       <button
         type="button"
@@ -236,6 +239,12 @@ export function Planner({ view, profiles }: Props) {
       <div className="w-full rounded-xl bg-amber-50 p-3 text-sm text-ink-900">
         <p className="mb-2 break-words">
           Delete {label}?{' '}
+          {!!accounts && (
+            <strong>
+              Removing this field also deletes its fertilizer, income and cost
+              records for {accounts} budget year(s). Save a backup first.{' '}
+            </strong>
+          )}
           {records > 0 && (
             <strong>
               All {records} linked history and rotation entries will be deleted.
@@ -332,6 +341,31 @@ export function Planner({ view, profiles }: Props) {
         {error || 'Opening your plan…'}
       </p>
     );
+  if (isTool(view))
+    return (
+      <>
+        {error && (
+          <p role="alert" className="my-3 rounded-xl bg-amber-50 p-3 text-sm">
+            {error}
+          </p>
+        )}
+        {notice && (
+          <p role="status" className={small + ' mt-3'}>
+            {notice}
+          </p>
+        )}
+        <Business
+          key={changed}
+          view={view}
+          profiles={profiles}
+          plan={plan}
+          save={save}
+          field={field?.id ?? ''}
+          select={setFilter}
+          year={Number(today.slice(0, 4))}
+        />
+      </>
+    );
   if (view === 'farm')
     return (
       <section className={panel + ' mb-4'} aria-label="Farm plan">
@@ -356,6 +390,18 @@ export function Planner({ view, profiles }: Props) {
           </a>
           <a className={btn} href="#rotation">
             Crop rotation →
+          </a>
+          <a className={btn} href="#fertilizer-plan">
+            Fertilizer plan →
+          </a>
+          <a className={btn} href="#economics">
+            Farm economics →
+          </a>
+          <a className={btn} href="#yields">
+            Yield analytics →
+          </a>
+          <a className={btn} href="#reports">
+            Farm reports →
           </a>
           <a className={btn} href="#backup">
             Backup &amp; Restore →
@@ -624,6 +670,26 @@ export function Planner({ view, profiles }: Props) {
                           onClick={() => setFilter(f.id)}
                         >
                           Rotation →
+                        </a>
+                        <a
+                          className={
+                            link + ' inline-flex min-h-11 items-center text-sm'
+                          }
+                          href="#fertilizer-plan"
+                          aria-label={'Fertilizer plan for ' + f.name}
+                          onClick={() => setFilter(f.id)}
+                        >
+                          Fertilizer →
+                        </a>
+                        <a
+                          className={
+                            link + ' inline-flex min-h-11 items-center text-sm'
+                          }
+                          href="#economics"
+                          aria-label={'Budget for ' + f.name}
+                          onClick={() => setFilter(f.id)}
+                        >
+                          Budget →
                         </a>
                       </div>
                     </div>

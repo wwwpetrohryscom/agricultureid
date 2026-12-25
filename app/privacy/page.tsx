@@ -185,9 +185,19 @@ export default function PrivacyPage() {
           status, local record IDs, crop sequences, season dates, reported
           yields and notes. These entries are separate from bookmarks and
           browsing history. Delete fields and tasks individually to remove the
-          plan. Deleting a field removes its history and rotation records and
-          keeps its tasks under General. Clearing site data also deletes the
-          plan. There is no account backup.
+          plan. Deleting a field removes its history, rotation records,
+          fertilizer plans and financial entries and keeps its tasks under
+          General. Clearing site data also deletes the plan. There is no account
+          backup.
+        </p>
+        <p>
+          My Fertilizer Plan and My Farm Economics save budget areas, currency,
+          product rates, label percentages, prices, quantities, names and costs
+          in the same farm entry. Yield analytics use these areas and your
+          recorded harvests. My Farm Reports loads the export software from this
+          site and generates PDF and Excel files in your browser. These
+          downloads are unencrypted and may include private names and financial
+          records. Season notes are optional.
         </p>
         <p>
           Backup &amp; Restore creates an unencrypted JSON file with your plan

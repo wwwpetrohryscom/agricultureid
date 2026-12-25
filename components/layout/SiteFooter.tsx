@@ -45,6 +45,16 @@ export function SiteFooter() {
               { label: 'My Farm Calendar', href: '/my-agricultureid#calendar' },
               { label: 'My Field History', href: '/my-agricultureid#history' },
               { label: 'My Crop Rotation', href: '/my-agricultureid#rotation' },
+              {
+                label: 'My Fertilizer Plan',
+                href: '/my-agricultureid#fertilizer-plan',
+              },
+              {
+                label: 'My Farm Economics',
+                href: '/my-agricultureid#economics',
+              },
+              { label: 'My Yield Analytics', href: '/my-agricultureid#yields' },
+              { label: 'My Farm Reports', href: '/my-agricultureid#reports' },
               { label: 'Backup & Restore', href: '/my-agricultureid#backup' },
               { label: 'Build a comparison', href: '/compare/custom' },
               { label: 'Recently Viewed', href: '/my-agricultureid#recent' },

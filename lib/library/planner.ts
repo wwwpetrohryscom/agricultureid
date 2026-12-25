@@ -1,4 +1,5 @@
 import { validSeason, type SeasonRecord } from './rotation';
+import { readBooks, type Book } from './accounts';
 export const PLAN_KEY = 'agricultureid_farm_v1';
 export type Field = {
   id: string;
@@ -24,7 +25,12 @@ export type Job = {
   label: string;
   done: boolean;
 };
-export type Plan = { fields: Field[]; tasks: Job[]; seasons?: SeasonRecord[] };
+export type Plan = {
+  fields: Field[];
+  tasks: Job[];
+  seasons?: SeasonRecord[];
+  books?: Book[];
+};
 export const blankPlan: Plan = { fields: [], tasks: [] };
 export const dateKey = (year: number, month: number, day: number) =>
   [year, String(month).padStart(2, '0'), String(day).padStart(2, '0')].join(
@@ -54,8 +60,7 @@ export function nextMonth(month: string, step: number) {
     ? month
     : d.toISOString().slice(0, 7);
 }
-export const hectares = (f: Field) =>
-  f.area * (f.unit === 'ac' ? 0.40468564224 : 1);
+export { hectares } from './accounts';
 export function areaValue(s: string) {
   const n = s.trim().replace(',', '.');
   return /^(?:\d+(?:\.\d+)?|\.\d+)$/.test(n) &&
@@ -122,7 +127,9 @@ export function readPlan(raw: string | null): Plan {
       done: t.done,
     };
   });
-  if (p.seasons === undefined) return { fields, tasks };
+  const books = readBooks(p.books, ids);
+  const base = books?.length ? { fields, tasks, books } : { fields, tasks };
+  if (p.seasons === undefined) return base;
   if (!Array.isArray(p.seasons)) throw Error('Invalid seasons');
   const seen = new Set<string>(),
     positions = new Set<string>();
@@ -165,10 +172,11 @@ export function readPlan(raw: string | null): Plan {
       notes,
     };
   });
-  return { fields, tasks, seasons };
+  return { ...base, seasons };
 }
 export function removeField(plan: Plan, id: string): Plan {
   return {
+    ...(plan.books ? { books: plan.books.filter((b) => b.field !== id) } : {}),
     ...(plan.seasons
       ? { seasons: plan.seasons.filter((s) => s.field !== id) }
       : {}),
