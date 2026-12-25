@@ -1,3 +1,4 @@
+import { PageActions } from '@/components/library/LibraryControls';
 import { socialImage } from '@/lib/seo/social';
 import type { Metadata } from 'next';
 import '@/styles/globals.css';
@@ -65,6 +66,7 @@ export default function RootLayout({
               on every public route; never add it per page. */}
           <EcosystemBar />
           <SiteHeader />
+          <PageActions />
           <main id="main-content" className="flex-1">
             {children}
           </main>

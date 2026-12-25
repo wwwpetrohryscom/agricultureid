@@ -39,6 +39,9 @@ export function SiteFooter() {
           <FooterColumn
             title="Resources"
             links={[
+              { label: 'My AgricultureID', href: '/my-agricultureid' },
+              { label: 'Recently Viewed', href: '/my-agricultureid#recent' },
+              { label: 'Fertilizers', href: '/fertilizers' },
               { label: 'Crop calendars', href: '/crop-calendars' },
               { label: 'Countries', href: '/countries' },
               ...RESOURCE_LINKS,

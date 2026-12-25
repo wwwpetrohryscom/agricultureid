@@ -34,7 +34,16 @@ export function ArticleFigure({ item }: { item: AnyContent }) {
         decoding="async"
         className="h-auto w-full rounded-card border border-ink-100 bg-parchment-100 object-cover"
       />
-      <figcaption className="mt-2 text-xs leading-5 text-ink-500">
+      <figcaption
+        id="photo-credit"
+        className="mt-2 scroll-mt-24 text-xs leading-5 text-ink-500"
+      >
+        {item.contentType === 'crop' && (
+          <span className="block">
+            The catalogue thumbnail is a centred crop resized to 480 × 270
+            pixels in WebP format.
+          </span>
+        )}
         {image.attribution ? (
           <span>{image.attribution}</span>
         ) : (

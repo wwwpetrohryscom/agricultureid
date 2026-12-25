@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { LIBRARY } from '@/lib/library/store';
 import { useConsent } from '@/components/consent/context';
 import { syncWebmasterID } from '@/lib/analytics/webmasterid';
 
@@ -13,19 +15,21 @@ import { syncWebmasterID } from '@/lib/analytics/webmasterid';
  * - analytics=true → the tracker is injected exactly once
  *   ({@link syncWebmasterID} is idempotent, so re-renders and client-side
  *   navigation never duplicate it);
- * - the effect re-runs only when the analytics flag flips, not on navigation
- *   (the root layout — and this component — persist across route changes).
+ * - the effect also runs on leaving My AgricultureID so the stored decision
+ *   applies again on public pages.
  *
  * Withdrawal from an active tracker is handled by ConsentProvider with a page
  * reload; this component simply reflects the current flag.
  */
 export function Analytics() {
   const { hydrated, state } = useConsent();
+  const privatePage = usePathname() === LIBRARY;
 
   useEffect(() => {
-    if (!hydrated) return; // do nothing until the stored decision is known
+    // Personal lists use a separate full document, without the analytics SDK.
+    if (!hydrated || privatePage) return;
     syncWebmasterID(document, state.analytics);
-  }, [hydrated, state.analytics]);
+  }, [hydrated, state.analytics, privatePage]);
 
   return null;
 }

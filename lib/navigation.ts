@@ -3,6 +3,7 @@ import { PRIMARY_NAV } from './site';
 export type Destination = { href: string; label: string };
 export const quickPaths: Destination[] = [
   { href: '/crops', label: 'Crops' },
+  { href: '/fertilizers', label: 'Fertilizers' },
   { href: '/crop-calendars', label: 'Calendars' },
   { href: '/countries', label: 'Countries' },
   { href: '/compare', label: 'Compare' },

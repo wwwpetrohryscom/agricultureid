@@ -11,6 +11,12 @@ export interface SearchItem {
 }
 
 const items: SearchItem[] = [
+  {
+    title: 'My AgricultureID',
+    href: '/my-agricultureid',
+    type: 'Saved pages & history',
+  },
+  { title: 'Fertilizers', href: '/fertilizers', type: 'Nutrients & grades' },
   { title: 'Crop calendars', href: '/crop-calendars', type: 'Seasons' },
   { title: 'Countries & regions', href: '/countries', type: 'Data' },
   {
@@ -101,7 +107,7 @@ export function HeaderSearch() {
 
   const results = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    if (!normalized) return items.slice(0, 6);
+    if (!normalized) return items;
     const combined = [
       ...items.filter((i) => i.title.toLowerCase().includes(normalized)),
       ...(lookup?.(normalized) ?? []),

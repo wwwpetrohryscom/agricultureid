@@ -10,7 +10,7 @@ const clean = (value: string) =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 const field =
-  'w-full min-w-0 rounded-lg border border-ink-200 bg-white px-3 py-3 text-base text-ink-900 focus:border-forest-700 focus:outline-offset-2';
+  'w-full min-w-0 rounded-lg border border-ink-200 bg-white px-3 py-3 text-base text-ink-900 placeholder:text-ink-500 focus:border-forest-700 focus:outline-offset-2';
 
 // Children remain server-rendered, including all links when scripting is off.
 export function BrowseList({
@@ -20,6 +20,7 @@ export function BrowseList({
   placeholder,
   groupLabel = 'All groups',
   pageSize = 12,
+  allowAlphabetical = false,
   layout = 'grid gap-3 sm:grid-cols-2 lg:grid-cols-3',
 }: {
   entries: Entry[];
@@ -28,8 +29,10 @@ export function BrowseList({
   placeholder: string;
   groupLabel?: string;
   pageSize?: number;
+  allowAlphabetical?: boolean;
   layout?: string;
 }) {
+  const [alphabetical, setAlphabetical] = useState(false);
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState('');
   const [limit, setLimit] = useState<number | null>(null);
@@ -58,6 +61,8 @@ export function BrowseList({
         (!group || item.group === group) &&
         needle.split(' ').every((t) => index[i]!.terms.includes(t)),
     );
+  if (allowAlphabetical && (alphabetical || group || needle))
+    matches.sort((a, b) => a.item.name.localeCompare(b.item.name, 'en'));
   if (needle) {
     const rank = (i: number) =>
       index[i]!.name === needle
@@ -78,7 +83,7 @@ export function BrowseList({
   return (
     <div className="mt-4" data-directory={label}>
       {limit !== null && (
-        <div className="mb-4 space-y-3">
+        <div className="mb-4 space-y-3 rounded-xl border border-forest-100 bg-forest-50 p-3 sm:p-4">
           <div className="flex flex-col gap-3 sm:flex-row">
             <label className="block min-w-0 flex-1">
               <span className="sr-only">{label}</span>
@@ -121,6 +126,18 @@ export function BrowseList({
                 ? 'Showing ' + shown.length + ' of ' + matches.length
                 : 'No matches. Try a shorter name or clear the filters.'}
             </span>
+            {allowAlphabetical && !query && !group && (
+              <button
+                type="button"
+                className="py-1 font-semibold text-forest-800 underline underline-offset-4"
+                onClick={() => {
+                  setAlphabetical(!alphabetical);
+                  setLimit(pageSize);
+                }}
+              >
+                {alphabetical ? 'Featured first' : 'Sort A–Z'}
+              </button>
+            )}
             {(query || group) && (
               <button
                 type="button"

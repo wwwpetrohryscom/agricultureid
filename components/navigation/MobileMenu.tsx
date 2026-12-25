@@ -90,6 +90,13 @@ export function MobileMenu({
                 {l.label}
               </SiteLink>
             ))}
+            <SiteLink
+              href="/my-agricultureid"
+              onClick={close}
+              className="rounded-lg bg-forest-800 px-3 py-3 text-sm font-semibold text-white"
+            >
+              My AgricultureID
+            </SiteLink>
           </nav>
           <SiteLink
             href="/explore"

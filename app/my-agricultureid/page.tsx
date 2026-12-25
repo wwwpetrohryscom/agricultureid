@@ -1,0 +1,55 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Container } from '@/components/ui/Container';
+import { Library } from '@/components/library/Library';
+import { LIBRARY } from '@/lib/library/store';
+import { buildMetadata } from '@/lib/seo/metadata';
+
+export const metadata: Metadata = {
+  ...buildMetadata({
+    title: 'My AgricultureID',
+    description:
+      'Keep saved profiles, calendars and Journal articles together in this browser and manage your optional reading history.',
+    path: LIBRARY,
+  }),
+  robots: { index: false, follow: true },
+};
+export default function LibraryPage() {
+  return (
+    <Container className="py-8 lg:py-12">
+      <p className="mb-3 text-sm text-ink-500">
+        <Link href="/" className="hover:underline">
+          Home
+        </Link>{' '}
+        / My AgricultureID
+      </p>
+      <h1 className="font-serif text-3xl font-bold text-forest-950 sm:text-4xl">
+        My AgricultureID
+      </h1>
+      <p className="mt-3 max-w-2xl text-ink-700">
+        Your saved pages and reading history stay in this browser. No sign-in
+        required.
+      </p>
+      <noscript>
+        <p className="mt-5">
+          Turn on JavaScript to use this library or{' '}
+          <Link href="/explore" className="underline">
+            browse all topics
+          </Link>
+          .
+        </p>
+      </noscript>
+      <Library />
+      <p className="mt-8 max-w-2xl text-sm leading-6 text-ink-600">
+        This list is shared with the Journal on this device. Clearing site data
+        or closing a private browsing session can erase it.{' '}
+        <Link
+          className="underline underline-offset-2"
+          href="/privacy#my-agricultureid"
+        >
+          Storage and privacy
+        </Link>
+      </p>
+    </Container>
+  );
+}

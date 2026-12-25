@@ -10,6 +10,12 @@ const tasks = [
     'M12 22V10 M12 16Q2 16 2 6Q12 6 12 16 M12 11Q12 2 22 2Q22 11 12 11',
   ],
   [
+    '/fertilizers',
+    'Fertilizers',
+    'Check nutrient content, grades and common forms',
+    'M8 3H16L14 7C15 9 20 12 20 18Q20 21 17 21H7Q4 21 4 18C4 12 9 9 10 7L8 3ZM9 7H15M9 15H15M12 12V18',
+  ],
+  [
     '/crop-calendars',
     'Crop calendars',
     'Find planting and harvest dates by country',
@@ -39,16 +45,22 @@ const tasks = [
     'Read analyses and follow the evidence',
     'M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21',
   ],
+  [
+    '/my-agricultureid',
+    'My AgricultureID',
+    'Open saved pages and recently viewed articles',
+    'M5 4Q5 3 6 3H18Q19 3 19 4V21L12 16.5L5 21Z',
+  ],
 ] as const;
 export function TaskLinks() {
   return (
     <nav aria-label="Start with a task">
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4">
+      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         {tasks.map(([href, title, note, d]) => (
           <li key={href}>
             <SiteLink
               href={href}
-              className="group flex h-full flex-col items-start gap-3 rounded-xl border border-ink-100 bg-white p-3 transition hover:border-forest-300 hover:shadow-sm sm:flex-row sm:p-5"
+              className="group flex h-full flex-col items-start gap-3 rounded-xl border border-ink-100 bg-white p-3 transition hover:border-forest-300 hover:shadow-sm sm:flex-row sm:p-4 lg:flex-col xl:flex-row"
             >
               <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest-50 text-forest-700 group-hover:bg-forest-100">
                 <svg
@@ -66,7 +78,7 @@ export function TaskLinks() {
                 </svg>
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block font-serif text-base font-bold leading-tight text-forest-950 sm:text-xl">
+                <span className="block font-serif text-base font-bold leading-tight text-forest-950 sm:text-lg">
                   {title}
                 </span>
                 <span className="mt-1.5 hidden text-sm leading-5 text-ink-600 sm:block">
@@ -74,7 +86,7 @@ export function TaskLinks() {
                 </span>
               </span>
               <span
-                className="hidden text-lg text-forest-600 lg:block"
+                className="hidden text-lg text-forest-600 2xl:block"
                 aria-hidden="true"
               >
                 →

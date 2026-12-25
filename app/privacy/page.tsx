@@ -11,7 +11,7 @@ import { CONSENT_STORAGE_KEY } from '@/lib/consent/config';
 
 const TITLE = 'Privacy Policy';
 const PATH = '/privacy';
-const EFFECTIVE_DATE = '2026-12-04';
+const EFFECTIVE_DATE = '2026-12-25';
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,
@@ -58,7 +58,10 @@ export default function PrivacyPage() {
         </p>
 
         <h2>Consent categories</h2>
-        <p>We separate technologies into two purposes:</p>
+        <p>
+          Privacy settings control the following categories. The library has
+          separate controls on My AgricultureID.
+        </p>
         <ul>
           <li>
             <strong>Necessary</strong> — always active and cannot be switched
@@ -158,6 +161,29 @@ export default function PrivacyPage() {
           browser caching; existing tabs do not instantly replace running code.
         </p>
 
+        <h2 id="my-agricultureid">My AgricultureID and Recently Viewed</h2>
+        <p>
+          When you choose Save, your browser keeps up to 200 page titles and
+          paths in <code>agricultureid_library_v1</code> in localStorage. The
+          main site and Journal share the same list. Recently Viewed is off by
+          default. If you turn it on, the same entry remembers your choice and
+          your last 20 distinct reference pages, tools and articles. The library
+          omits search terms, query parameters, URL fragments and visit times.
+        </p>
+        <p>
+          The library works independently of analytics. Its code does not upload
+          your lists or sync them across devices. Anyone using the same browser
+          profile can see them. Opening a page makes a normal website request as
+          described below.
+        </p>
+        <p>
+          In <a href={'/my-agricultureid'}>My AgricultureID</a> you can remove
+          one page, clear either list or turn history off and erase it. Saved
+          pages remain until you remove them or your browser clears site data.
+          To delete the library entry, clear saved pages and turn off history.
+          Browser storage restrictions or private browsing may prevent changes
+          from persisting.
+        </p>
         <h2>Information you send us</h2>
         <p>
           If you contact us by email, we receive your email address and the

@@ -1,3 +1,6 @@
+import { FieldCard } from '@/components/cards/FieldCard';
+import { FieldShelf } from '@/components/cards/FieldShelf';
+import { getContent } from '@/lib/content/registry';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
@@ -21,6 +24,18 @@ const HERO_IMAGE = {
   license: 'CC BY 4.0',
   licenseUrl: 'https://creativecommons.org/licenses/by/4.0/deed.en',
 } as const;
+
+function featured(type: 'crop' | 'fertilizer', slugs: string[]) {
+  return slugs.map((slug) => {
+    const item = getContent(type, slug);
+    if (
+      !item ||
+      !(item.contentType === 'crop' || item.contentType === 'fertilizer')
+    )
+      throw new Error('Missing featured guide ' + slug);
+    return <FieldCard key={item.id} item={item} />;
+  });
+}
 
 function formatDate(date: string): string {
   return new Intl.DateTimeFormat('en', {
@@ -137,6 +152,16 @@ export default function HomePage() {
           <TaskLinks />
         </Container>
       </section>
+      <Container className="border-b border-ink-100 py-8">
+        <FieldShelf
+          crops={featured('crop', ['wheat', 'maize', 'tomato'])}
+          fertilizers={featured('fertilizer', [
+            'urea',
+            'diammonium-phosphate',
+            'muriate-of-potash',
+          ])}
+        />
+      </Container>
       <Container className="py-9">
         <h2 className="font-serif text-2xl font-bold text-forest-950 sm:text-3xl">
           Browse by topic

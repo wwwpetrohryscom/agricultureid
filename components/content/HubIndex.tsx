@@ -1,3 +1,5 @@
+import { FieldCard } from '@/components/cards/FieldCard';
+import { cardSearch } from '@/lib/content/card-facts';
 import Link from 'next/link';
 import { BrowseList } from '@/components/navigation/BrowseList';
 import { ResearchLinks } from '@/components/navigation/ResearchLinks';
@@ -26,12 +28,25 @@ export function HubIndex({
   title,
   path,
   description,
-  items,
+  items: source,
   note,
   aside,
 }: HubIndexProps) {
+  const isField = path === '/crops' || path === '/fertilizers';
+  // Keep the first row useful for a first visit, with A–Z just one click away.
+  const picks =
+    path === '/crops'
+      ? ['wheat', 'maize', 'rice', 'potato', 'tomato', 'sunflower']
+      : ['urea', 'diammonium-phosphate', 'muriate-of-potash'];
+  const position = (item: AnyContent) => {
+    const index = picks.indexOf(item.slug);
+    return index === -1 ? picks.length : index;
+  };
+  const items = isField
+    ? [...source].sort((a, b) => position(a) - position(b))
+    : source;
   return (
-    <Container className="py-10 lg:py-12">
+    <Container className={isField ? 'py-5 lg:py-8' : 'py-10 lg:py-12'}>
       <JsonLd
         data={[
           webPageSchema({ name: title, description, path }),
@@ -45,51 +60,121 @@ export function HubIndex({
           }),
         ]}
       />
-      <PageIntro
-        eyebrow="Knowledge base"
-        title={title}
-        lead={description}
-        crumbs={pageBreadcrumbs(title, path)}
-      >
-        <p className="mt-4 text-sm text-ink-500">
-          {items.length} {items.length === 1 ? 'entry' : 'entries'} · every
-          entry is sourced and dated
-        </p>
-      </PageIntro>
+      {isField ? (
+        <header>
+          <nav
+            aria-label="Profile directories"
+            className="mb-5 flex flex-wrap items-center gap-2 text-sm text-forest-800"
+          >
+            <Link href="/" className="pr-1 text-ink-600 hover:underline">
+              Home
+            </Link>
+            <span aria-hidden="true">/</span>
+            {[
+              ['/crops', 'Crops'],
+              ['/fertilizers', 'Fertilizers'],
+            ].map(([href, name]) => (
+              <Link
+                key={href}
+                href={href!}
+                aria-current={path === href ? 'page' : undefined}
+                className={
+                  'rounded-lg px-3 py-2.5 font-semibold ' +
+                  (path === href
+                    ? 'bg-forest-800 text-white'
+                    : 'bg-forest-50 hover:bg-forest-100')
+                }
+              >
+                {name}
+              </Link>
+            ))}
+          </nav>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="font-serif text-3xl font-bold tracking-tight text-forest-950 sm:text-4xl">
+              {title}
+            </h1>
+            <span className="rounded-full bg-parchment-100 px-3 py-1 text-sm font-medium text-ink-700">
+              {items.length} profiles
+            </span>
+          </div>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-ink-700 sm:text-base">
+            {path === '/crops'
+              ? 'Find a crop by name or family. Open its calendar or save a profile for later.'
+              : 'Find a fertilizer by product, nutrient or grade. Check the product label for its actual composition.'}
+          </p>
+        </header>
+      ) : (
+        <PageIntro
+          eyebrow="Knowledge base"
+          title={title}
+          lead={description}
+          crumbs={pageBreadcrumbs(title, path)}
+        >
+          <p className="mt-4 text-sm text-ink-500">
+            {items.length} {items.length === 1 ? 'entry' : 'entries'} · every
+            entry is sourced and dated
+          </p>
+        </PageIntro>
+      )}
 
       {path === '/crops' && (
         <nav
           aria-label="Crop resources"
-          className="mt-4 flex flex-wrap gap-3 text-sm font-semibold text-forest-800"
+          className="mt-4 flex flex-wrap gap-2 text-sm font-semibold text-forest-800"
         >
           <Link
             href="/crop-calendars"
-            className="rounded-full bg-forest-50 px-4 py-2"
+            className="rounded-full bg-forest-50 px-2.5 py-2 sm:px-4"
           >
-            Crop calendars →
+            Calendars →
           </Link>
           <Link
             href="/cultivars"
-            className="rounded-full bg-forest-50 px-4 py-2"
+            className="rounded-full bg-forest-50 px-2.5 py-2 sm:px-4"
           >
             Varieties →
           </Link>
           <Link
             href="/compare#g-crop"
-            className="rounded-full bg-forest-50 px-4 py-2"
+            className="rounded-full bg-forest-50 px-2.5 py-2 sm:px-4"
           >
-            Compare crops →
+            Compare →
           </Link>
         </nav>
       )}
-      {path !== '/crops' && note && (
+      {path === '/fertilizers' && (
+        <nav
+          aria-label="Fertilizer resources"
+          className="mt-4 flex flex-wrap gap-2 text-sm font-semibold text-forest-800"
+        >
+          <Link
+            href="/tools/fertilizer-nutrient-calculator"
+            className="rounded-full bg-forest-50 px-3 py-2"
+          >
+            Nutrient calculator →
+          </Link>
+          <Link
+            href="/plant-nutrition"
+            className="rounded-full bg-forest-50 px-3 py-2"
+          >
+            Plant nutrition →
+          </Link>
+          <Link
+            href="/compare#g-fertilizer"
+            className="rounded-full bg-forest-50 px-3 py-2"
+          >
+            Compare →
+          </Link>
+        </nav>
+      )}
+      {!isField && note && (
         <p className="mt-3 max-w-3xl text-sm leading-6 text-ink-600">{note}</p>
       )}
       {aside && (
         <details className="mt-4 rounded-lg border border-ink-100 bg-white p-3">
           <summary className="cursor-pointer font-semibold text-forest-800">
             {path === '/crops'
-              ? 'Browse crop groups, families and verified names'
+              ? 'Crop groups, families and names'
               : 'More ways to explore ' + title.toLowerCase()}
           </summary>
           {path === '/crops' && note && (
@@ -102,29 +187,57 @@ export function HubIndex({
       )}
       {items.length > 0 ? (
         <BrowseList
+          allowAlphabetical={isField}
           label={'Filter ' + title.toLowerCase()}
-          placeholder={'Search ' + title.toLowerCase() + ' by name or topic'}
-          entries={items.map((i) => ({
-            name: i.title,
-            group: i.category,
-            keywords: [
-              i.scientificName,
-              ...(i.alternativeNames ?? []),
-              i.slug,
-              i.slug === 'maize' ? 'corn' : '',
-              i.slug === 'groundnut' ? 'peanut' : '',
-              i.slug === 'cassava' ? 'manioc' : '',
-            ].join(' '),
-          }))}
+          placeholder={
+            path === '/fertilizers'
+              ? 'Urea, nitrogen, 46-0-0…'
+              : path === '/crops'
+                ? 'Wheat, corn, Solanum…'
+                : 'Search ' + title.toLowerCase() + ' by name or topic'
+          }
+          groupLabel={
+            path === '/fertilizers'
+              ? 'All fertilizer classes'
+              : path === '/crops'
+                ? 'All crop groups'
+                : 'All groups'
+          }
+          layout={
+            isField ? 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3' : undefined
+          }
+          entries={items.map((i) => {
+            const { group, keywords } = cardSearch(i);
+            return {
+              name: i.title,
+              group,
+              keywords: [
+                keywords,
+                i.scientificName,
+                ...(i.alternativeNames ?? []),
+                i.slug,
+                i.slug === 'maize' ? 'corn' : '',
+                i.slug === 'groundnut' ? 'peanut' : '',
+                i.slug === 'cassava' ? 'manioc' : '',
+              ].join(' '),
+            };
+          })}
         >
-          {items.map((item) => (
-            <ContentCard key={item.id} item={item} />
-          ))}
+          {items.map((item) =>
+            item.contentType === 'crop' || item.contentType === 'fertilizer' ? (
+              <FieldCard key={item.id} item={item} />
+            ) : (
+              <ContentCard key={item.id} item={item} />
+            ),
+          )}
         </BrowseList>
       ) : (
         <p className="mt-8 text-ink-600">
           Entries in this section are in preparation.
         </p>
+      )}
+      {path === '/fertilizers' && note && (
+        <p className="mt-5 max-w-3xl text-sm leading-6 text-ink-600">{note}</p>
       )}
       <ResearchLinks path={path} />
     </Container>

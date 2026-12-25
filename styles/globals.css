@@ -127,6 +127,10 @@ html:has(article header details) {
 }
 
 @media (scripting: none) {
+  [data-save],
+  [data-library-loading] {
+    display: none !important;
+  }
   header button[aria-controls='site-search-panel'],
   header button[aria-controls='mobile-menu'],
   main form[role='search'][action='/search'],

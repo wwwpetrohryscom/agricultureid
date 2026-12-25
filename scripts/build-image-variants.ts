@@ -12,6 +12,8 @@
 import { mkdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
+import { cropsSorted, resolveImage } from '../lib/content/registry';
+import { thumbnail } from '../lib/content/card-facts';
 import {
   VARIANT_SOURCES,
   VARIANT_WIDTHS,
@@ -45,8 +47,28 @@ async function main(): Promise<void> {
       written++;
     }
   }
+  // Derive one compact card image per licensed photo. Credits and the
+  // original image stay on the linked crop profile.
+  for (const crop of cropsSorted()) {
+    const image = resolveImage(crop);
+    if (!image) continue;
+    const input = join(PUBLIC, image.src),
+      output = join(PUBLIC, thumbnail(crop.slug));
+    if (
+      existsSync(output) &&
+      statSync(output).mtimeMs >= statSync(input).mtimeMs
+    ) {
+      skipped++;
+      continue;
+    }
+    await sharp(input)
+      .resize(480, 270, { fit: 'cover', position: 'centre' })
+      .webp({ quality: 76 })
+      .toFile(output);
+    written++;
+  }
   console.log(
-    `image-variants: ${VARIANT_SOURCES.length} source(s), ${written} written, ${skipped} up to date`,
+    `image-variants: hero and crop cards, ${written} written, ${skipped} up to date`,
   );
 }
 
