@@ -1,3 +1,4 @@
+import { seedNeeds, ledger } from './operations';
 import type { Plan } from './planner';
 import { hectares } from './planner';
 import {
@@ -21,6 +22,7 @@ export function buildReport(
   cropName: (slug: string) => string,
   date: string,
   includeNotes = false,
+  movementNotes = false,
 ): Report {
   const fields = plan.fields.filter((f) => !field || field === f.id);
   const names = new Map(fields.map((f) => [f.id, f.name]));
@@ -41,6 +43,14 @@ export function buildReport(
   const scope =
     (field ? fieldName(field) : 'All fields') + ' · ' + (year ?? 'All years');
   const sheets: Sheet[] = [];
+  const seeds = books.flatMap((b) =>
+    (b.seeds ?? []).map((row) => ({ row, b })),
+  );
+  const samples = (plan.tests ?? [])
+    .filter((t) => included(t.field, Number(t.day.slice(0, 4))))
+    .sort((a, b) => a.day.localeCompare(b.day));
+  // Stock is farm-wide. It cannot be attributed to individual fields or harvest years.
+  const stock = !field && !year ? (plan.stock ?? []) : [];
   function table(title: string, columns: string[], rows: Cell[][]) {
     sheets.push({ title, columns, rows });
   }
@@ -53,14 +63,16 @@ export function buildReport(
       'Other costs',
       'Costs',
       'Net result',
+      ...(seeds.length ? ['Seed plan cost'] : []),
     ],
     byCurrency(books).map((g) => [
       g.currency,
       g.revenue,
       g.fertilizer,
-      rounded(g.cost - g.fertilizer, g.currency),
+      rounded(g.cost - g.fertilizer - g.seed, g.currency),
       g.cost,
       g.profit,
+      ...(seeds.length ? [g.seed] : []),
     ]),
   );
   table(
@@ -224,6 +236,120 @@ export function buildReport(
       hectares(f),
     ]),
   );
+  if (seeds.length)
+    table(
+      'Seed plans',
+      [
+        'Field',
+        'Year',
+        'Crop',
+        'Lot',
+        'kg/ha',
+        'Seed kg',
+        'Bag kg',
+        'Bags',
+        'Currency',
+        'Price/kg',
+        'Cost',
+      ],
+      seeds.map(({ row, b }) => {
+        const t = seedNeeds(row, b.ha);
+        return [
+          fieldName(b.field),
+          b.year,
+          cropName(row.crop),
+          row.label,
+          t.rate,
+          t.kg,
+          row.bag,
+          t.bags,
+          b.currency,
+          row.price,
+          rounded(t.cost, b.currency),
+        ];
+      }),
+    );
+  if (samples.length)
+    table(
+      'Soil tests',
+      [
+        'Field',
+        'Date',
+        'Depth cm',
+        'Method',
+        'pH',
+        'Organic %',
+        'NO3-N mg/kg',
+        'P mg/kg',
+        'K mg/kg',
+      ],
+      samples.map((t) => [
+        fieldName(t.field),
+        t.day,
+        t.depth,
+        t.method,
+        t.ph,
+        t.organic,
+        t.n,
+        t.p,
+        t.k,
+      ]),
+    );
+  if (stock.length) {
+    table(
+      'Inventory',
+      [
+        'Item',
+        'Category',
+        'Profile',
+        'Unit',
+        'Opening',
+        'On hand',
+        'Low at',
+        'Status',
+      ],
+      stock.map((item) => {
+        const { onHand, low } = ledger(item);
+        return [
+          item.label,
+          item.category,
+          item.target
+            ? item.category === 'Fertilizer'
+              ? item.target
+              : cropName(item.target)
+            : '',
+          item.unit,
+          item.opening,
+          onHand,
+          item.minimum,
+          onHand === 0 ? 'Empty' : low ? 'Low' : 'In stock',
+        ];
+      }),
+    );
+    table(
+      'Stock movements',
+      [
+        'Item',
+        'Date',
+        'Type',
+        'Quantity',
+        'Unit',
+        'Balance',
+        ...(movementNotes ? ['Notes'] : []),
+      ],
+      stock.flatMap((item) =>
+        ledger(item).history.map((m) => [
+          item.label,
+          m.day,
+          m.kind === 'in' ? 'Received' : 'Used',
+          m.quantity,
+          item.unit,
+          m.balance,
+          ...(movementNotes ? [m.note] : []),
+        ]),
+      ),
+    );
+  }
   table(
     'About',
     ['Report', 'Details'],
@@ -236,7 +362,7 @@ export function buildReport(
       ],
       [
         'Budget',
-        'Income entered less planned fertilizer and other costs. No exchange rate applied.',
+        'Income less planned seed, fertilizer and manual costs. Seed cost uses required kg. Currencies are separate.',
       ],
       [
         'Ratios',
@@ -250,6 +376,25 @@ export function buildReport(
         'Missing data',
         'Blank numeric cells are unknown or undefined. Zero is a measured value. Only recorded yields contribute to production.',
       ],
+      ...(samples.length
+        ? [
+            [
+              'Soil',
+              'Depth is measured from the surface. Nutrient units are mg/kg. Compare only equivalent lab methods.',
+            ],
+          ]
+        : []),
+      ...(stock.length
+        ? [
+            [
+              'Inventory',
+              'All fields and all years only. Plans do not change physical stock. ' +
+                (movementNotes
+                  ? 'Includes movement notes.'
+                  : 'Movement notes omitted.'),
+            ],
+          ]
+        : []),
       [
         'Privacy',
         includeNotes

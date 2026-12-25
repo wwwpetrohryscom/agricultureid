@@ -21,10 +21,19 @@ export function FarmReports({
   const [notes, setNotes] = useState(false),
     [busy, setBusy] = useState(''),
     [status, setStatus] = useState('');
-  const report = buildReport(plan, field, year, cropName, todayKey(), notes);
+  const [movementNotes, setMovementNotes] = useState(false);
+  const report = buildReport(
+    plan,
+    field,
+    year,
+    cropName,
+    todayKey(),
+    notes,
+    movementNotes,
+  );
   const summary = report.sheets[0]!.rows;
   function count(name: string) {
-    return report.sheets.find((s) => s.title === name)!.rows.length;
+    return report.sheets.find((s) => s.title === name)?.rows.length ?? 0;
   }
   async function download(ext: 'pdf' | 'xlsx') {
     setBusy(ext);
@@ -68,7 +77,11 @@ export function FarmReports({
             ['Tasks', String(count('Tasks'))],
             [
               'Budget entries',
-              String(count('Other entries') + count('Fertilizers')),
+              String(
+                count('Other entries') +
+                  count('Fertilizers') +
+                  count('Seed plans'),
+              ),
             ],
           ]}
         />
@@ -91,6 +104,27 @@ export function FarmReports({
           />
           Include season notes
         </label>
+        {!!count('Stock movements') && (
+          <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
+            <input
+              type="checkbox"
+              className="h-5 w-5 accent-forest-800"
+              checked={movementNotes}
+              onChange={(e) => {
+                setMovementNotes(e.target.checked);
+                setStatus('');
+              }}
+            />
+            Include movement notes
+          </label>
+        )}
+        {!!plan.stock?.length && (
+          <p className={hint}>
+            {count('Inventory')
+              ? 'Includes farm-wide stock and its movement history.'
+              : 'For inventory, select All fields and All years.'}
+          </p>
+        )}
         <div className="mt-2 flex flex-wrap gap-2">
           <button
             className={primary + ' disabled:opacity-60'}
@@ -123,9 +157,9 @@ export function FarmReports({
       <div className={panel + ' mt-4'}>
         <h3 className={title}>Report contents</h3>
         <p className={hint + ' mt-2'}>
-          PDF skips empty sections. Excel includes all nine sheets. The year
-          applies to harvests, budgets and task dates. Field details reflect the
-          current plan.
+          PDF skips empty sections. Excel includes {report.sheets.length}{' '}
+          sheets. The year applies to harvests, budgets, task dates and soil
+          sample dates. Field details reflect the current plan.
         </p>
         <ul className="mt-2 divide-y divide-ink-100">
           {report.sheets.map((s) => (

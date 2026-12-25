@@ -11,6 +11,7 @@ import {
   type Field,
   type Season,
 } from '@/lib/library/planner';
+import { Dashboard } from './Dashboard';
 import { Business, isTool, type Tool } from './Business';
 import { Seasons } from './Seasons';
 import { CalendarExport } from './CalendarExport';
@@ -239,10 +240,16 @@ export function Planner({ view, profiles }: Props) {
       <div className="w-full rounded-xl bg-amber-50 p-3 text-sm text-ink-900">
         <p className="mb-2 break-words">
           Delete {label}?{' '}
+          {type === 'field' && plan.tests?.some((t) => t.field === key) && (
+            <strong>
+              Linked soil tests will also be deleted. Save a backup first.{' '}
+            </strong>
+          )}
           {!!accounts && (
             <strong>
-              Removing this field also deletes its fertilizer, income and cost
-              records for {accounts} budget year(s). Save a backup first.{' '}
+              Removing this field also deletes its seed, fertilizer, income and
+              cost records for {accounts} budget year(s). Save a backup
+              first.{' '}
             </strong>
           )}
           {records > 0 && (
@@ -303,38 +310,6 @@ export function Planner({ view, profiles }: Props) {
       ))}
     </div>
   );
-  const upcoming = (
-    <div className="mt-4">
-      <h3 className={title}>Next tasks</h3>
-      {pending.length ? (
-        <ul className="mt-1 divide-y divide-ink-100">
-          {pending.slice(0, 3).map((t) => (
-            <li key={t.id} className={bar + ' py-2 text-sm'}>
-              <span className="min-w-0 break-words">
-                {t.label} ·{' '}
-                {fields.find((f) => f.id === t.field)?.name || 'General'}
-              </span>
-              <time
-                className={
-                  t.day < today
-                    ? 'font-semibold text-amber-900'
-                    : 'font-semibold text-forest-800'
-                }
-                dateTime={t.day}
-              >
-                {t.day < today ? 'Overdue · ' : ''}
-                {dateText(t.day, true)}
-              </time>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className={small + ' mt-1'}>
-          No open tasks. Add a date for sowing, scouting or harvest.
-        </p>
-      )}
-    </div>
-  );
   if (!ready)
     return (
       <p className={small + ' my-4'} role={error ? 'alert' : 'status'}>
@@ -368,46 +343,16 @@ export function Planner({ view, profiles }: Props) {
     );
   if (view === 'farm')
     return (
-      <section className={panel + ' mb-4'} aria-label="Farm plan">
-        <h3 className={title + ' mb-3'}>Fieldwork</h3>
-        {totals}
-        {upcoming}
-        <p className={small + ' mt-3'}>
-          {plan.seasons?.filter((r) => r.status === 'recorded').length ?? 0}{' '}
-          recorded seasons ·{' '}
-          {plan.seasons?.filter((r) => r.status === 'planned').length ?? 0}{' '}
-          planned seasons
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <a className={primary} href="#fields">
-            My Fields →
-          </a>
-          <a className={btn} href="#calendar">
-            My Farm Calendar →
-          </a>
-          <a className={btn} href="#history">
-            Field history →
-          </a>
-          <a className={btn} href="#rotation">
-            Crop rotation →
-          </a>
-          <a className={btn} href="#fertilizer-plan">
-            Fertilizer plan →
-          </a>
-          <a className={btn} href="#economics">
-            Farm economics →
-          </a>
-          <a className={btn} href="#yields">
-            Yield analytics →
-          </a>
-          <a className={btn} href="#reports">
-            Farm reports →
-          </a>
-          <a className={btn} href="#backup">
-            Backup &amp; Restore →
-          </a>
-        </div>
-      </section>
+      <Dashboard
+        key={changed}
+        plan={plan}
+        save={save}
+        profiles={profiles}
+        today={today}
+        pending={pending}
+        totals={totals}
+        error={error}
+      />
     );
   if (view === 'history' || view === 'rotation') {
     const active = field ?? fields[0];
@@ -691,6 +636,25 @@ export function Planner({ view, profiles }: Props) {
                         >
                           Budget →
                         </a>
+                        {(
+                          [
+                            ['seed-plan', 'Seed plan'],
+                            ['soil-tests', 'Soil tests'],
+                          ] as const
+                        ).map(([tab, label]) => (
+                          <a
+                            key={tab}
+                            href={'#' + tab}
+                            aria-label={label + ' for ' + f.name}
+                            className={
+                              link +
+                              ' inline-flex min-h-11 items-center text-sm'
+                            }
+                            onClick={() => setFilter(f.id)}
+                          >
+                            {label} →
+                          </a>
+                        ))}
                       </div>
                     </div>
                   )}

@@ -184,11 +184,11 @@ export default function PrivacyPage() {
           area, unit, chosen crop and soil, task dates, labels, completion
           status, local record IDs, crop sequences, season dates, reported
           yields and notes. These entries are separate from bookmarks and
-          browsing history. Delete fields and tasks individually to remove the
-          plan. Deleting a field removes its history, rotation records,
-          fertilizer plans and financial entries and keeps its tasks under
-          General. Clearing site data also deletes the plan. There is no account
-          backup.
+          browsing history. Delete fields, tasks and inventory items
+          individually to remove the plan. Deleting a field removes its history,
+          rotation records, soil tests, seed plans, fertilizer plans and
+          financial entries and keeps its tasks under General. Clearing site
+          data also deletes the plan. There is no account backup.
         </p>
         <p>
           My Fertilizer Plan and My Farm Economics save budget areas, currency,
@@ -198,6 +198,14 @@ export default function PrivacyPage() {
           site and generates PDF and Excel files in your browser. These
           downloads are unencrypted and may include private names and financial
           records. Season notes are optional.
+        </p>
+        <p>
+          My Seed Plan uses seed rates or plant targets, lot details, bag sizes
+          and prices. My Soil Tests stores sample dates, lab methods, depths and
+          results. My Farm Inventory stores products, balances, thresholds,
+          movements and optional notes. These records are part of the same local
+          plan. Farm-wide stock remains when you remove a field. Full reports
+          may include stock history. Movement notes are optional in reports.
         </p>
         <p>
           Backup &amp; Restore creates an unencrypted JSON file with your plan

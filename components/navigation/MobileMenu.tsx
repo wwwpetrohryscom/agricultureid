@@ -143,7 +143,10 @@ export function MobileMenu({
             </a>
             {(
               [
+                ['seed-plan', 'Seed plan'],
                 ['fertilizer-plan', 'Fertilizer plan'],
+                ['soil-tests', 'Soil tests'],
+                ['inventory', 'Inventory'],
                 ['economics', 'Farm economics'],
                 ['yields', 'Yield analytics'],
                 ['reports', 'Farm reports'],
@@ -159,7 +162,7 @@ export function MobileMenu({
               </a>
             ))}
             <a
-              className="col-span-2 flex min-h-11 items-center justify-center rounded-lg border border-forest-100 font-semibold"
+              className="flex min-h-11 items-center justify-center rounded-lg border border-forest-100 text-center font-semibold"
               onClick={close}
               href="/my-agricultureid#backup"
             >

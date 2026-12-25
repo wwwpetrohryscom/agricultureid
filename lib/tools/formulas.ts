@@ -1,3 +1,4 @@
+import { seedsPerSquareMetre, seedKgPerHectare } from './seed-rate';
 import type { CalcFormula } from '@/types/tools';
 import { COMMODITY_FORMULAS } from '@/lib/tools/formulas-commodity';
 import { YIELD_FORMULAS } from '@/lib/tools/formulas-yield';
@@ -153,11 +154,7 @@ export const FORMULAS: CalcFormula[] = [
     ],
     lastReviewedAt: REVIEWED,
     compute: (i) => {
-      const g = n(i, 'germ') / 100;
-      const e = n(i, 'estab') / 100;
-      if (g <= 0 || e <= 0)
-        throw new Error('Germination and establishment must be > 0');
-      return n(i, 'plants') / (g * e);
+      return seedsPerSquareMetre(n(i, 'plants'), n(i, 'germ'), n(i, 'estab'));
     },
   },
   {
@@ -183,7 +180,7 @@ export const FORMULAS: CalcFormula[] = [
       { inputs: { seeds: 39.2157, tsw: 45 }, expect: 17.647, tolerance: 0.01 },
     ],
     lastReviewedAt: REVIEWED,
-    compute: (i) => (n(i, 'seeds') * n(i, 'tsw')) / 100,
+    compute: (i) => seedKgPerHectare(n(i, 'seeds'), n(i, 'tsw')),
   },
   {
     formulaId: 'plant-density',

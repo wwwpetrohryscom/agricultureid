@@ -194,6 +194,7 @@ export function Budget({
           <div className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
             {[
               ['Fertilizers', fmt(t.fertilizer)],
+              ...(book.seeds?.length ? [['Seed plan', fmt(t.seed)]] : []),
               ['Other costs', fmt(t.other)],
               ['Profit margin', percent(t.margin)],
               ['Return on cost', percent(t.roi)],
@@ -208,9 +209,9 @@ export function Budget({
             ))}
           </div>
           <p className={hint + ' mt-3'}>
-            Budget result = income entered − other costs − planned fertilizer
-            cost. Margin divides this result by income. Return on cost divides
-            it by costs. A dash indicates a zero denominator.
+            Budget result = income entered − other costs − planned seed and
+            fertilizer costs. Margin divides this result by income. Return on
+            cost divides it by costs. A dash indicates a zero denominator.
           </p>
         </>
       )}
@@ -285,6 +286,22 @@ export function Budget({
         <h3 className={title}>
           {inputs ? 'Planned applications' : 'Income and costs'}
         </h3>
+        {!inputs && !!book.seeds?.length && (
+          <div className={line + ' mt-3 border-b border-ink-100 py-2 text-sm'}>
+            <a className="font-semibold underline" href="#seed-plan">
+              Seed plan · {book.seeds.length}
+            </a>
+            <strong>{fmt(t.seed)}</strong>
+          </div>
+        )}
+        {!inputs &&
+          !!book.seeds?.length &&
+          book.entries.some((e) => e.category === 'Seed') && (
+            <p className="mt-2 text-sm text-amber-900">
+              This budget includes both a seed plan and manual seed costs. Check
+              for duplicate expenses.
+            </p>
+          )}
         {!inputs && !!book.inputs.length && (
           <div className={line + ' mt-3 border-b border-ink-100 py-2 text-sm'}>
             <a

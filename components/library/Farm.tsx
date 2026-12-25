@@ -114,13 +114,19 @@ export function Farm({
     <section aria-label="My Farm Dashboard" className="mt-5">
       <div className="mb-4 rounded-2xl bg-forest-900 p-5 text-white sm:p-7">
         <h2 className="font-serif text-2xl font-bold text-white sm:text-3xl">
-          My Farm Dashboard
+          My Farm Dashboard 2.0
         </h2>
         <p className="mt-2 text-sm leading-6 text-forest-50">
-          Plan fieldwork and keep your crops, fertilizers, calendars and tools
-          in one place. Select a bookmark to add or remove a page.
+          Review one harvest year, then check today’s tasks and stock across
+          your farm.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
+          <a className={button} href="#fields">
+            Fields →
+          </a>
+          <a className={button} href="#inventory">
+            Inventory →
+          </a>
           <a className={button} href="#crops">
             Manage crops →
           </a>

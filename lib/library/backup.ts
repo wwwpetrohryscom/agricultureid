@@ -1,3 +1,4 @@
+import { hasFarm, isV3, targetPath } from './operations';
 import { PLAN_KEY, readPlan, type Plan } from './planner';
 import { KEY, decode, readable, MAX_SAVED, type Entry } from './store';
 
@@ -5,7 +6,7 @@ export const backupLimit = 12 * 1024 * 1024;
 type Records = { plan: Plan; saved: Entry[] };
 export type Backup = Records & {
   format: 'AgricultureID';
-  version: 1 | 2;
+  version: 1 | 2 | 3;
   created: string;
 };
 export type Snapshot = { farm: string | null; library: string | null };
@@ -36,11 +37,14 @@ export function localRecords(snapshot: Snapshot): Records {
     snapshot.library === null ? { saved: [] } : JSON.parse(snapshot.library);
   return { plan: readPlan(snapshot.farm), saved: savedPages(lib.saved) };
 }
+function fileVersion(plan: Plan) {
+  return isV3(plan) ? 3 : plan.books?.length ? 2 : 1;
+}
 export function exportBackup(snapshot: Snapshot): Backup {
   const { plan, saved } = localRecords(snapshot);
   return {
     format: 'AgricultureID',
-    version: plan.books?.length ? 2 : 1,
+    version: fileVersion(plan),
     created: new Date().toISOString(),
     plan,
     saved,
@@ -51,7 +55,7 @@ export function importBackup(text: string, profiles: Set<string>): Backup {
   const file = JSON.parse(text.replace(/^\uFEFF/, ''));
   if (
     file?.format !== 'AgricultureID' ||
-    (file.version !== 1 && file.version !== 2) ||
+    ![1, 2, 3].includes(file.version) ||
     typeof file.created !== 'string' ||
     new Date(file.created).toISOString() !== file.created ||
     !file.plan
@@ -59,7 +63,13 @@ export function importBackup(text: string, profiles: Set<string>): Backup {
     throw Error('Invalid format');
   const plan = readPlan(JSON.stringify(file.plan));
   if (
-    (plan.books?.length ? 2 : 1) !== file.version ||
+    fileVersion(plan) !== file.version ||
+    plan.stock?.some(
+      (item) => item.target && !profiles.has(targetPath(item)),
+    ) ||
+    plan.books?.some((b) =>
+      b.seeds?.some((s) => !profiles.has('/crops/' + s.crop)),
+    ) ||
     plan.books?.some((b) =>
       b.inputs.some((i) => !profiles.has('/fertilizers/' + i.product)),
     )
@@ -95,7 +105,7 @@ export function restore(
   if (current.farm !== expected.farm || current.library !== expected.library)
     throw Error('Your data changed after the preview. Select the file again.');
   const nextFarm = farm
-    ? file.plan.fields.length || file.plan.tasks.length
+    ? hasFarm(file.plan)
       ? JSON.stringify(file.plan)
       : null
     : current.farm;

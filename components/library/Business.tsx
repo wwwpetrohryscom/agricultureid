@@ -1,5 +1,8 @@
 'use client';
-import { useState } from 'react';
+import { SeedPlan } from './SeedPlan';
+import { SoilTests } from './SoilTests';
+import { Inventory } from './Inventory';
+import { useHarvestYear } from './HarvestYear';
 import { type Plan } from '@/lib/library/planner';
 import type { FarmProfile } from './Farm';
 import { title, primary, panel, control } from './PlanForms';
@@ -8,13 +11,25 @@ import { YieldAnalytics } from './YieldAnalytics';
 import { FarmReports } from './FarmReports';
 import { hint } from './AccountForms';
 export const tools = {
+  'seed-plan': [
+    'My Seed Plan',
+    'Calculate seed needs and costs by field and harvest year. Compare them with your current inventory.',
+  ],
+  'soil-tests': [
+    'My Soil Tests',
+    'Track lab results over time for one field, including sample depth, method and units.',
+  ],
+  inventory: [
+    'My Farm Inventory',
+    'Track stock across the farm. Record receipts and usage without changing budgets or field plans.',
+  ],
   'fertilizer-plan': [
     'My Fertilizer Plan',
     'Plan product quantities and label nutrients for one field and harvest year.',
   ],
   economics: [
     'My Farm Economics',
-    'Track income and costs for the harvest year. Planned fertilizer is counted once.',
+    'Track income and costs for the harvest year. Planned seed and fertilizer costs are included.',
   ],
   yields: [
     'My Yield Analytics',
@@ -46,18 +61,20 @@ export function Business({
   select: (id: string) => void;
   year: number;
 }) {
-  const [chosen, setChosen] = useState(year);
-  const [allYears, setAllYears] = useState(true);
+  const { chosen, choose, selected } = useHarvestYear(year);
+  const allYears = !selected;
   const budget = view === 'fertilizer-plan' || view === 'economics';
+  const single = budget || view === 'seed-plan' || view === 'soil-tests';
   const active =
     plan.fields.find((f) => f.id === field) ??
-    (budget ? plan.fields[0] : undefined);
+    (single ? plan.fields[0] : undefined);
   const years = [
     ...new Set([
       chosen,
       ...Array.from({ length: 31 }, (_, i) => year + 10 - i),
       ...(plan.books?.map((b) => b.year) ?? []),
       ...(plan.seasons?.map((s) => s.year) ?? []),
+      ...(plan.tests ?? []).map((t) => Number(t.day.slice(0, 4))),
       ...plan.tasks.map((t) => Number(t.day.slice(0, 4))),
     ]),
   ].sort((a, b) => b - a);
@@ -73,7 +90,17 @@ export function Business({
     <section className="mt-5 min-w-0" aria-label={name}>
       <h2 className="font-serif text-2xl font-bold text-forest-950">{name}</h2>
       <p className={hint + ' mt-2'}>{details}</p>
-      {noFields ? (
+      {view === 'inventory' ? (
+        <Inventory
+          plan={plan}
+          save={save}
+          profiles={profiles}
+          showAll={() => {
+            select('');
+            choose(undefined);
+          }}
+        />
+      ) : noFields ? (
         <div className={panel + ' mt-4'}>
           <h3 className={title}>Start with a field</h3>
           <p className={hint + ' my-2'}>
@@ -93,7 +120,7 @@ export function Business({
                 value={active?.id ?? ''}
                 onChange={(e) => select(e.target.value)}
               >
-                {!budget && <option value="">All fields</option>}
+                {!single && <option value="">All fields</option>}
                 {plan.fields.map((f) => (
                   <option key={f.id} value={f.id}>
                     {f.name}
@@ -101,15 +128,14 @@ export function Business({
                 ))}
               </select>
             </label>
-            {view !== 'yields' && (
+            {view !== 'yields' && view !== 'soil-tests' && (
               <label className="min-w-32">
                 Harvest year
                 <select
                   className={control}
                   value={view === 'reports' && allYears ? '' : chosen}
                   onChange={(e) => {
-                    setAllYears(!e.target.value);
-                    if (e.target.value) setChosen(Number(e.target.value));
+                    choose(e.target.value ? Number(e.target.value) : undefined);
                   }}
                 >
                   {view === 'reports' && <option value="">All years</option>}
@@ -120,7 +146,19 @@ export function Business({
               </label>
             )}
           </div>
-          {budget && active ? (
+          {view === 'soil-tests' && active ? (
+            <SoilTests key={active.id} field={active} plan={plan} save={save} />
+          ) : view === 'seed-plan' && active ? (
+            <SeedPlan
+              key={active.id + ':' + chosen}
+              year={chosen}
+              field={active}
+              plan={plan}
+              profiles={profiles}
+              cropName={cropName}
+              save={save}
+            />
+          ) : budget && active ? (
             <Budget
               key={view + active.id + chosen}
               field={active}

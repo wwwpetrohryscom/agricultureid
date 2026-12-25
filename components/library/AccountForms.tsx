@@ -19,11 +19,11 @@ import { useLibrary } from './LibraryControls';
 import { primary, btn, title, control, id } from './PlanForms';
 export const hint = 'text-sm font-normal leading-6 text-ink-600';
 export const line = 'flex flex-wrap items-center justify-between gap-2';
-const box =
+export const box =
   'mt-4 grid min-w-0 grid-cols-1 gap-4 rounded-2xl border border-forest-200 bg-forest-50 p-4 text-sm font-semibold text-forest-900 sm:grid-cols-2 sm:p-5 [&_label]:min-w-0';
-const note =
+export const note =
   'min-w-0 break-words rounded-xl bg-white p-3 leading-6 sm:col-span-2';
-function Buttons({
+export function Buttons({
   text,
   cancel,
   error,
@@ -48,7 +48,7 @@ function Buttons({
     </div>
   );
 }
-function Quantity({
+export function Quantity({
   label,
   value,
   change,
@@ -376,8 +376,8 @@ export function EntryForm({
         )}
         {!income && (
           <p className={hint}>
-            Fertilizer plan costs are already included. Only add other costs
-            here.
+            Seed and fertilizer plan costs are already included. Only enter
+            additional costs here.
           </p>
         )}
       </div>

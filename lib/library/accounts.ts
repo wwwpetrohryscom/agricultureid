@@ -1,3 +1,4 @@
+import { type SeedRow, seedNeeds, readSeeds } from './operations';
 import type { Field, Plan } from './planner';
 export const hectares = (f: Field) =>
   f.area * (f.unit === 'ac' ? 0.40468564224 : 1);
@@ -84,6 +85,7 @@ export type Book = {
   ha: number;
   inputs: Application[];
   entries: Entry[];
+  seeds?: SeedRow[];
 };
 export const units = ['total', 't', 'kg', 'ha', 'hours', 'units'];
 export const num = (n: number) =>
@@ -178,8 +180,18 @@ export function readBooks(
         return { id, category, label, quantity, price, unit };
       },
     );
-    if (!entries.length && !inputs.length) throw Error('Empty budget');
-    const result = { field, year, currency, ha, inputs, entries };
+    const seeds = readSeeds(book.seeds, ha, check);
+    if (!entries.length && !inputs.length && !seeds.length)
+      throw Error('Empty budget');
+    const result = {
+      field,
+      year,
+      currency,
+      ha,
+      inputs,
+      entries,
+      ...(seeds.length ? { seeds } : {}),
+    };
     const summary = totals(result);
     if (![summary.revenue, summary.cost].every((n) => amount(n)))
       throw Error('Total outside supported range');
@@ -190,7 +202,8 @@ export function updateBook(plan: Plan, book: Book): Plan {
   const books = (plan.books ?? []).filter(
     (b) => b.field !== book.field || b.year !== book.year,
   );
-  if (book.entries.length || book.inputs.length) books.push(book);
+  if (book.entries.length || book.inputs.length || book.seeds?.length)
+    books.push(book);
   return { ...plan, books };
 }
 export function inputTotals(
@@ -212,6 +225,12 @@ export function totals(book: Book) {
   const rows = book.inputs.map((a) => inputTotals(a, book));
   const round = (n: number) => rounded(n, book.currency);
   const fertilizer = round(rows.reduce((sum, r) => sum + r.cost, 0));
+  const seed = round(
+    (book.seeds ?? []).reduce(
+      (n, s) => n + round(seedNeeds(s, book.ha).cost),
+      0,
+    ),
+  );
   const sum = (income: boolean) =>
     round(
       book.entries
@@ -220,7 +239,7 @@ export function totals(book: Book) {
     );
   const revenue = sum(true),
     other = sum(false),
-    cost = round(fertilizer + other);
+    cost = round(fertilizer + other + seed);
   const profit = round(revenue - cost);
   function weight(k: 'n' | 'p' | 'k' | 'kg') {
     if (rows.some((r) => r[k] === null)) return null;
@@ -228,6 +247,7 @@ export function totals(book: Book) {
   }
   return {
     fertilizer,
+    seed,
     other,
     cost,
     revenue,
@@ -250,6 +270,7 @@ export function byCurrency(books: Book[]) {
       cost: number;
       profit: number;
       fertilizer: number;
+      seed: number;
     }
   >();
   for (const book of books) {
@@ -261,8 +282,15 @@ export function byCurrency(books: Book[]) {
         cost: 0,
         profit: 0,
         fertilizer: 0,
+        seed: 0,
       };
-    for (const k of ['revenue', 'cost', 'profit', 'fertilizer'] as const)
+    for (const k of [
+      'revenue',
+      'cost',
+      'profit',
+      'fertilizer',
+      'seed',
+    ] as const)
       g[k] = rounded(g[k] + t[k], currency);
     groups.set(currency, g);
   }

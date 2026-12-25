@@ -1,5 +1,6 @@
 'use client';
 import { tools, isTool, type Tool } from './Business';
+import { HarvestYear } from './HarvestYear';
 import { Backup } from './Backup';
 import { Planner } from './Planner';
 import { Farm, farmEntries, type FarmProfile, type FarmView } from './Farm';
@@ -32,13 +33,19 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
     | 'recent'
     | 'saved'
   >('saved');
+  const [year, choose] = useState<number>();
+  const content = useRef<HTMLDivElement>(null);
   const dashboard = useRef<HTMLDivElement>(null);
   useEffect(() => {
     // Keep in-page navigation usable from the bottom of long histories.
     const node = dashboard.current;
+    if (ready && (view === 'farm' || isTool(view))) {
+      content.current?.scrollIntoView({ block: 'start' });
+      return;
+    }
     if (node && node.getBoundingClientRect().top < -80)
       node.scrollIntoView({ block: 'start' });
-  }, [view]);
+  }, [view, ready]);
   const historyTab = view === 'recent';
   const libraryTab = historyTab || view === 'saved';
   const [query, setQuery] = useState('');
@@ -95,7 +102,7 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
       </p>
     );
   return (
-    <div ref={dashboard} className="mt-6 scroll-mt-14">
+    <div ref={dashboard} tabIndex={-1} className="mt-6 scroll-mt-14">
       <nav
         aria-label="Farm collections"
         className="mb-2 grid grid-cols-2 gap-2 sm:grid-cols-3"
@@ -180,26 +187,41 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
           </a>
         ))}
       </nav>
-      <nav
-        aria-label="Farm business"
-        className="mb-2 grid grid-cols-2 gap-2 lg:grid-cols-4"
-      >
-        {Object.entries(tools).map(([id, [label]]) => (
-          <a
-            key={id}
-            href={'#' + id}
-            aria-current={view === id ? 'page' : undefined}
-            className={
-              'flex min-h-12 items-center justify-center rounded-xl border px-1 text-center text-sm font-semibold ' +
-              (view === id
-                ? 'border-forest-800 bg-forest-800 text-white'
-                : 'border-forest-100 bg-white text-forest-900 hover:bg-forest-50')
-            }
-          >
-            {label}
-          </a>
-        ))}
-      </nav>
+      {(
+        [
+          [
+            'Farm inputs',
+            ['seed-plan', 'fertilizer-plan', 'soil-tests', 'inventory'],
+          ],
+          ['Farm business', ['economics', 'yields', 'reports']],
+        ] as const
+      ).map(([group, items]) => (
+        <nav
+          key={group}
+          aria-label={group}
+          className={
+            'mb-2 grid grid-cols-2 gap-2 ' +
+            (items.length === 4 ? 'lg:grid-cols-4' : 'sm:grid-cols-3')
+          }
+        >
+          {items.map((id) => (
+            <a
+              key={id}
+              href={'#' + id}
+              aria-current={view === id ? 'page' : undefined}
+              className={
+                (id === 'reports' ? 'col-span-2 sm:col-span-1 ' : '') +
+                'flex min-h-12 items-center justify-center rounded-xl border px-1 text-center text-sm font-semibold' +
+                (view === id
+                  ? 'border-forest-800 bg-forest-800 text-white'
+                  : 'border-forest-100 bg-white text-forest-900 hover:bg-forest-50')
+              }
+            >
+              {tools[id][0]}
+            </a>
+          ))}
+        </nav>
+      ))}
       <nav
         aria-label="My library"
         className="grid grid-cols-[2fr_3fr] gap-1 rounded-xl bg-parchment-100 p-1 sm:grid-cols-3"
@@ -251,212 +273,234 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
           {error}
         </p>
       )}
-      {!libraryTab ? (
-        view === 'backup' ? (
-          <Backup profiles={profiles} />
-        ) : isTool(view) ||
-          view === 'history' ||
-          view === 'rotation' ||
-          view === 'fields' ||
-          view === 'calendar' ? (
-          <Planner view={view} profiles={profiles} />
-        ) : (
-          <Farm view={view} profiles={profiles} />
-        )
-      ) : (
-        <>
-          {(!remember || historyTab) && (
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-forest-100 bg-forest-50 p-4 sm:p-5">
-              <div className="max-w-2xl">
-                <h2 className="font-serif text-xl font-bold text-forest-950">
-                  {remember
-                    ? 'Recently Viewed is on'
-                    : 'Remember recent pages?'}
-                </h2>
-                <p className="mt-1 text-sm leading-6 text-ink-700">
-                  {remember
-                    ? 'Your last ' +
-                      MAX_RECENT +
-                      ' pages, newest first. Turning history off clears this list.'
-                    : 'Keep the last ' +
-                      MAX_RECENT +
-                      ' pages in this browser only. Anyone using this browser profile can see them.'}
-                </p>
-              </div>
-              {remember ? (
-                <button
-                  type="button"
-                  className={button}
-                  onClick={() => setConfirm('disable')}
-                >
-                  Turn off history
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className={primary}
-                  onClick={() => change({ type: 'enable' })}
-                >
-                  Turn on history
-                </button>
-              )}
-            </div>
-          )}
-          {!recentOff && (
-            <div className="mb-3 mt-4 flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-serif text-xl font-bold text-forest-950 sm:text-2xl">
-                {historyTab ? 'Recent pages' : 'Saved pages'}{' '}
-                <span className="font-sans text-sm font-normal text-ink-500">
-                  {list.length} / {historyTab ? MAX_RECENT : MAX_SAVED}
-                </span>
-              </h2>
-              {list.length > 0 && (
-                <button
-                  type="button"
-                  className="min-h-11 text-sm font-medium text-forest-800 underline underline-offset-4"
-                  onClick={() =>
-                    setConfirm(historyTab ? 'clearRecent' : 'clearSaved')
-                  }
-                >
-                  {historyTab ? 'Clear history' : 'Clear saved pages'}
-                </button>
-              )}
-            </div>
-          )}
-          {confirm && (
-            <div
-              role="group"
-              aria-label="Confirm removal"
-              className="my-4 flex flex-wrap items-center gap-3 rounded-xl border border-ink-200 bg-white p-4"
+      <div ref={content} className="scroll-mt-14">
+        {(view === 'farm' || isTool(view)) && (
+          <div className="mt-2 flex min-h-11 items-center justify-between gap-2 text-sm font-semibold text-forest-900">
+            <button
+              className="min-h-11"
+              onClick={() => {
+                dashboard.current?.focus({ preventScroll: true });
+                dashboard.current?.scrollIntoView({ block: 'start' });
+              }}
             >
-              <p className="mr-auto text-sm font-medium">
-                {confirm === 'disable'
-                  ? 'Turn off history and delete all recent pages? Saved pages will stay.'
-                  : confirm === 'clearSaved'
-                    ? 'Remove all saved pages, including filtered pages?'
-                    : 'Delete all recent pages? History will stay on.'}
-              </p>
-              <button
-                type="button"
-                autoFocus
-                className={button}
-                onClick={() => setConfirm(null)}
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                className={primary}
-                onClick={() => {
-                  change({ type: confirm });
-                  reset();
-                }}
-              >
-                {confirm === 'disable'
-                  ? 'Turn off and clear'
-                  : 'Confirm removal'}
-              </button>
-            </div>
-          )}
-          {!recentOff &&
-            (list.length > 0 ? (
-              <>
-                <div className="flex flex-col gap-3 sm:flex-row">
-                  <input
-                    aria-label="Search your library"
-                    value={query}
-                    onChange={(event) => setQuery(event.target.value)}
-                    placeholder="Search by name or topic"
-                    type="search"
-                    autoComplete="off"
-                    className="min-w-0 flex-1 rounded-lg border border-ink-200 bg-white px-4 py-3 text-base"
-                  />
-                  <select
-                    className="rounded-lg border border-ink-200 bg-white px-3 py-3 text-base sm:w-64"
-                    aria-label="Filter by topic"
-                    value={active}
-                    onChange={(event) => setFilter(event.target.value)}
-                  >
-                    <option value="">All topics</option>
-                    {groups.map((name) => (
-                      <option key={name}>{name}</option>
-                    ))}
-                  </select>
-                </div>
-                <div
-                  role="status"
-                  className="my-3 flex flex-wrap items-center gap-4 text-sm text-ink-600"
-                >
-                  {results.length
-                    ? 'Showing ' + results.length + ' of ' + list.length
-                    : 'No matches.'}
-                  {(query || active) && (
+              ↑ All sections
+            </button>
+            {view !== 'farm' && (
+              <a href="#farm" className="inline-flex min-h-11 items-center">
+                Dashboard →
+              </a>
+            )}
+          </div>
+        )}
+        <HarvestYear.Provider value={{ year, choose }}>
+          {!libraryTab ? (
+            view === 'backup' ? (
+              <Backup profiles={profiles} />
+            ) : isTool(view) ||
+              view === 'history' ||
+              view === 'rotation' ||
+              view === 'fields' ||
+              view === 'calendar' ? (
+              <Planner view={view} profiles={profiles} />
+            ) : (
+              <Farm view={view} profiles={profiles} />
+            )
+          ) : (
+            <>
+              {(!remember || historyTab) && (
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-forest-100 bg-forest-50 p-4 sm:p-5">
+                  <div className="max-w-2xl">
+                    <h2 className="font-serif text-xl font-bold text-forest-950">
+                      {remember
+                        ? 'Recently Viewed is on'
+                        : 'Remember recent pages?'}
+                    </h2>
+                    <p className="mt-1 text-sm leading-6 text-ink-700">
+                      {remember
+                        ? 'Your last ' +
+                          MAX_RECENT +
+                          ' pages, newest first. Turning history off clears this list.'
+                        : 'Keep the last ' +
+                          MAX_RECENT +
+                          ' pages in this browser only. Anyone using this browser profile can see them.'}
+                    </p>
+                  </div>
+                  {remember ? (
                     <button
                       type="button"
-                      onClick={reset}
-                      className="font-semibold text-forest-800 underline"
+                      className={button}
+                      onClick={() => setConfirm('disable')}
                     >
-                      Clear filters
+                      Turn off history
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className={primary}
+                      onClick={() => change({ type: 'enable' })}
+                    >
+                      Turn on history
                     </button>
                   )}
                 </div>
-                <ul
-                  aria-label={historyTab ? 'Recent pages' : 'Saved pages'}
-                  className="grid gap-3 md:grid-cols-2"
-                >
-                  {results.map((item) => (
-                    <li
-                      key={item.path}
-                      className="flex items-center gap-2 rounded-xl border border-ink-100 bg-white p-4 hover:border-forest-300"
+              )}
+              {!recentOff && (
+                <div className="mb-3 mt-4 flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="font-serif text-xl font-bold text-forest-950 sm:text-2xl">
+                    {historyTab ? 'Recent pages' : 'Saved pages'}{' '}
+                    <span className="font-sans text-sm font-normal text-ink-500">
+                      {list.length} / {historyTab ? MAX_RECENT : MAX_SAVED}
+                    </span>
+                  </h2>
+                  {list.length > 0 && (
+                    <button
+                      type="button"
+                      className="min-h-11 text-sm font-medium text-forest-800 underline underline-offset-4"
+                      onClick={() =>
+                        setConfirm(historyTab ? 'clearRecent' : 'clearSaved')
+                      }
                     >
-                      <a
-                        href={item.path}
-                        className="min-w-0 flex-1 break-words hover:underline"
+                      {historyTab ? 'Clear history' : 'Clear saved pages'}
+                    </button>
+                  )}
+                </div>
+              )}
+              {confirm && (
+                <div
+                  role="group"
+                  aria-label="Confirm removal"
+                  className="my-4 flex flex-wrap items-center gap-3 rounded-xl border border-ink-200 bg-white p-4"
+                >
+                  <p className="mr-auto text-sm font-medium">
+                    {confirm === 'disable'
+                      ? 'Turn off history and delete all recent pages? Saved pages will stay.'
+                      : confirm === 'clearSaved'
+                        ? 'Remove all saved pages, including filtered pages?'
+                        : 'Delete all recent pages? History will stay on.'}
+                  </p>
+                  <button
+                    type="button"
+                    autoFocus
+                    className={button}
+                    onClick={() => setConfirm(null)}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    className={primary}
+                    onClick={() => {
+                      change({ type: confirm });
+                      reset();
+                    }}
+                  >
+                    {confirm === 'disable'
+                      ? 'Turn off and clear'
+                      : 'Confirm removal'}
+                  </button>
+                </div>
+              )}
+              {!recentOff &&
+                (list.length > 0 ? (
+                  <>
+                    <div className="flex flex-col gap-3 sm:flex-row">
+                      <input
+                        aria-label="Search your library"
+                        value={query}
+                        onChange={(event) => setQuery(event.target.value)}
+                        placeholder="Search by name or topic"
+                        type="search"
+                        autoComplete="off"
+                        className="min-w-0 flex-1 rounded-lg border border-ink-200 bg-white px-4 py-3 text-base"
+                      />
+                      <select
+                        className="rounded-lg border border-ink-200 bg-white px-3 py-3 text-base sm:w-64"
+                        aria-label="Filter by topic"
+                        value={active}
+                        onChange={(event) => setFilter(event.target.value)}
                       >
-                        <span className="block text-xs font-semibold uppercase tracking-wide text-olive-700">
-                          {section(item.path)}
-                        </span>
-                        <span className="mt-1 block font-serif text-lg font-bold leading-snug text-forest-950">
-                          {item.title}
-                        </span>
-                      </a>
-                      <SaveButton item={item} compact />
-                      {historyTab && (
+                        <option value="">All topics</option>
+                        {groups.map((name) => (
+                          <option key={name}>{name}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div
+                      role="status"
+                      className="my-3 flex flex-wrap items-center gap-4 text-sm text-ink-600"
+                    >
+                      {results.length
+                        ? 'Showing ' + results.length + ' of ' + list.length
+                        : 'No matches.'}
+                      {(query || active) && (
                         <button
                           type="button"
-                          className="h-11 w-11 shrink-0 rounded-full text-2xl text-ink-600 hover:bg-parchment-100"
-                          title="Remove from history"
-                          aria-label={'Remove from history: ' + item.title}
-                          onClick={() =>
-                            change({ type: 'forget', path: item.path })
-                          }
+                          onClick={reset}
+                          className="font-semibold text-forest-800 underline"
                         >
-                          ×
+                          Clear filters
                         </button>
                       )}
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : (
-              <div className="rounded-xl border border-dashed border-ink-200 bg-white px-4 py-8 text-center">
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-forest-50 text-forest-800">
-                  <Bookmark />
-                </div>
-                <h3 className="font-serif text-xl font-bold text-forest-950">
-                  {historyTab
-                    ? 'Your next visit will appear here'
-                    : 'Keep your references together'}
-                </h3>
-                <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-ink-600">
-                  {historyTab
-                    ? 'Open a profile, tool or Journal article. Search queries and filter settings stay out of this list.'
-                    : 'Use the bookmark on a card or choose Save on a page. Select a filled bookmark to remove it.'}
-                </p>
-              </div>
-            ))}
-        </>
-      )}
+                    </div>
+                    <ul
+                      aria-label={historyTab ? 'Recent pages' : 'Saved pages'}
+                      className="grid gap-3 md:grid-cols-2"
+                    >
+                      {results.map((item) => (
+                        <li
+                          key={item.path}
+                          className="flex items-center gap-2 rounded-xl border border-ink-100 bg-white p-4 hover:border-forest-300"
+                        >
+                          <a
+                            href={item.path}
+                            className="min-w-0 flex-1 break-words hover:underline"
+                          >
+                            <span className="block text-xs font-semibold uppercase tracking-wide text-olive-700">
+                              {section(item.path)}
+                            </span>
+                            <span className="mt-1 block font-serif text-lg font-bold leading-snug text-forest-950">
+                              {item.title}
+                            </span>
+                          </a>
+                          <SaveButton item={item} compact />
+                          {historyTab && (
+                            <button
+                              type="button"
+                              className="h-11 w-11 shrink-0 rounded-full text-2xl text-ink-600 hover:bg-parchment-100"
+                              title="Remove from history"
+                              aria-label={'Remove from history: ' + item.title}
+                              onClick={() =>
+                                change({ type: 'forget', path: item.path })
+                              }
+                            >
+                              ×
+                            </button>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <div className="rounded-xl border border-dashed border-ink-200 bg-white px-4 py-8 text-center">
+                    <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-forest-50 text-forest-800">
+                      <Bookmark />
+                    </div>
+                    <h3 className="font-serif text-xl font-bold text-forest-950">
+                      {historyTab
+                        ? 'Your next visit will appear here'
+                        : 'Keep your references together'}
+                    </h3>
+                    <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-ink-600">
+                      {historyTab
+                        ? 'Open a profile, tool or Journal article. Search queries and filter settings stay out of this list.'
+                        : 'Use the bookmark on a card or choose Save on a page. Select a filled bookmark to remove it.'}
+                    </p>
+                  </div>
+                ))}
+            </>
+          )}
+        </HarvestYear.Provider>
+      </div>
       <nav aria-label="Browse more" className="mt-6 flex flex-wrap gap-2">
         {start.map(([label, href]) => (
           <a key={href} href={href} className={button}>

@@ -24,6 +24,10 @@ function stats({ plan, saved }: Pick<BackupData, 'plan' | 'saved'>) {
     plan.seasons?.filter((r) => r.status === 'planned').length ?? 0,
     plan.books?.reduce((a, b) => a + b.inputs.length, 0) ?? 0,
     plan.books?.reduce((a, b) => a + b.entries.length, 0) ?? 0,
+    plan.books?.reduce((a, b) => a + (b.seeds?.length ?? 0), 0) ?? 0,
+    plan.tests?.length ?? 0,
+    plan.stock?.length ?? 0,
+    plan.stock?.reduce((a, i) => a + i.moves.length, 0) ?? 0,
     saved.length,
   ];
 }
@@ -114,9 +118,9 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
         <div className={panel}>
           <h3 className={title}>Save a copy</h3>
           <p className={hint}>
-            Includes fields, calendar tasks, crop history, rotation plans,
-            fertilizer and budget entries, My Crops, My Fertilizers and other
-            saved pages.
+            Includes fields, calendar tasks, crop history, rotation plans, seed
+            and fertilizer plans, budgets, soil tests, inventory, My Crops, My
+            Fertilizers and other saved pages.
           </p>
           <button className={primary + ' mt-4'} onClick={download}>
             Download backup (.json)
@@ -179,6 +183,10 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
                     'Planned seasons',
                     'Fertilizer rows',
                     'Financial entries',
+                    'Seed plans',
+                    'Soil tests',
+                    'Stock items',
+                    'Stock movements',
                     'Saved pages',
                   ].map((name, i) => (
                     <tr className="border-t border-ink-100" key={name}>
@@ -203,7 +211,11 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
                 </legend>
                 {(
                   [
-                    ['Farm plan, history, rotation and budgets', farm, setFarm],
+                    [
+                      'Farm plan, history, rotation and budgets, soil tests and inventory',
+                      farm,
+                      setFarm,
+                    ],
                     ['Saved pages', saved, setSaved],
                   ] as const
                 ).map(([text, value, set]) => (

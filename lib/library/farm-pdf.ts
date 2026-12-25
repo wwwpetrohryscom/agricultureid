@@ -47,9 +47,18 @@ export function farmPdf({ scope, date, sheets }: Report) {
         ? 5
         : c === 'Notes'
           ? 3
-          : ['Field', 'Crop', 'Entry', 'Task', 'Fertilizer', 'Report'].includes(
-                c,
-              )
+          : [
+                'Field',
+                'Crop',
+                'Entry',
+                'Task',
+                'Fertilizer',
+                'Item',
+                'Lot',
+                'Method',
+                'Profile',
+                'Report',
+              ].includes(c)
             ? 1.9
             : ['Year', 'Order', 'Unit'].includes(c)
               ? 0.8

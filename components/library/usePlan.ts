@@ -1,4 +1,5 @@
 'use client';
+import { hasFarm } from '@/lib/library/operations';
 import { useState, useEffect, useRef } from 'react';
 import {
   readPlan,
@@ -60,8 +61,7 @@ export function usePlan() {
         );
         return false;
       }
-      const raw =
-        plan.fields.length || plan.tasks.length ? JSON.stringify(plan) : null;
+      const raw = hasFarm(plan) ? JSON.stringify(plan) : null;
       const checked = readPlan(raw);
       if (raw === null) window.localStorage.removeItem(PLAN_KEY);
       else window.localStorage.setItem(PLAN_KEY, raw);
