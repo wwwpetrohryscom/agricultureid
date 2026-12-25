@@ -1344,22 +1344,21 @@ export const PROFILE_PHOTOS: Record<string, ImageMeta> = {
   },
   'cultivar:atlantic-potato': {
     src: '/images/profiles/cultivar-atlantic-potato.webp',
-    alt: 'Harvested potato tubers in a pail',
-    width: 1280,
-    height: 960,
-    identityConfidence: 'representativeParentSpecies',
-    caption:
-      'Harvested potato tubers in a pail. This image illustrates the crop. The source does not identify it as Atlantic.',
-    creator: 'Ruslan V. Albitsky aka pauk',
+    alt: 'Two whole Atlantic potatoes and a cut tuber showing the flesh',
+    width: 400,
+    height: 400,
+    identityConfidence: 'exactEntity',
+    creator: 'Breslin S, Science and Advice for Scottish Agriculture',
     sourceUrl:
-      'https://upload.wikimedia.org/wikipedia/commons/6/6e/Potato_tubers_in_pail.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/b/bf/Atlantic_potato_SASA.jpg',
     originalPage:
-      'https://commons.wikimedia.org/wiki/File:Potato_tubers_in_pail.jpg',
-    license: 'CC BY-SA 3.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+      'https://commons.wikimedia.org/wiki/File:Atlantic_potato_SASA.jpg',
+    license: 'OGL v3.0',
+    licenseUrl:
+      'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3',
     attribution:
-      '“Potato tubers in pail.jpg” by Ruslan V. Albitsky aka pauk via Wikimedia Commons',
-    subject: 'Harvested potato tubers in a pail',
+      '“Atlantic potato SASA.jpg” by Breslin S, Science and Advice for Scottish Agriculture via Wikimedia Commons. SASA © Crown Copyright. Contains public sector information licensed under the Open Government Licence v3.0.',
+    subject: 'Two whole Atlantic potatoes and a cut tuber showing the flesh',
     modifications:
       'Converted to WebP and resized where needed. Catalogue preview cropped to 480 × 270 pixels.',
   },
@@ -2412,22 +2411,18 @@ export const PROFILE_PHOTOS: Record<string, ImageMeta> = {
   },
   'cultivar:pima-cotton': {
     src: '/images/profiles/cultivar-pima-cotton.webp',
-    alt: 'Gossypium barbadense flower',
-    width: 1280,
-    height: 853,
-    identityConfidence: 'representativeParentSpecies',
-    caption:
-      'Gossypium barbadense flower. This image illustrates the crop. The source does not identify it as Pima cotton.',
-    creator: 'Brian Gratwicke',
+    alt: 'Open Pima cotton boll with exposed white fibres',
+    width: 1080,
+    height: 1440,
+    identityConfidence: 'exactEntity',
+    creator: 'AnnaRomanov8',
     sourceUrl:
-      'https://upload.wikimedia.org/wikipedia/commons/2/2c/Gossypium_barbadense.jpg',
-    originalPage:
-      'https://commons.wikimedia.org/wiki/File:Gossypium_barbadense.jpg',
-    license: 'CC BY 2.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
-    attribution:
-      '“Gossypium barbadense.jpg” by Brian Gratwicke via Wikimedia Commons',
-    subject: 'Gossypium barbadense flower',
+      'https://upload.wikimedia.org/wikipedia/commons/4/40/Pima_Cotton.png',
+    originalPage: 'https://commons.wikimedia.org/wiki/File:Pima_Cotton.png',
+    license: 'CC0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+    attribution: '“Pima Cotton.png” by AnnaRomanov8 via Wikimedia Commons',
+    subject: 'Open Pima cotton boll with exposed white fibres',
     modifications:
       'Converted to WebP and resized where needed. Catalogue preview cropped to 480 × 270 pixels.',
   },
@@ -3841,22 +3836,18 @@ export const PROFILE_PHOTOS: Record<string, ImageMeta> = {
   },
   'soil:histosol': {
     src: '/images/profiles/soil-histosol.webp',
-    alt: 'Black peat soil at Hod Fen',
-    width: 1280,
-    height: 960,
-    identityConfidence: 'habitatOrUseContext',
-    caption:
-      'Peat-rich land illustrates an organic soil. The site has no confirmed Histosol classification in the image source.',
-    creator: 'Black peat soil on Hod Fen by Richard Humphrey',
+    alt: 'Histosol profile with layers of dark organic material',
+    width: 490,
+    height: 1440,
+    identityConfidence: 'exactEntity',
+    creator: 'Rockwurm',
     sourceUrl:
-      'https://upload.wikimedia.org/wikipedia/commons/d/db/Black_peat_soil_on_Hod_Fen_-_geograph.org.uk_-_3385735.jpg',
-    originalPage:
-      'https://commons.wikimedia.org/wiki/File:Black_peat_soil_on_Hod_Fen_-_geograph.org.uk_-_3385735.jpg',
-    license: 'CC BY-SA 2.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
-    attribution:
-      '“Black peat soil on Hod Fen - geograph.org.uk - 3385735.jpg” by Black peat soil on Hod Fen by Richard Humphrey via Wikimedia Commons',
-    subject: 'Black peat soil at Hod Fen',
+      'https://upload.wikimedia.org/wikipedia/commons/6/63/Histosol2.JPG',
+    originalPage: 'https://commons.wikimedia.org/wiki/File:Histosol2.JPG',
+    license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    attribution: '“Histosol2.JPG” by Rockwurm via Wikimedia Commons',
+    subject: 'Histosol profile with layers of dark organic material',
     modifications:
       'Converted to WebP and resized where needed. Catalogue preview cropped to 480 × 270 pixels.',
   },
