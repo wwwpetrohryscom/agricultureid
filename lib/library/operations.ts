@@ -46,7 +46,13 @@ export type StockItem = {
 };
 
 export const hasFarm = (p: Plan) =>
-  !!(p.fields.length || p.tasks.length || p.stock?.length);
+  !!(
+    p.fields.length ||
+    p.tasks.length ||
+    p.stock?.length ||
+    p.machines?.length ||
+    p.runs?.length
+  );
 export const isV3 = (p: Plan) =>
   !!(
     p.tests?.length ||

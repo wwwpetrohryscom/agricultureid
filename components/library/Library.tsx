@@ -193,6 +193,10 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
             'Farm inputs',
             ['seed-plan', 'fertilizer-plan', 'soil-tests', 'inventory'],
           ],
+          [
+            'Field work',
+            ['farm-map', 'field-operations', 'machinery', 'fuel-tracker'],
+          ],
           ['Farm business', ['economics', 'yields', 'reports']],
         ] as const
       ).map(([group, items]) => (

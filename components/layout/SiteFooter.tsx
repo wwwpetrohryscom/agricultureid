@@ -45,6 +45,16 @@ export function SiteFooter() {
               { label: 'My Farm Calendar', href: '/my-agricultureid#calendar' },
               { label: 'My Field History', href: '/my-agricultureid#history' },
               { label: 'My Crop Rotation', href: '/my-agricultureid#rotation' },
+              { label: 'My Farm Map', href: '/my-agricultureid#farm-map' },
+              {
+                label: 'My Field Operations',
+                href: '/my-agricultureid#field-operations',
+              },
+              { label: 'My Machinery', href: '/my-agricultureid#machinery' },
+              {
+                label: 'My Fuel Tracker',
+                href: '/my-agricultureid#fuel-tracker',
+              },
               { label: 'My Seed Plan', href: '/my-agricultureid#seed-plan' },
               { label: 'My Soil Tests', href: '/my-agricultureid#soil-tests' },
               {

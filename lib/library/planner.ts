@@ -1,3 +1,5 @@
+import { readBoundaries, type Boundary } from './boundaries';
+import { readWork, type Machine, type Run } from './fieldwork';
 import {
   readTests,
   readStock,
@@ -33,6 +35,9 @@ export type Job = {
 };
 export type Plan = {
   fields: Field[];
+  boundaries?: Boundary[];
+  runs?: Run[];
+  machines?: Machine[];
   tasks: Job[];
   seasons?: SeasonRecord[];
   books?: Book[];
@@ -138,7 +143,10 @@ export function readPlan(raw: string | null): Plan {
   const books = readBooks(p.books, ids);
   const tests = readTests(p.tests, ids, realDate),
     stock = readStock(p.stock, realDate);
+  const boundaries = readBoundaries(p.boundaries, ids);
   const base: Plan = {
+    ...readWork(p, ids, realDate),
+    ...(boundaries.length ? { boundaries } : {}),
     fields,
     tasks,
     ...(books?.length ? { books } : {}),
@@ -192,6 +200,17 @@ export function readPlan(raw: string | null): Plan {
 }
 export function removeField(plan: Plan, id: string): Plan {
   return {
+    ...(plan.runs
+      ? {
+          runs: plan.runs.map((r) =>
+            r.field === id ? { ...r, field: '' } : r,
+          ),
+        }
+      : {}),
+    ...(plan.boundaries
+      ? { boundaries: plan.boundaries.filter((b) => b.field !== id) }
+      : {}),
+    ...(plan.machines ? { machines: plan.machines } : {}),
     ...(plan.stock ? { stock: plan.stock } : {}),
     ...(plan.tests ? { tests: plan.tests.filter((t) => t.field !== id) } : {}),
     ...(plan.books ? { books: plan.books.filter((b) => b.field !== id) } : {}),

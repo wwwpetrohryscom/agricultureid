@@ -1,3 +1,4 @@
+import { isV4 } from './fieldwork';
 import { hasFarm, isV3, targetPath } from './operations';
 import { PLAN_KEY, readPlan, type Plan } from './planner';
 import { KEY, decode, readable, MAX_SAVED, type Entry } from './store';
@@ -6,7 +7,7 @@ export const backupLimit = 12 * 1024 * 1024;
 type Records = { plan: Plan; saved: Entry[] };
 export type Backup = Records & {
   format: 'AgricultureID';
-  version: 1 | 2 | 3;
+  version: 1 | 2 | 3 | 4;
   created: string;
 };
 export type Snapshot = { farm: string | null; library: string | null };
@@ -38,7 +39,7 @@ export function localRecords(snapshot: Snapshot): Records {
   return { plan: readPlan(snapshot.farm), saved: savedPages(lib.saved) };
 }
 function fileVersion(plan: Plan) {
-  return isV3(plan) ? 3 : plan.books?.length ? 2 : 1;
+  return isV4(plan) ? 4 : isV3(plan) ? 3 : plan.books?.length ? 2 : 1;
 }
 export function exportBackup(snapshot: Snapshot): Backup {
   const { plan, saved } = localRecords(snapshot);
@@ -55,7 +56,7 @@ export function importBackup(text: string, profiles: Set<string>): Backup {
   const file = JSON.parse(text.replace(/^\uFEFF/, ''));
   if (
     file?.format !== 'AgricultureID' ||
-    ![1, 2, 3].includes(file.version) ||
+    ![1, 2, 3, 4].includes(file.version) ||
     typeof file.created !== 'string' ||
     new Date(file.created).toISOString() !== file.created ||
     !file.plan

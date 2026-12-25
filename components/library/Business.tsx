@@ -1,4 +1,6 @@
 'use client';
+import dynamic from 'next/dynamic';
+import { Fleet, Log } from './WorkLog';
 import { SeedPlan } from './SeedPlan';
 import { SoilTests } from './SoilTests';
 import { Inventory } from './Inventory';
@@ -10,7 +12,27 @@ import { Budget } from './Budget';
 import { YieldAnalytics } from './YieldAnalytics';
 import { FarmReports } from './FarmReports';
 import { hint } from './AccountForms';
+const FarmMap = dynamic(() => import('./FarmMap'), {
+  ssr: false,
+  loading: () => <p role="status">Opening the map…</p>,
+});
 export const tools = {
+  'farm-map': [
+    'My Farm Map',
+    'Plot a field, check its area and perimeter or move a boundary between devices with GeoJSON.',
+  ],
+  'field-operations': [
+    'My Field Operations',
+    'Log completed work by field. Enter fuel here once to see it in My Fuel Tracker.',
+  ],
+  machinery: [
+    'My Machinery',
+    'Track equipment hours, maintenance history and the next service.',
+  ],
+  'fuel-tracker': [
+    'My Fuel Tracker',
+    'Record purchases and use separately. Fuel logged during field work appears here automatically.',
+  ],
   'seed-plan': [
     'My Seed Plan',
     'Calculate seed needs and costs by field and harvest year. Compare them with your current inventory.',
@@ -64,7 +86,11 @@ export function Business({
   const { chosen, choose, selected } = useHarvestYear(year);
   const allYears = !selected;
   const budget = view === 'fertilizer-plan' || view === 'economics';
-  const single = budget || view === 'seed-plan' || view === 'soil-tests';
+  const single =
+    budget ||
+    view === 'farm-map' ||
+    view === 'seed-plan' ||
+    view === 'soil-tests';
   const active =
     plan.fields.find((f) => f.id === field) ??
     (single ? plan.fields[0] : undefined);
@@ -74,6 +100,7 @@ export function Business({
       ...Array.from({ length: 31 }, (_, i) => year + 10 - i),
       ...(plan.books?.map((b) => b.year) ?? []),
       ...(plan.seasons?.map((s) => s.year) ?? []),
+      ...(plan.runs ?? []).map((r) => Number(r.day.slice(0, 4))),
       ...(plan.tests ?? []).map((t) => Number(t.day.slice(0, 4))),
       ...plan.tasks.map((t) => Number(t.day.slice(0, 4))),
     ]),
@@ -90,7 +117,19 @@ export function Business({
     <section className="mt-5 min-w-0" aria-label={name}>
       <h2 className="font-serif text-2xl font-bold text-forest-950">{name}</h2>
       <p className={hint + ' mt-2'}>{details}</p>
-      {view === 'inventory' ? (
+      {view === 'machinery' ? (
+        <Fleet plan={plan} save={save} />
+      ) : view === 'fuel-tracker' || view === 'field-operations' ? (
+        <Log
+          key={view}
+          plan={plan}
+          save={save}
+          fuelView={view === 'fuel-tracker'}
+          initialField={field}
+        />
+      ) : view === 'farm-map' && active ? (
+        <FarmMap plan={plan} save={save} field={active} select={select} />
+      ) : view === 'inventory' ? (
         <Inventory
           plan={plan}
           save={save}

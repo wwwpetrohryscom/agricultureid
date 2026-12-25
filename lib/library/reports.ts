@@ -1,3 +1,5 @@
+import { geometry } from './boundaries';
+import { serviceInfo, costOf, byDay, isWork } from './fieldwork';
 import { seedNeeds, ledger } from './operations';
 import type { Plan } from './planner';
 import { hectares } from './planner';
@@ -350,12 +352,126 @@ export function buildReport(
       ),
     );
   }
+  const mapped = (plan.boundaries ?? []).filter((b) => names.has(b.field));
+  if (mapped.length)
+    table(
+      'Field boundaries',
+      ['Field', 'Corners', 'Mapped ha', 'Perimeter (m)'],
+      mapped.map((b) => {
+        const g = geometry(b.points);
+        return [fieldName(b.field), b.points.length, g.ha, g.perimeter];
+      }),
+    );
+  const fleet = plan.machines ?? [],
+    fleetNames = new Map(fleet.map((m) => [m.id, m.name]));
+  const runs = (plan.runs ?? [])
+    .filter((r) => included(r.field, Number(r.day.slice(0, 4))))
+    .sort(byDay);
+  if (!field && !year && fleet.length)
+    table(
+      'Machinery',
+      [
+        'Machine',
+        'Type',
+        'Fuel',
+        'Opening h',
+        'Logged h',
+        'Meter h',
+        'Service interval h',
+        'Last service',
+        'Hours to service',
+      ],
+      fleet.map((m) => {
+        const info = serviceInfo(m, plan.runs ?? []);
+        return [
+          m.name,
+          m.kind,
+          m.fuel,
+          m.meter,
+          info.hours,
+          info.meter,
+          m.interval,
+          info.last?.day ?? null,
+          info.left,
+        ];
+      }),
+    );
+  const machineName = (id: string) => fleetNames.get(id) ?? '';
+  const work = runs.filter(isWork);
+  if (work.length)
+    table(
+      'Field operations',
+      ['Date', 'Field', 'Operation', 'Machine', 'Area ha', 'Hours', 'Fuel L'],
+      work.map((r) => [
+        r.day,
+        fieldName(r.field),
+        r.kind,
+        machineName(r.machine),
+        r.ha,
+        r.hours,
+        r.litres,
+      ]),
+    );
+  const services = runs.filter((r) => r.kind === 'Service');
+  if (services.length)
+    table(
+      'Service history',
+      ['Date', 'Machine', 'Currency', 'Cost'],
+      services.map((r) => [
+        r.day,
+        machineName(r.machine),
+        r.currency,
+        costOf(r),
+      ]),
+    );
+  const fuel = runs.filter((r) => r.litres !== null);
+  if (fuel.length)
+    table(
+      'Fuel tracker',
+      [
+        'Date',
+        'Field',
+        'Machine',
+        'Source',
+        'Fuel',
+        'Litres',
+        'L/ha',
+        'L/h',
+        'Currency',
+        'Price/L',
+        'Cost',
+      ],
+      fuel.map((r) => [
+        r.day,
+        fieldName(r.field),
+        machineName(r.machine),
+        r.kind,
+        r.fuel,
+        r.litres,
+        r.ha ? r.litres! / r.ha : null,
+        r.hours ? r.litres! / r.hours : null,
+        r.currency,
+        r.price,
+        costOf(r),
+      ]),
+    );
   table(
     'About',
     ['Report', 'Details'],
     [
       ['AgricultureID', scope],
       ['Generated', date],
+      ...(mapped.length
+        ? [['Map', 'Current boundary estimates. Coordinates omitted.']]
+        : []),
+      ...(runs.length || (fleet.length && !field && !year)
+        ? [
+            [
+              'Operations',
+              'Filtered by work date. Notes omitted. Each pass counts. Fuel from field operations is repeated for reference in Fuel tracker. Purchases, usage and service costs are separate from budgets.',
+            ],
+          ]
+        : []),
       [
         'Period',
         'Seasons and budgets use harvest year. Tasks use task date. Fields show current details.',

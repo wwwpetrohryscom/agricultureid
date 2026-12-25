@@ -159,7 +159,10 @@ export function FarmReports({
         <p className={hint + ' mt-2'}>
           PDF skips empty sections. Excel includes {report.sheets.length}{' '}
           sheets. The year applies to harvests, budgets, task dates and soil
-          sample dates. Field details reflect the current plan.
+          sample dates as well as work, service and fuel dates. Field details
+          and boundaries reflect the current plan. Choose all fields and all
+          years for the current fleet. Coordinates and activity notes are
+          omitted.
         </p>
         <ul className="mt-2 divide-y divide-ink-100">
           {report.sheets.map((s) => (

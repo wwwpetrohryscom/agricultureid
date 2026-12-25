@@ -28,6 +28,9 @@ function stats({ plan, saved }: Pick<BackupData, 'plan' | 'saved'>) {
     plan.tests?.length ?? 0,
     plan.stock?.length ?? 0,
     plan.stock?.reduce((a, i) => a + i.moves.length, 0) ?? 0,
+    plan.boundaries?.length ?? 0,
+    plan.machines?.length ?? 0,
+    plan.runs?.length ?? 0,
     saved.length,
   ];
 }
@@ -119,8 +122,9 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
           <h3 className={title}>Save a copy</h3>
           <p className={hint}>
             Includes fields, calendar tasks, crop history, rotation plans, seed
-            and fertilizer plans, budgets, soil tests, inventory, My Crops, My
-            Fertilizers and other saved pages.
+            and fertilizer plans, budgets, soil tests, inventory, boundaries
+            (including coordinates), field operations, machinery, service
+            history, fuel, My Crops, My Fertilizers and other saved pages.
           </p>
           <button className={primary + ' mt-4'} onClick={download}>
             Download backup (.json)
@@ -187,6 +191,9 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
                     'Soil tests',
                     'Stock items',
                     'Stock movements',
+                    'Field boundaries',
+                    'Machines',
+                    'Work, service and fuel records',
                     'Saved pages',
                   ].map((name, i) => (
                     <tr className="border-t border-ink-100" key={name}>
@@ -212,7 +219,7 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
                 {(
                   [
                     [
-                      'Farm plan, history, rotation and budgets, soil tests and inventory',
+                      'Farm plan, history, rotation and budgets, soil tests and inventory, boundaries, operations, machinery and fuel',
                       farm,
                       setFarm,
                     ],

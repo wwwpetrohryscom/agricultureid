@@ -245,6 +245,14 @@ export function Planner({ view, profiles }: Props) {
               Linked soil tests will also be deleted. Save a backup first.{' '}
             </strong>
           )}
+          {type === 'field' &&
+            (plan.runs?.some((r) => r.field === key) ||
+              plan.boundaries?.some((b) => b.field === key)) && (
+              <strong>
+                Any boundary will be deleted. Work and fuel records will remain
+                without this field.{' '}
+              </strong>
+            )}
           {!!accounts && (
             <strong>
               Removing this field also deletes its seed, fertilizer, income and
@@ -638,6 +646,8 @@ export function Planner({ view, profiles }: Props) {
                         </a>
                         {(
                           [
+                            ['farm-map', 'Map'],
+                            ['field-operations', 'Operations'],
                             ['seed-plan', 'Seed plan'],
                             ['soil-tests', 'Soil tests'],
                           ] as const

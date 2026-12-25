@@ -1,4 +1,5 @@
 'use client';
+import { activityTotals, serviceInfo, isWork } from '@/lib/library/fieldwork';
 import { useHarvestYear } from './HarvestYear';
 import { useState } from 'react';
 import { replaceById, type Job } from '@/lib/library/planner';
@@ -70,6 +71,7 @@ export function Dashboard({
       now,
       now + 1,
       ...(plan.books ?? []).map((b) => b.year),
+      ...(plan.runs ?? []).map((r) => Number(r.day.slice(0, 4))),
       ...(plan.seasons ?? []).map((s) => s.year),
     ]),
   ].sort((a, b) => b - a);
@@ -90,6 +92,14 @@ export function Dashboard({
     ),
   ).sort((a, b) => b.tonnes - a.tonnes);
   const seed = seedCoverage(plan, year);
+  const work = (plan.runs ?? []).filter(
+    (r) => Number(r.day.slice(0, 4)) === year,
+  );
+  const activity = activityTotals(work);
+  const service = (plan.machines ?? []).filter(
+    (m) => serviceInfo(m, plan.runs ?? []).due,
+  );
+
   const task = plan.tasks.find((t) => t.id === last && t.done);
   const fieldName = (id: string) =>
     plan.fields.find((f) => f.id === id)?.name ?? 'General';
@@ -279,6 +289,72 @@ export function Dashboard({
           )}
         </section>
       </div>
+      <section
+        className={panel + ' mt-4'}
+        aria-label="Field work and equipment"
+      >
+        <h3 className={title}>Field work and equipment</h3>
+        <p className={hint + ' mt-1'}>
+          Work and fuel use by calendar year. Map and service status are
+          current.
+        </p>
+        <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
+          {[
+            [
+              'farm-map',
+              'Farm map',
+              (plan.boundaries?.length ?? 0) +
+                ' / ' +
+                plan.fields.length +
+                ' mapped',
+            ],
+            [
+              'field-operations',
+              'Field operations',
+              work.filter(isWork).length +
+                ' jobs · ' +
+                num(activity.ha) +
+                ' ha',
+            ],
+            [
+              'machinery',
+              'Machinery',
+              (plan.machines?.length ?? 0) +
+                ' tracked · ' +
+                service.length +
+                ' due',
+            ],
+            [
+              'fuel-tracker',
+              'Fuel tracker',
+              num(activity.used) +
+                ' L used' +
+                (activity.perHa === null
+                  ? ''
+                  : ' · ' + num(activity.perHa) + ' L/ha'),
+            ],
+          ].map(([to, label, detail]) => (
+            <a
+              key={to}
+              href={'#' + to}
+              className={
+                'min-w-0 break-words rounded-xl p-3 text-sm hover:underline ' +
+                (to === 'machinery' && service.length
+                  ? 'bg-amber-50 text-amber-950'
+                  : 'bg-forest-50 text-forest-900')
+              }
+            >
+              <strong>{label} →</strong>
+              <span className="mt-1 block">{detail}</span>
+            </a>
+          ))}
+        </div>
+        {service.length > 0 && (
+          <p className="mt-3 break-words text-sm text-amber-950">
+            Service due · {service.map((m) => m.name).join(', ')}
+          </p>
+        )}
+      </section>
       <h3 className={title + ' mb-3 mt-6'}>Today on the farm</h3>
       <div className="grid min-w-0 gap-4 md:grid-cols-2">
         <section className={panel} aria-label="Next tasks">

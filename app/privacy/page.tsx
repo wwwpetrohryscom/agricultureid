@@ -208,6 +208,28 @@ export default function PrivacyPage() {
           may include stock history. Movement notes are optional in reports.
         </p>
         <p>
+          My Farm Map stores field boundaries in this browser. You can draw on a
+          local grid or import one GeoJSON polygon. We do not request device
+          location. If you choose OpenStreetMap, your browser requests tiles
+          from tile.openstreetmap.org for the visible area. This reveals the
+          area viewed, your IP address and ordinary request information
+          (including the site origin) to that provider. See the{' '}
+          <a
+            className="underline"
+            href="https://osmfoundation.org/wiki/Privacy_Policy"
+          >
+            OpenStreetMap Foundation privacy policy
+          </a>
+          . Switch off the background or leave the map to stop new tile
+          requests. GeoJSON and backup files contain precise coordinates.
+        </p>
+        <p>
+          Field work, equipment, maintenance and fuel records share the farm
+          entry. Deleting a field removes its boundary and unlinks its work and
+          fuel records. Reports include activity details and machine names but
+          omit coordinates. Keep your exports private.
+        </p>
+        <p>
           Backup &amp; Restore creates an unencrypted JSON file with your plan
           and saved pages. It excludes Recently Viewed and consent settings. A
           restore reads the file on this device and replaces only the groups you
