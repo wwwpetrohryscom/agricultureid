@@ -127,6 +127,27 @@ export function MobileMenu({
             >
               My Farm Calendar
             </a>
+            <a
+              className="flex min-h-11 items-center justify-center rounded-lg border border-forest-100 px-1 text-center font-semibold"
+              onClick={close}
+              href="/my-agricultureid#history"
+            >
+              Field history
+            </a>
+            <a
+              className="flex min-h-11 items-center justify-center rounded-lg border border-forest-100 px-1 text-center font-semibold"
+              onClick={close}
+              href="/my-agricultureid#rotation"
+            >
+              Crop rotation
+            </a>
+            <a
+              className="col-span-2 flex min-h-11 items-center justify-center rounded-lg border border-forest-100 font-semibold"
+              onClick={close}
+              href="/my-agricultureid#backup"
+            >
+              Backup &amp; Restore
+            </a>
           </div>
           {groups.map((g) => (
             <details key={g.id} className="border-b border-ink-100">

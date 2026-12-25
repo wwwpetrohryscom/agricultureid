@@ -5,7 +5,11 @@ import { useState } from 'react';
 import { SaveButton, useLibrary } from './LibraryControls';
 import { section, type Entry } from '@/lib/library/store';
 
-export type FarmProfile = Entry & { detail: string; calendar?: string };
+export type FarmProfile = Entry & {
+  detail: string;
+  family?: string;
+  calendar?: string;
+};
 export type FarmView = 'farm' | 'crops' | 'fertilizers';
 const button =
   'inline-flex min-h-11 items-center gap-1 rounded-lg border border-forest-100 bg-white px-3 py-2 text-sm font-semibold text-forest-800 hover:border-forest-500';

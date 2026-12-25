@@ -178,14 +178,25 @@ export default function PrivacyPage() {
           Copying a comparison link includes the profile selection only.
         </p>
         <p>
-          My Fields and My Farm Calendar use a separate localStorage entry,{' '}
-          <code>agricultureid_farm_v1</code>. When you save a field or task,
-          this browser records the field name, area, unit, chosen crop and soil,
-          task dates, labels, completion status and local record IDs. These
-          entries are separate from bookmarks and browsing history. Delete
-          fields and tasks individually to remove the plan. Removing a field
+          My Fields, My Farm Calendar, My Field History and My Crop Rotation use
+          a separate localStorage entry, <code>agricultureid_farm_v1</code>.
+          When you save a field or task, this browser records the field name,
+          area, unit, chosen crop and soil, task dates, labels, completion
+          status, local record IDs, crop sequences, season dates, reported
+          yields and notes. These entries are separate from bookmarks and
+          browsing history. Delete fields and tasks individually to remove the
+          plan. Deleting a field removes its history and rotation records and
           keeps its tasks under General. Clearing site data also deletes the
           plan. There is no account backup.
+        </p>
+        <p>
+          Backup &amp; Restore creates an unencrypted JSON file with your plan
+          and saved pages. It excludes Recently Viewed and consent settings. A
+          restore reads the file on this device and replaces only the groups you
+          confirm. Calendar exports contain task titles, dates, status and
+          optionally field names. Keep these files private. Clearing site data
+          does not delete downloaded copies. If you import an ICS file into
+          another service, that service receives the event details.
         </p>
         <p>
           The reference calendar loads one public file for all crops and

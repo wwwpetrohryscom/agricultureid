@@ -35,6 +35,7 @@ export function usePlan() {
           );
         }
       } catch {
+        previous.current = undefined;
         setSnapshot(undefined);
         setError(warning);
       }

@@ -24,6 +24,7 @@ export default function LibraryPage() {
     ...cropsSorted().map((crop) => ({
       path: '/crops/' + crop.slug,
       title: crop.title,
+      family: crop.botanicalFamily,
       detail: [crop.scientificName, crop.lifecycle].filter(Boolean).join(' · '),
       ...(calendars.has(crop.slug)
         ? { calendar: '/crop-calendars/' + crop.slug }
@@ -58,8 +59,8 @@ export default function LibraryPage() {
         My AgricultureID
       </h1>
       <p className="mt-3 max-w-2xl text-ink-700">
-        Your fields, farm calendar and bookmarks stay in this browser. No
-        sign-in required.
+        Your fields, calendar, crop rotation and saved pages stay in this
+        browser. No sign-in required.
       </p>
       <noscript>
         <p className="mt-5">
@@ -74,6 +75,10 @@ export default function LibraryPage() {
       <p className="mt-8 max-w-2xl text-sm leading-6 text-ink-600">
         The Journal shares your bookmarks and optional reading history. Clearing
         site data or closing a private session can erase your plan and lists.{' '}
+        <a href="#backup" className="underline underline-offset-2">
+          Download a backup
+        </a>{' '}
+        before switching devices.{' '}
         <Link
           className="underline underline-offset-2"
           href="/privacy#my-agricultureid"

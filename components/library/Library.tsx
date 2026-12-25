@@ -1,7 +1,8 @@
 'use client';
+import { Backup } from './Backup';
 import { Planner } from './Planner';
 import { Farm, farmEntries, type FarmProfile, type FarmView } from './Farm';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Bookmark, change, SaveButton, useLibrary } from './LibraryControls';
 import { MAX_RECENT, MAX_SAVED, section } from '@/lib/library/store';
 
@@ -20,8 +21,22 @@ const start = [
 export function Library({ profiles }: { profiles: FarmProfile[] }) {
   const { ready, remember, saved, recent, error } = useLibrary();
   const [view, setView] = useState<
-    FarmView | 'fields' | 'calendar' | 'recent' | 'saved'
+    | FarmView
+    | 'history'
+    | 'rotation'
+    | 'backup'
+    | 'fields'
+    | 'calendar'
+    | 'recent'
+    | 'saved'
   >('saved');
+  const dashboard = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // Keep in-page navigation usable from the bottom of long histories.
+    const node = dashboard.current;
+    if (node && node.getBoundingClientRect().top < -80)
+      node.scrollIntoView({ block: 'start' });
+  }, [view]);
   const historyTab = view === 'recent';
   const libraryTab = historyTab || view === 'saved';
   const [query, setQuery] = useState('');
@@ -38,7 +53,10 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
     const fromHash = () => {
       const tab = window.location.hash.slice(1);
       setView(
-        tab === 'fields' ||
+        tab === 'history' ||
+          tab === 'rotation' ||
+          tab === 'backup' ||
+          tab === 'fields' ||
           tab === 'calendar' ||
           tab === 'farm' ||
           tab === 'recent' ||
@@ -74,7 +92,7 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
       </p>
     );
   return (
-    <div className="mt-6">
+    <div ref={dashboard} className="mt-6 scroll-mt-14">
       <nav
         aria-label="Farm collections"
         className="mb-2 grid grid-cols-2 gap-2 sm:grid-cols-3"
@@ -110,12 +128,14 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
       </nav>
       <nav
         aria-label="Farm planning"
-        className="mb-2 grid grid-cols-[2fr_3fr] gap-2 sm:grid-cols-2"
+        className="mb-2 grid grid-cols-2 gap-2 lg:grid-cols-4"
       >
         {(
           [
             ['fields', 'My Fields'],
             ['calendar', 'My Farm Calendar'],
+            ['history', 'My Field History'],
+            ['rotation', 'My Crop Rotation'],
           ] as const
         ).map(([id, label]) => (
           <a
@@ -145,7 +165,11 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
                 d={
                   id === 'fields'
                     ? 'M3 9 10 3 21 7 19 18 10 21 3 16Z M4 10l15 7M7 6l12 6M10 13l-4 5'
-                    : 'M3 5h18v16H3z M3 10h18 M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2'
+                    : id === 'history'
+                      ? 'M3 12a9 9 0 1 1 3 6.7M3 5v7h7M12 6v6l4 2'
+                      : id === 'rotation'
+                        ? 'M4 10a8 8 0 0 1 14-4l2 3M20 3v6h-6M20 14a8 8 0 0 1-14 4l-2-3M4 21v-6h6'
+                        : 'M3 5h18v16H3z M3 10h18 M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2'
                 }
               />
             </svg>
@@ -155,7 +179,7 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
       </nav>
       <nav
         aria-label="My library"
-        className="grid grid-cols-[2fr_3fr] gap-1 rounded-xl bg-parchment-100 p-1 sm:grid-cols-2"
+        className="grid grid-cols-[2fr_3fr] gap-1 rounded-xl bg-parchment-100 p-1 sm:grid-cols-3"
       >
         {['Saved', 'Recently Viewed'].map((label, i) => {
           const selected = libraryTab && historyTab === (i === 1);
@@ -183,6 +207,18 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
             </a>
           );
         })}
+        <a
+          href="#backup"
+          aria-current={view === 'backup' ? 'page' : undefined}
+          className={
+            'col-span-2 flex min-h-11 items-center justify-center rounded-lg px-2 text-sm font-semibold sm:col-span-1 ' +
+            (view === 'backup'
+              ? 'bg-forest-800 text-white'
+              : 'text-forest-900 hover:bg-white')
+          }
+        >
+          Backup &amp; Restore
+        </a>
       </nav>
       {error && (
         <p
@@ -193,7 +229,12 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
         </p>
       )}
       {!libraryTab ? (
-        view === 'fields' || view === 'calendar' ? (
+        view === 'backup' ? (
+          <Backup profiles={profiles} />
+        ) : view === 'history' ||
+          view === 'rotation' ||
+          view === 'fields' ||
+          view === 'calendar' ? (
           <Planner view={view} profiles={profiles} />
         ) : (
           <Farm view={view} profiles={profiles} />

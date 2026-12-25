@@ -1,3 +1,4 @@
+import { validSeason, type SeasonRecord } from './rotation';
 export const PLAN_KEY = 'agricultureid_farm_v1';
 export type Field = {
   id: string;
@@ -23,7 +24,7 @@ export type Job = {
   label: string;
   done: boolean;
 };
-export type Plan = { fields: Field[]; tasks: Job[] };
+export type Plan = { fields: Field[]; tasks: Job[]; seasons?: SeasonRecord[] };
 export const blankPlan: Plan = { fields: [], tasks: [] };
 export const dateKey = (year: number, month: number, day: number) =>
   [year, String(month).padStart(2, '0'), String(day).padStart(2, '0')].join(
@@ -121,10 +122,56 @@ export function readPlan(raw: string | null): Plan {
       done: t.done,
     };
   });
-  return { fields, tasks };
+  if (p.seasons === undefined) return { fields, tasks };
+  if (!Array.isArray(p.seasons)) throw Error('Invalid seasons');
+  const seen = new Set<string>(),
+    positions = new Set<string>();
+  const seasons = p.seasons.map((row: SeasonRecord) => {
+    if (
+      !row ||
+      !validId(row.id) ||
+      seen.has(row.id) ||
+      !ids.has(row.field) ||
+      !slug(row.crop) ||
+      !validSeason(row, realDate)
+    )
+      throw Error('Invalid season');
+    const {
+      id,
+      field,
+      year,
+      slot,
+      crop,
+      status,
+      sow,
+      harvest,
+      yieldTonnes,
+      notes,
+    } = row;
+    const position = field + '/' + year + '/' + slot;
+    if (positions.has(position)) throw Error('Duplicate season');
+    positions.add(position);
+    seen.add(id);
+    return {
+      id,
+      field,
+      year,
+      slot,
+      crop,
+      status,
+      sow,
+      harvest,
+      yieldTonnes,
+      notes,
+    };
+  });
+  return { fields, tasks, seasons };
 }
 export function removeField(plan: Plan, id: string): Plan {
   return {
+    ...(plan.seasons
+      ? { seasons: plan.seasons.filter((s) => s.field !== id) }
+      : {}),
     fields: plan.fields.filter((f) => f.id !== id),
     tasks: plan.tasks.map((t) => (t.field === id ? { ...t, field: '' } : t)),
   };

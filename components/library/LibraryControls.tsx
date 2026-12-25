@@ -24,7 +24,7 @@ function publish(data: Library, error = '') {
   snapshot = { ...data, ready: true, error };
   listeners.forEach((fn) => fn());
 }
-function refresh() {
+export function refresh() {
   try {
     publish(decode(window.localStorage.getItem(KEY)));
   } catch {

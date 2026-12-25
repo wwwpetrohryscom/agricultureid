@@ -11,6 +11,8 @@ import {
   type Field,
   type Season,
 } from '@/lib/library/planner';
+import { Seasons } from './Seasons';
+import { CalendarExport } from './CalendarExport';
 import { usePlan } from './usePlan';
 import type { FarmProfile } from './Farm';
 import {
@@ -123,7 +125,10 @@ function Reference({ profile }: { profile: FarmProfile }) {
     </div>
   );
 }
-type Props = { view: 'fields' | 'calendar' | 'farm'; profiles: FarmProfile[] };
+type Props = {
+  view: 'fields' | 'calendar' | 'farm' | 'history' | 'rotation';
+  profiles: FarmProfile[];
+};
 export function Planner({ view, profiles }: Props) {
   const { plan, ready, save, error, changed } = usePlan();
   const { fields, tasks } = plan;
@@ -211,6 +216,10 @@ export function Planner({ view, profiles }: Props) {
   function confirmDelete(type: 'field' | 'task', key: string, label: string) {
     const count =
       type === 'field' ? tasks.filter((t) => t.field === key).length : 0;
+    const records =
+      type === 'field'
+        ? (plan.seasons?.filter((s) => s.field === key).length ?? 0)
+        : 0;
     return deleting !== key ? (
       <button
         type="button"
@@ -227,6 +236,12 @@ export function Planner({ view, profiles }: Props) {
       <div className="w-full rounded-xl bg-amber-50 p-3 text-sm text-ink-900">
         <p className="mb-2 break-words">
           Delete {label}?{' '}
+          {records > 0 && (
+            <strong>
+              All {records} linked history and rotation entries will be deleted.
+              Save a backup first.{' '}
+            </strong>
+          )}
           {count > 0 ? 'Linked tasks will move to General. ' : ''}This cannot be
           undone.
         </p>
@@ -323,6 +338,12 @@ export function Planner({ view, profiles }: Props) {
         <h3 className={title + ' mb-3'}>Fieldwork</h3>
         {totals}
         {upcoming}
+        <p className={small + ' mt-3'}>
+          {plan.seasons?.filter((r) => r.status === 'recorded').length ?? 0}{' '}
+          recorded seasons ·{' '}
+          {plan.seasons?.filter((r) => r.status === 'planned').length ?? 0}{' '}
+          planned seasons
+        </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <a className={primary} href="#fields">
             My Fields →
@@ -330,9 +351,74 @@ export function Planner({ view, profiles }: Props) {
           <a className={btn} href="#calendar">
             My Farm Calendar →
           </a>
+          <a className={btn} href="#history">
+            Field history →
+          </a>
+          <a className={btn} href="#rotation">
+            Crop rotation →
+          </a>
+          <a className={btn} href="#backup">
+            Backup &amp; Restore →
+          </a>
         </div>
       </section>
     );
+  if (view === 'history' || view === 'rotation') {
+    const active = field ?? fields[0];
+    const history = view === 'history';
+    return (
+      <section
+        className="mt-5 min-w-0"
+        aria-label={history ? 'My Field History' : 'My Crop Rotation'}
+      >
+        <h2 className={headline}>
+          {history ? 'My Field History' : 'My Crop Rotation'}
+        </h2>
+        <p className={small + ' mt-2'}>
+          {history
+            ? 'Review crops, actual yields and completed work for each field.'
+            : 'Plan crops and fallow seasons by harvest year. Compare them with past records.'}
+        </p>
+        {error && (
+          <p role="alert" className="my-3 rounded-xl bg-amber-50 p-3 text-sm">
+            {error}
+          </p>
+        )}
+        {notice && (
+          <p role="status" className="my-3 rounded-xl bg-forest-50 p-3 text-sm">
+            {notice}
+          </p>
+        )}
+        {active ? (
+          <Seasons
+            key={view + ':' + active.id + ':' + changed}
+            field={active}
+            plan={plan}
+            profiles={profiles}
+            history={history}
+            year={Number(today.slice(0, 4))}
+            select={setFilter}
+            save={save}
+          />
+        ) : (
+          <div className={panel + ' mt-4'}>
+            <h3 className={title}>Add your first field</h3>
+            <p className={small + ' my-2'}>
+              Give it a name and area, or restore a backup from another browser.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <a className={primary} href="#fields">
+                My Fields →
+              </a>
+              <a className={btn} href="#backup">
+                Restore a backup →
+              </a>
+            </div>
+          </div>
+        )}
+      </section>
+    );
+  }
   const fieldsView = view === 'fields';
   return (
     <section
@@ -392,6 +478,7 @@ export function Planner({ view, profiles }: Props) {
             save={(f, added) => {
               if (
                 save({
+                  ...plan,
                   fields: replaceById(fields, f),
                   tasks: [...tasks, ...added],
                 })
@@ -517,6 +604,28 @@ export function Planner({ view, profiles }: Props) {
                         Edit
                       </button>
                       {confirmDelete('field', f.id, f.name)}
+                      <div className="flex w-full flex-wrap gap-x-4">
+                        <a
+                          className={
+                            link + ' inline-flex min-h-11 items-center text-sm'
+                          }
+                          href="#history"
+                          aria-label={'History for ' + f.name}
+                          onClick={() => setFilter(f.id)}
+                        >
+                          History →
+                        </a>
+                        <a
+                          className={
+                            link + ' inline-flex min-h-11 items-center text-sm'
+                          }
+                          href="#rotation"
+                          aria-label={'Rotation for ' + f.name}
+                          onClick={() => setFilter(f.id)}
+                        >
+                          Rotation →
+                        </a>
+                      </div>
                     </div>
                   )}
                 </article>
@@ -558,6 +667,13 @@ export function Planner({ view, profiles }: Props) {
             <a href="#fields" className={btn}>
               My Fields →
             </a>
+            <CalendarExport
+              tasks={visible}
+              fields={fields}
+              field={field}
+              month={month}
+              openOnly={openOnly}
+            />
           </div>
           <div className="mt-4 grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
             <div className={panel + ' !px-2 sm:!px-4'}>
