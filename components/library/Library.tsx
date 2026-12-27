@@ -1,5 +1,6 @@
 'use client';
-import { tools, isTool, type Tool } from './Business';
+import { FarmNav } from './FarmNav';
+import { isTool, type Tool } from './Business';
 import { HarvestYear } from './HarvestYear';
 import { Backup } from './Backup';
 import { Planner } from './Planner';
@@ -137,99 +138,7 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
           </a>
         ))}
       </nav>
-      <nav
-        aria-label="Farm planning"
-        className="mb-2 grid grid-cols-2 gap-2 lg:grid-cols-4"
-      >
-        {(
-          [
-            ['fields', 'My Fields'],
-            ['calendar', 'My Farm Calendar'],
-            ['history', 'My Field History'],
-            ['rotation', 'My Crop Rotation'],
-          ] as const
-        ).map(([id, label]) => (
-          <a
-            key={id}
-            href={'#' + id}
-            aria-current={view === id ? 'page' : undefined}
-            className={
-              'flex min-h-12 items-center justify-center gap-2 rounded-xl border px-1 text-center text-sm font-semibold ' +
-              (view === id
-                ? 'border-forest-800 bg-forest-800 text-white'
-                : 'border-forest-100 bg-white text-forest-900 hover:bg-forest-50')
-            }
-          >
-            <svg
-              aria-hidden="true"
-              className="hidden min-[380px]:block"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinejoin="round"
-              strokeLinecap="round"
-            >
-              <path
-                d={
-                  id === 'fields'
-                    ? 'M3 9 10 3 21 7 19 18 10 21 3 16Z M4 10l15 7M7 6l12 6M10 13l-4 5'
-                    : id === 'history'
-                      ? 'M3 12a9 9 0 1 1 3 6.7M3 5v7h7M12 6v6l4 2'
-                      : id === 'rotation'
-                        ? 'M4 10a8 8 0 0 1 14-4l2 3M20 3v6h-6M20 14a8 8 0 0 1-14 4l-2-3M4 21v-6h6'
-                        : 'M3 5h18v16H3z M3 10h18 M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2'
-                }
-              />
-            </svg>
-            {label}
-          </a>
-        ))}
-      </nav>
-      {(
-        [
-          [
-            'Farm inputs',
-            ['seed-plan', 'fertilizer-plan', 'soil-tests', 'inventory'],
-          ],
-          [
-            'Field work',
-            ['farm-map', 'field-operations', 'machinery', 'fuel-tracker'],
-          ],
-          ['Farm planning', ['costs', 'budget-planner', 'analytics']],
-          ['Farm business', ['economics', 'yields', 'reports']],
-        ] as const
-      ).map(([group, items]) => (
-        <nav
-          key={group}
-          aria-label={group}
-          className={
-            'mb-2 grid grid-cols-2 gap-2 ' +
-            (items.length === 4 ? 'lg:grid-cols-4' : 'sm:grid-cols-3')
-          }
-        >
-          {items.map((id) => (
-            <a
-              key={id}
-              href={'#' + id}
-              aria-current={view === id ? 'page' : undefined}
-              className={
-                (id === 'reports' || id === 'analytics'
-                  ? 'col-span-2 sm:col-span-1 '
-                  : '') +
-                'flex min-h-12 items-center justify-center rounded-xl border px-1 text-center text-sm font-semibold' +
-                (view === id
-                  ? 'border-forest-800 bg-forest-800 text-white'
-                  : 'border-forest-100 bg-white text-forest-900 hover:bg-forest-50')
-              }
-            >
-              {tools[id][0]}
-            </a>
-          ))}
-        </nav>
-      ))}
+      <FarmNav view={view} />
       <nav
         aria-label="My library"
         className="grid grid-cols-[2fr_3fr] gap-1 rounded-xl bg-parchment-100 p-1 sm:grid-cols-3"

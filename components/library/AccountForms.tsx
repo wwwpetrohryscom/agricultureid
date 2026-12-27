@@ -272,6 +272,7 @@ export function EntryForm({
           );
         save({
           id: existing?.id ?? id(),
+          ...(existing?.paidOn ? { paidOn: existing.paidOn } : {}),
           category,
           label: label.trim() || category,
           quantity: qty,

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { farmGroups } from '@/lib/library/sections';
 import { SiteLink } from './SiteLink';
 import type { Destination } from '@/lib/navigation';
 export function MobileMenu({
@@ -112,68 +113,32 @@ export function MobileMenu({
           >
             My Farm Dashboard <span aria-hidden="true">→</span>
           </a>
-          <div className="my-2 grid grid-cols-[2fr_3fr] gap-2 text-sm text-forest-900">
-            <a
-              className="flex min-h-11 items-center justify-center rounded-lg border border-forest-100 font-semibold"
-              onClick={close}
-              href="/my-agricultureid#fields"
-            >
-              My Fields
-            </a>
-            <a
-              className="flex min-h-11 items-center justify-center rounded-lg border border-forest-100 font-semibold"
-              onClick={close}
-              href="/my-agricultureid#calendar"
-            >
-              My Farm Calendar
-            </a>
-            <a
-              className="flex min-h-11 items-center justify-center rounded-lg border border-forest-100 px-1 text-center font-semibold"
-              onClick={close}
-              href="/my-agricultureid#history"
-            >
-              Field history
-            </a>
-            <a
-              className="flex min-h-11 items-center justify-center rounded-lg border border-forest-100 px-1 text-center font-semibold"
-              onClick={close}
-              href="/my-agricultureid#rotation"
-            >
-              Crop rotation
-            </a>
-            {(
-              [
-                ['seed-plan', 'Seed plan'],
-                ['fertilizer-plan', 'Fertilizer plan'],
-                ['soil-tests', 'Soil tests'],
-                ['inventory', 'Inventory'],
-                ['farm-map', 'Farm map'],
-                ['field-operations', 'Field operations'],
-                ['machinery', 'Machinery'],
-                ['fuel-tracker', 'Fuel tracker'],
-                ['costs', 'Farm costs'],
-                ['budget-planner', 'Budget planner'],
-                ['analytics', 'Farm analytics'],
-                ['economics', 'Farm economics'],
-                ['yields', 'Yield analytics'],
-                ['reports', 'Farm reports'],
-              ] as const
-            ).map(([id, label]) => (
-              <a
-                key={id}
-                className="flex min-h-11 items-center justify-center rounded-lg border border-forest-100 px-1 text-center font-semibold"
-                onClick={close}
-                href={'/my-agricultureid#' + id}
-              >
-                {label}
-              </a>
+          <div className="my-2 text-sm text-forest-900">
+            {farmGroups.map((g) => (
+              <details key={g.title} className="border-b border-forest-100">
+                <summary className="cursor-pointer py-3.5 font-semibold">
+                  {g.title}
+                </summary>
+                <div className="mb-2 grid grid-cols-2 gap-2">
+                  {g.items.map(([id, label]) => (
+                    <a
+                      key={id}
+                      href={'/my-agricultureid#' + id}
+                      className="flex min-h-11 items-center justify-center rounded-lg border border-forest-100 p-1 text-center font-semibold"
+                      onClick={close}
+                    >
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              </details>
             ))}
             <a
-              className="flex min-h-11 items-center justify-center rounded-lg border border-forest-100 text-center font-semibold"
-              onClick={close}
+              className="flex min-h-11 items-center font-semibold"
               href="/my-agricultureid#backup"
+              onClick={close}
             >
-              Backup &amp; Restore
+              Backup &amp; Restore →
             </a>
           </div>
           {groups.map((g) => (

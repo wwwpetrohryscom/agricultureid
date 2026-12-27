@@ -358,6 +358,7 @@ export function Budget({
                     ) : 'category' in row ? (
                       <p className={hint}>
                         {income ? 'Income' : 'Cost'} · {row.category}
+                        {row.paidOn ? ' · Paid ' + row.paidOn : ''}
                         {row.unit !== 'total'
                           ? ' · ' +
                             num(row.quantity) +
@@ -382,29 +383,35 @@ export function Budget({
                           : 0),
                     )}
                   </strong>
-                  {!mode && (
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        className={btn}
-                        aria-label={'Edit ' + row.label}
-                        onClick={() => {
-                          cancel();
-                          setEdit(row.id);
-                          setMode(
-                            inputs ? 'product' : income ? 'income' : 'cost',
-                          );
-                        }}
-                      >
-                        Edit
-                      </button>
-                      <button
-                        className={btn + ' text-red-800'}
-                        aria-label={'Delete ' + row.label}
-                        onClick={() => setDeleting(row.id)}
-                      >
-                        Delete
-                      </button>
-                    </div>
+                  {'category' in row && row.sale ? (
+                    <a href="#crop-sales" className={btn}>
+                      Manage sale →
+                    </a>
+                  ) : (
+                    !mode && (
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          className={btn}
+                          aria-label={'Edit ' + row.label}
+                          onClick={() => {
+                            cancel();
+                            setEdit(row.id);
+                            setMode(
+                              inputs ? 'product' : income ? 'income' : 'cost',
+                            );
+                          }}
+                        >
+                          Edit
+                        </button>
+                        <button
+                          className={btn + ' text-red-800'}
+                          aria-label={'Delete ' + row.label}
+                          onClick={() => setDeleting(row.id)}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    )
                   )}
                 </div>
                 {deleting === row.id && (

@@ -135,64 +135,70 @@ export function Seasons({
             {s.notes}
           </p>
         )}
-        {!draft && (
-          <div className="mt-3 flex flex-wrap gap-2 border-t border-ink-100 pt-3">
-            {planned && (
+        {s.tracked ? (
+          <a className={btn + ' mt-3'} href="#harvest-tracker">
+            Manage harvest lots →
+          </a>
+        ) : (
+          !draft && (
+            <div className="mt-3 flex flex-wrap gap-2 border-t border-ink-100 pt-3">
+              {planned && (
+                <button
+                  className={primary}
+                  onClick={() => {
+                    reset();
+                    setDraft({ ...s, status: 'recorded' });
+                  }}
+                >
+                  Record results
+                </button>
+              )}
+              {missing.length > 0 && (
+                <button
+                  className={btn}
+                  onClick={() => {
+                    const additions = missing.map((m) => ({
+                      ...m,
+                      id: id(),
+                      field: field.id,
+                      done: false,
+                      label: (m.kind + ' · ' + name(s)).slice(0, 120),
+                    }));
+                    if (save({ ...plan, tasks: [...plan.tasks, ...additions] }))
+                      setNotice(
+                        'Copied ' +
+                          additions.length +
+                          ' date' +
+                          (additions.length === 1 ? '' : 's') +
+                          ' to My Farm Calendar. Edit copied tasks separately.',
+                      );
+                  }}
+                >
+                  Copy dates to calendar ({missing.length})
+                </button>
+              )}
               <button
-                className={primary}
-                onClick={() => {
-                  reset();
-                  setDraft({ ...s, status: 'recorded' });
-                }}
-              >
-                Record results
-              </button>
-            )}
-            {missing.length > 0 && (
-              <button
+                aria-label={'Edit ' + label}
                 className={btn}
                 onClick={() => {
-                  const additions = missing.map((m) => ({
-                    ...m,
-                    id: id(),
-                    field: field.id,
-                    done: false,
-                    label: (m.kind + ' · ' + name(s)).slice(0, 120),
-                  }));
-                  if (save({ ...plan, tasks: [...plan.tasks, ...additions] }))
-                    setNotice(
-                      'Copied ' +
-                        additions.length +
-                        ' date' +
-                        (additions.length === 1 ? '' : 's') +
-                        ' to My Farm Calendar. Edit copied tasks separately.',
-                    );
+                  reset();
+                  setDraft(s);
                 }}
               >
-                Copy dates to calendar ({missing.length})
+                Edit
               </button>
-            )}
-            <button
-              aria-label={'Edit ' + label}
-              className={btn}
-              onClick={() => {
-                reset();
-                setDraft(s);
-              }}
-            >
-              Edit
-            </button>
-            <button
-              aria-label={'Delete ' + label}
-              className={btn + ' text-red-800'}
-              onClick={() => {
-                reset();
-                setDeleting(s.id);
-              }}
-            >
-              Delete
-            </button>
-          </div>
+              <button
+                aria-label={'Delete ' + label}
+                className={btn + ' text-red-800'}
+                onClick={() => {
+                  reset();
+                  setDeleting(s.id);
+                }}
+              >
+                Delete
+              </button>
+            </div>
+          )
         )}
         {planned && (s.sow || s.harvest) && (
           <p className={hint + ' mt-2'}>

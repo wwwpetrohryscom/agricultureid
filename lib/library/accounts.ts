@@ -72,6 +72,8 @@ export type Application = {
   label: string;
 };
 export type Entry = {
+  sale?: true;
+  paidOn?: string;
   id: string;
   category: string;
   label: string;
@@ -168,23 +170,38 @@ export function readBooks(
     );
     function readRows(rows: Entry[]) {
       if (!Array.isArray(rows)) throw Error('Invalid entries');
-      return rows.map(({ id, category, label, quantity, price, unit }) => {
-        check(id);
-        if (
-          ![...costs, ...incomes].includes(category) ||
-          !units.includes(unit) ||
-          !amount(quantity) ||
-          quantity <= 0 ||
-          !amount(price) ||
-          !validLabel(label) ||
-          (unit === 'total' && quantity !== 1)
-        )
-          throw Error('Invalid entry');
-        return { id, category, label, quantity, price, unit };
-      });
+      return rows.map(
+        ({ id, category, label, quantity, price, unit, sale, paidOn }) => {
+          check(id);
+          if (
+            (sale !== undefined && sale !== true) ||
+            (paidOn !== undefined && typeof paidOn !== 'string') ||
+            ![...costs, ...incomes].includes(category) ||
+            !units.includes(unit) ||
+            !amount(quantity) ||
+            quantity <= 0 ||
+            !amount(price) ||
+            !validLabel(label) ||
+            (unit === 'total' && quantity !== 1)
+          )
+            throw Error('Invalid entry');
+          return {
+            id,
+            category,
+            label,
+            quantity,
+            price,
+            unit,
+            ...(sale ? { sale: true as const } : {}),
+            ...(paidOn !== undefined ? { paidOn } : {}),
+          };
+        },
+      );
     }
     const entries = readRows(book.entries);
     const targets = readRows(book.targets === undefined ? [] : book.targets);
+    if (targets.some((t) => t.sale || t.paidOn !== undefined))
+      throw Error('Invalid target');
     const seeds = readSeeds(book.seeds, ha, check);
     if (!entries.length && !inputs.length && !seeds.length && !targets.length)
       throw Error('Empty budget');

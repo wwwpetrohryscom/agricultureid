@@ -2,6 +2,7 @@ import type { Job } from './planner';
 
 // A year is the harvest year. Multiple crops can follow one another on a field.
 export type SeasonRecord = {
+  tracked?: true;
   id: string;
   field: string;
   year: number;

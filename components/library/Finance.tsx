@@ -401,19 +401,33 @@ export function Finance({
                 {e.category} · {num(e.quantity)} {e.unit} × {num(e.price)}{' '}
                 {book.currency}
               </p>
-              {!editor && (
-                <RowActions
-                  name={e.label}
-                  edit={() =>
-                    edit({ income: incomes.includes(e.category), entry: e })
-                  }
-                  remove={() =>
-                    commit(
-                      entries.filter((row) => row.id !== e.id),
-                      'Entry removed.',
-                    )
-                  }
-                />
+              {e.paidOn && (
+                <p className={hint}>
+                  Paid {e.paidOn} ·{' '}
+                  <a href="#cash-flow" className="underline">
+                    Cash flow
+                  </a>
+                </p>
+              )}
+              {e.sale ? (
+                <a href="#crop-sales" className={btn}>
+                  Manage sale →
+                </a>
+              ) : (
+                !editor && (
+                  <RowActions
+                    name={e.label}
+                    edit={() =>
+                      edit({ income: incomes.includes(e.category), entry: e })
+                    }
+                    remove={() =>
+                      commit(
+                        entries.filter((row) => row.id !== e.id),
+                        'Entry removed.',
+                      )
+                    }
+                  />
+                )
               )}
             </div>
           ))}

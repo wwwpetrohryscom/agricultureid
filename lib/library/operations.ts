@@ -47,6 +47,7 @@ export type StockItem = {
 
 export const hasFarm = (p: Plan) =>
   !!(
+    p.trade ||
     p.fields.length ||
     p.tasks.length ||
     p.stock?.length ||

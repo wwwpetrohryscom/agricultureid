@@ -1,3 +1,12 @@
+import {
+  netTonnes,
+  invoice,
+  monthly,
+  yearOf,
+  flowLines,
+  stock as grainStock,
+  saleState,
+} from './trade';
 import { fieldResult } from './finance';
 import { geometry } from './boundaries';
 import { serviceInfo, costOf, byDay, isWork } from './fieldwork';
@@ -545,12 +554,221 @@ export function buildReport(
         targets,
       );
   }
+  const trade = plan.trade;
+  const lines = flowLines(plan);
+  const showDate = (day: string) => !year || yearOf(day) === year;
+  const showField = (id: string) => !field || id === field;
+  if (trade) {
+    const t = trade;
+    const lookup = new Map(t.lots.map((l) => [l.id, l]));
+    const bins = new Map(t.bins.map((b) => [b.id, b.name]));
+    const location = (id: string) => bins.get(id) ?? 'Unassigned';
+    const lots = t.lots.filter((l) => showField(l.field) && showDate(l.day));
+    if (lots.length)
+      table(
+        'Harvest lots',
+        [
+          'Field',
+          'Harvest',
+          'Crop',
+          'Lot',
+          'Received at',
+          'Gross t',
+          'Loss t',
+          'Net t',
+          'Moisture %',
+          'Grade',
+        ],
+        lots.map((l) => [
+          fieldName(l.field),
+          l.day,
+          cropName(l.crop),
+          l.name,
+          location(l.bin),
+          l.gross,
+          l.loss,
+          netTonnes(l),
+          l.moisture,
+          l.grade,
+        ]),
+      );
+    if (!year) {
+      const inventory = grainStock(t);
+      if (!field && t.bins.length)
+        table(
+          'Grain storage',
+          ['Location', 'Type', 'Capacity t', 'Used t', 'Free t'],
+          t.bins.map((b) => [
+            b.name,
+            b.kind,
+            b.capacity,
+            inventory.used(b.id),
+            Number((b.capacity - inventory.used(b.id)).toFixed(3)),
+          ]),
+        );
+      const positions = inventory.positions.filter((p) =>
+        showField(p.lot.field),
+      );
+      if (positions.length)
+        table(
+          'Stock by lot',
+          ['Field', 'Lot', 'Harvest', 'Crop', 'Location', 'Stock t'],
+          positions.map((p) => [
+            fieldName(p.lot.field),
+            p.lot.name,
+            p.lot.day,
+            cropName(p.lot.crop),
+            location(p.bin),
+            p.tonnes,
+          ]),
+        );
+    }
+    const moves = t.moves.filter(
+      (m) => showDate(m.day) && showField(lookup.get(m.lot)!.field),
+    );
+    if (moves.length)
+      table(
+        'Grain movements',
+        ['Field', 'Lot', 'Day', 'From', 'To', 'Tonnes'],
+        moves.map((m) => {
+          const l = lookup.get(m.lot)!;
+          return [
+            fieldName(l.field),
+            l.name,
+            m.day,
+            location(m.from),
+            m.loss ? 'Loss' : location(m.to),
+            m.quantity,
+          ];
+        }),
+      );
+    const sales = t.sales.filter(
+      (s) => showField(lookup.get(s.lot)!.field) && showDate(s.day),
+    );
+    if (sales.length)
+      table(
+        'Crop sales',
+        [
+          'Field',
+          'Lot',
+          'Buyer',
+          'Day',
+          'Due',
+          'Tonnes',
+          'Currency',
+          'Price per t',
+          'Invoice',
+          'Paid',
+          'Balance',
+          'Status',
+        ],
+        sales.map((s) => {
+          const l = lookup.get(s.lot)!,
+            r = invoice(s);
+          return [
+            fieldName(l.field),
+            l.name,
+            s.buyer,
+            s.day,
+            s.due,
+            s.quantity,
+            s.currency,
+            s.price,
+            r.total,
+            r.paid,
+            r.due,
+            saleState(s, date),
+          ];
+        }),
+      );
+  }
+  const visible = lines.filter((l) => showField(l.field) && showDate(l.day));
+  if (visible.length)
+    table(
+      'Cash log',
+      [
+        'Field',
+        'Date',
+        'Label',
+        'Source',
+        'Status',
+        'Direction',
+        'Currency',
+        'Amount',
+      ],
+      visible.map((l) => [
+        l.field ? fieldName(l.field) : 'Farm',
+        l.day,
+        l.label,
+        l.source,
+        l.planned ? 'Planned' : 'Actual',
+        l.inflow ? 'In' : 'Out',
+        l.currency,
+        l.amount,
+      ]),
+    );
+  if (!field && (lines.length || trade?.openings.length)) {
+    const currencies = new Set([
+      ...lines.map((l) => l.currency),
+      ...(trade?.openings ?? []).map((o) => o.currency),
+    ]);
+    const periods = year
+      ? [year]
+      : [...new Set([yearOf(date), ...lines.map((l) => yearOf(l.day))])].sort();
+    const monthlyRows: Cell[][] = [];
+    for (const c of currencies)
+      for (const y of periods) {
+        const summary = monthly(plan, y, c, date);
+        let balance = summary.opening;
+        for (const r of summary.rows) {
+          monthlyRows.push([
+            r.month,
+            c,
+            balance,
+            r.incoming,
+            r.outgoing,
+            r.balance,
+            r.plannedIn,
+            r.plannedOut,
+            r.forecast,
+          ]);
+          balance = r.balance;
+        }
+      }
+    table(
+      'Monthly cash flow',
+      [
+        'Month',
+        'Currency',
+        'Opening',
+        'Cash in',
+        'Cash out',
+        'Closing',
+        'Planned in',
+        'Planned out',
+        'Projected close',
+      ],
+      monthlyRows,
+    );
+  }
   table(
     'About',
     ['Report', 'Details'],
     [
       ['AgricultureID', scope],
       ['Generated', date],
+      ...(trade || lines.length
+        ? [
+            [
+              'Harvest and sales',
+              'Inventory is current. Movements, deliveries and cash use their event dates. Invoice balances include all payments. Income is counted once in harvest-year economics.',
+            ],
+            [
+              'Cash flow',
+              'Actual cash uses payment dates. Forecast carries open balances and planned cash. The all-years view shows years with events plus the report year.',
+            ],
+          ]
+        : []),
       ...(finance && books.length
         ? [
             [

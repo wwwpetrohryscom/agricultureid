@@ -1,3 +1,4 @@
+import { type Trade, attachTrade } from './trade';
 import { readBoundaries, type Boundary } from './boundaries';
 import { readWork, type Machine, type Run } from './fieldwork';
 import {
@@ -34,6 +35,7 @@ export type Job = {
   done: boolean;
 };
 export type Plan = {
+  trade?: Trade;
   fields: Field[];
   boundaries?: Boundary[];
   runs?: Run[];
@@ -153,7 +155,7 @@ export function readPlan(raw: string | null): Plan {
     ...(tests.length ? { tests } : {}),
     ...(stock.length ? { stock } : {}),
   };
-  if (p.seasons === undefined) return base;
+  if (p.seasons === undefined) return attachTrade(base, p.trade, realDate);
   if (!Array.isArray(p.seasons)) throw Error('Invalid seasons');
   const seen = new Set<string>(),
     positions = new Set<string>();
@@ -194,12 +196,16 @@ export function readPlan(raw: string | null): Plan {
       harvest,
       yieldTonnes,
       notes,
+      ...(row.tracked === true ? { tracked: true as const } : {}),
     };
   });
-  return { ...base, seasons };
+  return attachTrade({ ...base, seasons }, p.trade, realDate);
 }
 export function removeField(plan: Plan, id: string): Plan {
+  if (plan.trade?.lots.some((l) => l.field === id))
+    throw Error('Remove linked harvest lots first.');
   return {
+    ...(plan.trade ? { trade: plan.trade } : {}),
     ...(plan.runs
       ? {
           runs: plan.runs.map((r) =>

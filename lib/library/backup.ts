@@ -7,7 +7,7 @@ export const backupLimit = 12 * 1024 * 1024;
 type Records = { plan: Plan; saved: Entry[] };
 export type Backup = Records & {
   format: 'AgricultureID';
-  version: 1 | 2 | 3 | 4 | 5;
+  version: 1 | 2 | 3 | 4 | 5 | 6;
   created: string;
 };
 export type Snapshot = { farm: string | null; library: string | null };
@@ -39,6 +39,8 @@ export function localRecords(snapshot: Snapshot): Records {
   return { plan: readPlan(snapshot.farm), saved: savedPages(lib.saved) };
 }
 function fileVersion(plan: Plan) {
+  if (plan.trade || plan.books?.some((b) => b.entries.some((e) => e.paidOn)))
+    return 6;
   if (
     plan.books?.some(
       (b) =>
@@ -63,7 +65,7 @@ export function importBackup(text: string, profiles: Set<string>): Backup {
   const file = JSON.parse(text.replace(/^\uFEFF/, ''));
   if (
     file?.format !== 'AgricultureID' ||
-    ![1, 2, 3, 4, 5].includes(file.version) ||
+    ![1, 2, 3, 4, 5, 6].includes(file.version) ||
     typeof file.created !== 'string' ||
     new Date(file.created).toISOString() !== file.created ||
     !file.plan
@@ -83,7 +85,11 @@ export function importBackup(text: string, profiles: Set<string>): Backup {
     )
   )
     throw Error('Invalid budget references');
-  const crops = [...plan.fields, ...(plan.seasons ?? [])];
+  const crops = [
+    ...plan.fields,
+    ...(plan.seasons ?? []),
+    ...(plan.trade?.lots ?? []),
+  ];
   if (
     crops.some((r) => r.crop && !profiles.has('/crops/' + r.crop)) ||
     plan.fields.some((f) => f.soil && !profiles.has('/soils/' + f.soil))

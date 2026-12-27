@@ -185,7 +185,10 @@ export function FarmReports({
           sample dates as well as work, service and fuel dates. Field details
           and boundaries reflect the current plan. Choose all fields and all
           years for the current fleet. Coordinates and activity notes are
-          omitted.
+          omitted.{' '}
+          {(plan.trade ||
+            plan.books?.some((b) => b.entries.some((e) => e.paidOn))) &&
+            'Sales and payments use transaction dates. Files may contain buyer names. Select All fields for monthly cash flow and All years for current stock.'}
         </p>
         <ul className="mt-2 divide-y divide-ink-100">
           {report.sheets.map((s) => (

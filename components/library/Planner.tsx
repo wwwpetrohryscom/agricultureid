@@ -232,6 +232,12 @@ export function Planner({ view, profiles }: Props) {
         : 0;
     const accounts =
       type === 'field' ? plan.books?.filter((b) => b.field === key).length : 0;
+    if (type === 'field' && plan.trade?.lots.some((l) => l.field === key))
+      return (
+        <a className={btn} href="#harvest-tracker">
+          Remove harvest lots before deleting →
+        </a>
+      );
     return deleting !== key ? (
       <button
         type="button"
@@ -654,6 +660,7 @@ export function Planner({ view, profiles }: Props) {
                         </a>
                         {(
                           [
+                            ['harvest-tracker', 'Harvest'],
                             ['costs', 'Costs'],
                             ['budget-planner', 'Budget planner'],
                             ['analytics', 'Analytics'],

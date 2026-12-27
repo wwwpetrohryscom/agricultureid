@@ -1,5 +1,6 @@
 'use client';
 import { activityTotals, serviceInfo, isWork } from '@/lib/library/fieldwork';
+import { stock, invoice, saleState } from '@/lib/library/trade';
 import { SeasonOverview } from './SeasonOverview';
 import { useHarvestYear } from './HarvestYear';
 import { useState } from 'react';
@@ -92,6 +93,9 @@ export function Dashboard({
       books,
     ),
   ).sort((a, b) => b.tonnes - a.tonnes);
+  const trade = plan.trade;
+  const due = (trade?.sales ?? []).filter((s) => invoice(s).due > 0);
+  const late = due.filter((s) => saleState(s, today) === 'Overdue');
   const seed = seedCoverage(plan, year);
   const work = (plan.runs ?? []).filter(
     (r) => Number(r.day.slice(0, 4)) === year,
@@ -157,6 +161,59 @@ export function Dashboard({
         </label>
       </div>
       <SeasonOverview plan={plan} year={year} />
+      <section className={panel + ' mb-4'} aria-label="Harvest and payments">
+        <div className={line}>
+          <h3 className={title}>Harvest &amp; sales</h3>
+          <span className={hint}>Current stock and balances · All years</span>
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {[
+            [
+              'harvest-tracker',
+              'Harvest tracker',
+              (trade?.lots.length ?? 0) + ' lots',
+            ],
+            [
+              'grain-storage',
+              'Grain storage',
+              num(trade ? stock(trade).total : 0) + ' t in stock',
+            ],
+            ['crop-sales', 'Crop sales', due.length + ' unpaid'],
+            [
+              'cash-flow',
+              'Cash flow',
+              late.length ? late.length + ' overdue' : 'Monthly balances',
+            ],
+          ].map(([key, label, amount]) => (
+            <a
+              key={key}
+              href={'#' + key}
+              className="min-w-0 rounded-xl bg-forest-50 p-3 text-sm text-forest-900 hover:bg-forest-100"
+            >
+              <strong className="block">{label} →</strong>
+              <span className="break-words">{amount}</span>
+            </a>
+          ))}
+        </div>
+        {Array.from(new Set(due.map((s) => s.currency))).map((code) => (
+          <p key={code} className={hint + ' mt-2'}>
+            Receivable ·{' '}
+            {money(
+              due
+                .filter((s) => s.currency === code)
+                .reduce((sum, s) => sum + invoice(s).due, 0),
+              code,
+            )}{' '}
+            · Overdue{' '}
+            {money(
+              late
+                .filter((s) => s.currency === code)
+                .reduce((sum, s) => sum + invoice(s).due, 0),
+              code,
+            )}
+          </p>
+        ))}
+      </section>
       <div className="grid min-w-0 gap-4 md:grid-cols-2">
         <section aria-label="Year budget" className={panel}>
           <div className={line}>

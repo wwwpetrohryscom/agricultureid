@@ -14,11 +14,31 @@ import { Budget } from './Budget';
 import { YieldAnalytics } from './YieldAnalytics';
 import { FarmReports } from './FarmReports';
 import { hint } from './AccountForms';
+const TradeDesk = dynamic(
+  () => import('./TradeDesk').then((m) => m.TradeDesk),
+  { ssr: false, loading: () => <p role="status">Opening farm records…</p> },
+);
 const FarmMap = dynamic(() => import('./FarmMap'), {
   ssr: false,
   loading: () => <p role="status">Opening the map…</p>,
 });
 export const tools = {
+  'harvest-tracker': [
+    'My Harvest Tracker',
+    'Record each load by field and crop. Net tonnes go into stock and update yields where no manual history exists.',
+  ],
+  'grain-storage': [
+    'My Grain Storage',
+    'Check available grain by lot and location. Move grain between stores or record physical losses.',
+  ],
+  'crop-sales': [
+    'My Crop Sales',
+    'Track deliveries, buyers and payment deadlines. Record receipts against each sale.',
+  ],
+  'cash-flow': [
+    'My Farm Cash Flow',
+    'Compare actual and projected balances by month. Each currency has its own ledger.',
+  ],
   'farm-map': [
     'My Farm Map',
     'Plot a field, check its area and perimeter or move a boundary between devices with GeoJSON.',
@@ -134,7 +154,19 @@ export function Business({
     <section className="mt-5 min-w-0" aria-label={name}>
       <h2 className="font-serif text-2xl font-bold text-forest-950">{name}</h2>
       <p className={hint + ' mt-2'}>{details}</p>
-      {view === 'machinery' ? (
+      {view === 'harvest-tracker' ||
+      view === 'grain-storage' ||
+      view === 'crop-sales' ||
+      view === 'cash-flow' ? (
+        <TradeDesk
+          view={view}
+          plan={plan}
+          save={save}
+          profiles={profiles}
+          field={field}
+          select={select}
+        />
+      ) : view === 'machinery' ? (
         <Fleet plan={plan} save={save} />
       ) : view === 'fuel-tracker' || view === 'field-operations' ? (
         <Log

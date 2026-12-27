@@ -1,3 +1,4 @@
+import { farmGroups } from '@/lib/library/sections';
 import { ReaderTools } from '@/components/ui/ReaderTools';
 import { SiteLink } from '@/components/navigation/SiteLink';
 import { Container } from '@/components/ui/Container';
@@ -41,45 +42,6 @@ export function SiteFooter() {
             links={[
               { label: 'My AgricultureID', href: '/my-agricultureid' },
               { label: 'My Farm Dashboard', href: '/my-agricultureid#farm' },
-              { label: 'My Fields', href: '/my-agricultureid#fields' },
-              { label: 'My Farm Calendar', href: '/my-agricultureid#calendar' },
-              { label: 'My Field History', href: '/my-agricultureid#history' },
-              { label: 'My Crop Rotation', href: '/my-agricultureid#rotation' },
-              { label: 'My Farm Costs', href: '/my-agricultureid#costs' },
-              {
-                label: 'My Farm Budget Planner',
-                href: '/my-agricultureid#budget-planner',
-              },
-              {
-                label: 'My Farm Analytics',
-                href: '/my-agricultureid#analytics',
-              },
-              { label: 'My Farm Map', href: '/my-agricultureid#farm-map' },
-              {
-                label: 'My Field Operations',
-                href: '/my-agricultureid#field-operations',
-              },
-              { label: 'My Machinery', href: '/my-agricultureid#machinery' },
-              {
-                label: 'My Fuel Tracker',
-                href: '/my-agricultureid#fuel-tracker',
-              },
-              { label: 'My Seed Plan', href: '/my-agricultureid#seed-plan' },
-              { label: 'My Soil Tests', href: '/my-agricultureid#soil-tests' },
-              {
-                label: 'My Farm Inventory',
-                href: '/my-agricultureid#inventory',
-              },
-              {
-                label: 'My Fertilizer Plan',
-                href: '/my-agricultureid#fertilizer-plan',
-              },
-              {
-                label: 'My Farm Economics',
-                href: '/my-agricultureid#economics',
-              },
-              { label: 'My Yield Analytics', href: '/my-agricultureid#yields' },
-              { label: 'My Farm Reports', href: '/my-agricultureid#reports' },
               { label: 'Backup & Restore', href: '/my-agricultureid#backup' },
               { label: 'Build a comparison', href: '/compare/custom' },
               { label: 'Recently Viewed', href: '/my-agricultureid#recent' },
@@ -92,6 +54,27 @@ export function SiteFooter() {
           <FooterColumn title="About" links={ABOUT_LINKS} />
         </div>
 
+        <div className="mt-8 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+          {farmGroups.map((g) => (
+            <details key={g.title} className="group min-w-0">
+              <summary className="cursor-pointer py-3 text-sm font-semibold text-parchment-100">
+                {g.title}
+              </summary>
+              <ul>
+                {g.items.map(([id, label]) => (
+                  <li key={id}>
+                    <a
+                      className="inline-flex min-h-11 items-center text-sm text-parchment-200 hover:text-white"
+                      href={'/my-agricultureid#' + id}
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
         <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-parchment-300 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {SITE.name} · {SITE.domain}

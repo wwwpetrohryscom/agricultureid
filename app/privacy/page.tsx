@@ -211,6 +211,14 @@ export default function PrivacyPage() {
           may include stock history. Movement notes are optional in reports.
         </p>
         <p>
+          My Harvest Tracker, My Grain Storage, My Crop Sales and My Farm Cash
+          Flow store lot names, quantities, quality, locations, buyer labels,
+          invoice values, receipts and cash movements in the same browser plan.
+          Use a buyer alias when possible. Backups and reports can include buyer
+          labels and payment records. Anyone using the same browser profile can
+          see the plan.
+        </p>
+        <p>
           My Farm Map stores field boundaries in this browser. You can draw on a
           local grid or import one GeoJSON polygon. We do not request device
           location. If you choose OpenStreetMap, your browser requests tiles

@@ -12,8 +12,24 @@ test('Mobile menu supports keyboard dismissal and main task shortcuts', async ({
   const menu = page.getByRole('button', { name: 'Open menu' });
   await menu.click();
   const dialog = page.getByRole('dialog', { name: 'Site menu' });
-  await expect(dialog.locator('summary')).toHaveCount(9);
-  await dialog.locator('summary').first().click();
+  // The nine directory sections are joined by four farm groups.
+  await expect(dialog.locator('summary')).toHaveCount(13);
+  const harvest = dialog
+    .locator('details')
+    .filter({ has: page.getByText('Harvest & sales', { exact: true }) });
+  await harvest.locator('summary').click();
+  for (const id of [
+    'harvest-tracker',
+    'grain-storage',
+    'crop-sales',
+    'cash-flow',
+  ]) {
+    await expect(
+      harvest.locator('a[href="/my-agricultureid#' + id + '"]'),
+    ).toBeVisible();
+  }
+  await harvest.locator('summary').click();
+  await dialog.locator('summary').nth(4).click();
   await expect(dialog.locator('details[open] a').first()).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(menu).toBeFocused();

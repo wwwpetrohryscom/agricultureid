@@ -32,6 +32,17 @@ function stats({ plan, saved }: Pick<BackupData, 'plan' | 'saved'>) {
     plan.machines?.length ?? 0,
     plan.runs?.length ?? 0,
     (plan.books ?? []).reduce((n, b) => n + (b.targets?.length ?? 0), 0),
+    plan.trade?.lots.length ?? 0,
+    plan.trade?.bins.length ?? 0,
+    plan.trade?.moves.length ?? 0,
+    plan.trade?.sales.length ?? 0,
+    plan.trade?.sales.reduce((s, r) => s + r.payments.length, 0) ?? 0,
+    plan.trade?.cash.length ?? 0,
+    plan.trade?.openings.length ?? 0,
+    (plan.books ?? []).reduce(
+      (s, b) => s + b.entries.filter((e) => e.paidOn).length,
+      0,
+    ),
     saved.length,
   ];
 }
@@ -123,10 +134,10 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
           <h3 className={title}>Save a copy</h3>
           <p className={hint}>
             Includes fields, calendar tasks, crop history, rotation plans, seed
-            and fertilizer plans, budgets and targets, soil tests, inventory,
-            boundaries (including coordinates), field operations, machinery,
-            service history, fuel, My Crops, My Fertilizers and other saved
-            pages.
+            and fertilizer plans, budgets, harvest lots, storage, sales,
+            payments, cash flow and targets, soil tests, inventory, boundaries
+            (including coordinates), field operations, machinery, service
+            history, fuel, My Crops, My Fertilizers and other saved pages.
           </p>
           <button className={primary + ' mt-4'} onClick={download}>
             Download backup (.json)
@@ -197,6 +208,14 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
                     'Machines',
                     'Work, service and fuel records',
                     'Budget targets',
+                    'Harvest lots',
+                    'Storage locations',
+                    'Grain movements',
+                    'Sales',
+                    'Buyer payments',
+                    'Cash entries',
+                    'Opening balances',
+                    'Dated entries',
                     'Saved pages',
                   ].map((name, i) => (
                     <tr className="border-t border-ink-100" key={name}>
@@ -222,7 +241,7 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
                 {(
                   [
                     [
-                      'Farm plan, history, rotation, budgets and targets, soil tests and inventory, boundaries, operations, machinery and fuel',
+                      'Farm plan, history, rotation, budgets, harvests, storage, sales, payments, cash flow and targets, soil tests and inventory, boundaries, operations, machinery and fuel',
                       farm,
                       setFarm,
                     ],
