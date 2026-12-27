@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   ...buildMetadata({
     title: 'My AgricultureID',
     description:
-      'Save profiles and calendars, plan seed and fertilizer costs, track soil tests, inventory and budgets, and export farm reports in this browser without an account.',
+      'Plan budgets, compare actual costs, manage fields and track yields, fuel and inventory in your browser. Export farm reports without an account.',
     path: LIBRARY,
   }),
   robots: { index: false, follow: true },

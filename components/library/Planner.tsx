@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useState, useRef } from 'react';
+import { HarvestYear } from './HarvestYear';
+import { useContext, useEffect, useState, useRef } from 'react';
 import {
   hectares,
   monthGrid,
@@ -137,7 +138,14 @@ export function Planner({ view, profiles }: Props) {
   const today = useToday();
   const [month, setMonth] = useState(today.slice(0, 7));
   const [day, setDay] = useState('');
-  const [filter, setFilter] = useState('');
+  const { requested, request } = useContext(HarvestYear);
+  const [filter, setFilter] = useState(requested ?? '');
+  useEffect(() => {
+    if (requested && isTool(view)) {
+      setFilter(requested);
+      request?.('');
+    }
+  }, [requested, request, view]);
   const [openOnly, setOpenOnly] = useState(false);
   const [draft, setDraft] = useState<Job>();
   const [edit, setEdit] = useState<string>();
@@ -646,6 +654,9 @@ export function Planner({ view, profiles }: Props) {
                         </a>
                         {(
                           [
+                            ['costs', 'Costs'],
+                            ['budget-planner', 'Budget planner'],
+                            ['analytics', 'Analytics'],
                             ['farm-map', 'Map'],
                             ['field-operations', 'Operations'],
                             ['seed-plan', 'Seed plan'],

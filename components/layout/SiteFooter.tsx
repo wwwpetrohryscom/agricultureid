@@ -45,6 +45,15 @@ export function SiteFooter() {
               { label: 'My Farm Calendar', href: '/my-agricultureid#calendar' },
               { label: 'My Field History', href: '/my-agricultureid#history' },
               { label: 'My Crop Rotation', href: '/my-agricultureid#rotation' },
+              { label: 'My Farm Costs', href: '/my-agricultureid#costs' },
+              {
+                label: 'My Farm Budget Planner',
+                href: '/my-agricultureid#budget-planner',
+              },
+              {
+                label: 'My Farm Analytics',
+                href: '/my-agricultureid#analytics',
+              },
               { label: 'My Farm Map', href: '/my-agricultureid#farm-map' },
               {
                 label: 'My Field Operations',

@@ -1,3 +1,4 @@
+import { fieldResult } from './finance';
 import { geometry } from './boundaries';
 import { serviceInfo, costOf, byDay, isWork } from './fieldwork';
 import { seedNeeds, ledger } from './operations';
@@ -25,6 +26,7 @@ export function buildReport(
   date: string,
   includeNotes = false,
   movementNotes = false,
+  finance = plan.books?.some((b) => b.targets?.length) ?? false,
 ): Report {
   const fields = plan.fields.filter((f) => !field || field === f.id);
   const names = new Map(fields.map((f) => [f.id, f.name]));
@@ -455,12 +457,112 @@ export function buildReport(
         costOf(r),
       ]),
     );
+  if (finance && books.length) {
+    const results = books.map((b) => fieldResult(b, records));
+    table(
+      'Actual costs',
+      [
+        'Field',
+        'Year',
+        'Currency',
+        'Area ha',
+        'Costs',
+        'Per ha',
+        'Harvest t',
+        'Per tonne',
+        'Income',
+        'Net',
+        'Margin %',
+      ],
+      results.map((r) => [
+        fieldName(r.book.field),
+        r.book.year,
+        r.book.currency,
+        r.book.ha,
+        r.actual.cost,
+        r.perHa,
+        r.tonnes,
+        r.perTonne,
+        r.actual.revenue,
+        r.actual.net,
+        r.actual.margin,
+      ]),
+    );
+    table(
+      'Plan vs actual',
+      [
+        'Field',
+        'Year',
+        'Currency',
+        'Type',
+        'Category',
+        'Plan source',
+        'Plan',
+        'Actual',
+        'Actual minus plan',
+      ],
+      results.flatMap((r) =>
+        r.rows.map((row) => [
+          fieldName(r.book.field),
+          r.book.year,
+          r.book.currency,
+          row.income ? 'Income' : 'Cost',
+          row.category,
+          row.estimated ? 'Estimate' : row.planned !== null ? 'Target' : null,
+          row.planned,
+          row.actual,
+          row.variance,
+        ]),
+      ),
+    );
+    const targets = books.flatMap((b) =>
+      (b.targets ?? []).map((t) => [
+        fieldName(b.field),
+        b.year,
+        b.currency,
+        t.category,
+        t.label,
+        t.quantity,
+        t.unit,
+        t.price,
+        rounded(t.quantity * t.price, b.currency),
+      ]),
+    );
+    if (targets.length)
+      table(
+        'Budget targets',
+        [
+          'Field',
+          'Year',
+          'Currency',
+          'Category',
+          'Label',
+          'Quantity',
+          'Unit',
+          'Unit price',
+          'Amount',
+        ],
+        targets,
+      );
+  }
   table(
     'About',
     ['Report', 'Details'],
     [
       ['AgricultureID', scope],
       ['Generated', date],
+      ...(finance && books.length
+        ? [
+            [
+              'Actual costs',
+              'Entered expenses only. Per tonne requires complete single-crop recorded yields and positive production. Net needs both costs and income.',
+            ],
+            [
+              'Plan vs actual',
+              'Manual targets override the corresponding seed or fertilizer estimate. Positive cost differences are above plan. A blank indicates unavailable data.',
+            ],
+          ]
+        : []),
       ...(mapped.length
         ? [['Map', 'Current boundary estimates. Coordinates omitted.']]
         : []),
@@ -478,7 +580,7 @@ export function buildReport(
       ],
       [
         'Budget',
-        'Income less planned seed, fertilizer and manual costs. Seed cost uses required kg. Currencies are separate.',
+        'Economics uses entered costs plus seed and fertilizer estimates for categories with no actual entry. Currencies are separate.',
       ],
       [
         'Ratios',

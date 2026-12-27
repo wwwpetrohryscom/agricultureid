@@ -213,8 +213,7 @@ function Editor({
       </div>
       {book.entries.some((e) => e.category === 'Seed') && (
         <p className="text-amber-900 sm:col-span-2">
-          You already have manual seed costs. Remove any duplicate amount from
-          Economics.
+          Economics uses your manual seed costs instead of this estimate.
         </p>
       )}
     </RecordForm>

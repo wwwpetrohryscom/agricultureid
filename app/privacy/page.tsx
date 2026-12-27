@@ -191,13 +191,16 @@ export default function PrivacyPage() {
           data also deletes the plan. There is no account backup.
         </p>
         <p>
-          My Fertilizer Plan and My Farm Economics save budget areas, currency,
-          product rates, label percentages, prices, quantities, names and costs
-          in the same farm entry. Yield analytics use these areas and your
-          recorded harvests. My Farm Reports loads the export software from this
-          site and generates PDF and Excel files in your browser. These
-          downloads are unencrypted and may include private names and financial
-          records. Season notes are optional.
+          My Farm Budget Planner, My Farm Costs, My Fertilizer Plan and My Farm
+          Economics save income and expense targets, actual entries, budget
+          areas, currency, product rates, label percentages, prices, quantities,
+          names and costs in the same farm entry. My Farm Dashboard and My Farm
+          Analytics use your local records, including field boundaries and
+          machine logs. Yield analytics use these areas and your recorded
+          harvests. My Farm Reports loads the export software from this site and
+          generates PDF and Excel files in your browser. These downloads are
+          unencrypted and may include private names and financial records.
+          Season notes are optional.
         </p>
         <p>
           My Seed Plan uses seed rates or plant targets, lot details, bag sizes

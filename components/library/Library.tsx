@@ -33,6 +33,7 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
     | 'recent'
     | 'saved'
   >('saved');
+  const [requested, request] = useState('');
   const [year, choose] = useState<number>();
   const content = useRef<HTMLDivElement>(null);
   const dashboard = useRef<HTMLDivElement>(null);
@@ -197,6 +198,7 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
             'Field work',
             ['farm-map', 'field-operations', 'machinery', 'fuel-tracker'],
           ],
+          ['Farm planning', ['costs', 'budget-planner', 'analytics']],
           ['Farm business', ['economics', 'yields', 'reports']],
         ] as const
       ).map(([group, items]) => (
@@ -214,7 +216,9 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
               href={'#' + id}
               aria-current={view === id ? 'page' : undefined}
               className={
-                (id === 'reports' ? 'col-span-2 sm:col-span-1 ' : '') +
+                (id === 'reports' || id === 'analytics'
+                  ? 'col-span-2 sm:col-span-1 '
+                  : '') +
                 'flex min-h-12 items-center justify-center rounded-xl border px-1 text-center text-sm font-semibold' +
                 (view === id
                   ? 'border-forest-800 bg-forest-800 text-white'
@@ -296,7 +300,7 @@ export function Library({ profiles }: { profiles: FarmProfile[] }) {
             )}
           </div>
         )}
-        <HarvestYear.Provider value={{ year, choose }}>
+        <HarvestYear.Provider value={{ year, choose, requested, request }}>
           {!libraryTab ? (
             view === 'backup' ? (
               <Backup profiles={profiles} />

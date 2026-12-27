@@ -21,6 +21,14 @@ export function FarmReports({
   const [notes, setNotes] = useState(false),
     [busy, setBusy] = useState(''),
     [status, setStatus] = useState('');
+  const [finance, setFinance] = useState(
+    plan.books?.some(
+      (b) =>
+        b.targets?.length &&
+        (!field || field === b.field) &&
+        (!year || year === b.year),
+    ) ?? false,
+  );
   const [movementNotes, setMovementNotes] = useState(false);
   const report = buildReport(
     plan,
@@ -30,6 +38,7 @@ export function FarmReports({
     todayKey(),
     notes,
     movementNotes,
+    finance,
   );
   const summary = report.sheets[0]!.rows;
   function count(name: string) {
@@ -92,6 +101,20 @@ export function FarmReports({
             <strong>Net {money(Number(profit), String(currency))}</strong>
           </p>
         ))}
+        {!!plan.books?.length && (
+          <label className="mt-4 flex min-h-11 items-center gap-2 text-sm font-semibold">
+            <input
+              type="checkbox"
+              className="h-5 w-5 accent-forest-800"
+              checked={finance}
+              onChange={(e) => {
+                setFinance(e.target.checked);
+                setStatus('');
+              }}
+            />
+            Include actual costs, plan vs actual and budget targets
+          </label>
+        )}
         <label className="mt-4 flex min-h-11 items-center gap-2 text-sm font-semibold">
           <input
             className="h-5 w-5 accent-forest-800"

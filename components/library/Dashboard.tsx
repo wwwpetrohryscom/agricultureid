@@ -1,5 +1,6 @@
 'use client';
 import { activityTotals, serviceInfo, isWork } from '@/lib/library/fieldwork';
+import { SeasonOverview } from './SeasonOverview';
 import { useHarvestYear } from './HarvestYear';
 import { useState } from 'react';
 import { replaceById, type Job } from '@/lib/library/planner';
@@ -155,6 +156,7 @@ export function Dashboard({
           </select>
         </label>
       </div>
+      <SeasonOverview plan={plan} year={year} />
       <div className="grid min-w-0 gap-4 md:grid-cols-2">
         <section aria-label="Year budget" className={panel}>
           <div className={line}>
@@ -163,6 +165,10 @@ export function Dashboard({
               Budget →
             </a>
           </div>
+          <p className={hint}>
+            Includes seed and fertilizer estimates where the matching actual
+            cost is missing.
+          </p>
           {!budgets.length && (
             <p className={hint + ' my-3'}>
               No budget yet for {year}. Add seed, fertilizer, costs or sales to
@@ -198,7 +204,8 @@ export function Dashboard({
                   tone="bg-amber-500"
                 />
                 <p className={hint + ' mt-2'}>
-                  Seed plans {fmt(b.seed)} · Fertilizer {fmt(b.fertilizer)}
+                  Estimates used · Seed {fmt(b.seed)} · Fertilizer{' '}
+                  {fmt(b.fertilizer)}
                 </p>
               </div>
             );

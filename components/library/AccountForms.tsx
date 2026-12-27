@@ -240,10 +240,12 @@ export function EntryForm({
   cancel,
   save,
   income,
+  planned = false,
   harvests,
   cropName,
 }: Props<Entry> & {
   income: boolean;
+  planned?: boolean;
   harvests: YieldRow[];
   cropName: (s: string) => string;
 }) {
@@ -280,9 +282,10 @@ export function EntryForm({
     >
       <h3 className={title + ' sm:col-span-2'}>
         {existing ? 'Edit ' : 'New '}
+        {planned && 'planned '}
         {income ? 'income' : 'cost'}
       </h3>
-      {income && harvests.some((s) => s.tonnes > 0) && (
+      {!planned && income && harvests.some((s) => s.tonnes > 0) && (
         <div className="sm:col-span-2">
           <p className={hint}>
             Use a recorded harvest as the starting quantity. Adjust it to the
@@ -376,12 +379,17 @@ export function EntryForm({
         )}
         {!income && (
           <p className={hint}>
-            Seed and fertilizer plan costs are already included. Only enter
-            additional costs here.
+            {planned
+              ? 'A seed or fertilizer target replaces the full estimate for that category.'
+              : 'Enter incurred costs. A seed or fertilizer entry replaces the full category estimate in Economics.'}
           </p>
         )}
       </div>
-      <Buttons text="Save entry" cancel={cancel} error={error} />
+      <Buttons
+        text={planned ? 'Save target' : 'Save entry'}
+        cancel={cancel}
+        error={error}
+      />
     </form>
   );
 }

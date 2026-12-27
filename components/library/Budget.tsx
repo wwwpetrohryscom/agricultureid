@@ -34,8 +34,8 @@ export function Figures({ items }: { items: [string, string][] }) {
           }
         >
           <dt className="text-sm">{label}</dt>
-          <dd className="mt-1 break-words font-serif text-lg font-bold [overflow-wrap:anywhere] sm:text-xl">
-            {value}
+          <dd className="mt-1 break-words font-serif text-base font-bold [overflow-wrap:anywhere] sm:text-xl">
+            {value.replace(/\u00a0/g, ' ')}
           </dd>
         </div>
       ))}
@@ -121,9 +121,7 @@ export function Budget({
         : [...book.entries, row];
     commit(
       next,
-      'product' in row
-        ? 'Fertilizer saved. The budget includes this cost.'
-        : 'Entry saved.',
+      'product' in row ? 'Fertilizer estimate saved.' : 'Entry saved.',
     );
   }
   return (
@@ -193,9 +191,11 @@ export function Budget({
           />
           <div className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
             {[
-              ['Fertilizers', fmt(t.fertilizer)],
-              ...(book.seeds?.length ? [['Seed plan', fmt(t.seed)]] : []),
-              ['Other costs', fmt(t.other)],
+              ['Fertilizer estimate used', fmt(t.includedFertilizer)],
+              ...(book.seeds?.length
+                ? [['Seed estimate used', fmt(t.includedSeed)]]
+                : []),
+              ['Entered costs', fmt(t.other)],
               ['Profit margin', percent(t.margin)],
               ['Return on cost', percent(t.roi)],
             ].map(([key, v]) => (
@@ -209,9 +209,15 @@ export function Budget({
             ))}
           </div>
           <p className={hint + ' mt-3'}>
-            Budget result = income entered − other costs − planned seed and
-            fertilizer costs. Margin divides this result by income. Return on
-            cost divides it by costs. A dash indicates a zero denominator.
+            Economics subtracts entered costs from income. It also uses the seed
+            and fertilizer estimates until you enter a cost for the
+            corresponding category. Check older seed entries for partial
+            amounts.{' '}
+            <a className="font-semibold underline" href="#costs">
+              See actual costs only
+            </a>
+            . Margin divides this result by income. Return on cost divides it by
+            costs. A dash indicates a zero denominator.
           </p>
         </>
       )}
@@ -298,8 +304,8 @@ export function Budget({
           !!book.seeds?.length &&
           book.entries.some((e) => e.category === 'Seed') && (
             <p className="mt-2 text-sm text-amber-900">
-              This budget includes both a seed plan and manual seed costs. Check
-              for duplicate expenses.
+              Only manual seed costs count here. Check that they cover all seed
+              for this field.
             </p>
           )}
         {!inputs && !!book.inputs.length && (

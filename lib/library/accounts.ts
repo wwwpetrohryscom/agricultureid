@@ -49,6 +49,7 @@ export const currencies = [
 ];
 export const costs = [
   'Seed',
+  'Fertilizer',
   'Fuel',
   'Crop protection',
   'Labour',
@@ -85,6 +86,7 @@ export type Book = {
   ha: number;
   inputs: Application[];
   entries: Entry[];
+  targets?: Entry[];
   seeds?: SeedRow[];
 };
 export const units = ['total', 't', 'kg', 'ha', 'hours', 'units'];
@@ -164,8 +166,9 @@ export function readBooks(
         return { id, product, rate, price, n, p, k, label };
       },
     );
-    const entries = book.entries.map(
-      ({ id, category, label, quantity, price, unit }) => {
+    function readRows(rows: Entry[]) {
+      if (!Array.isArray(rows)) throw Error('Invalid entries');
+      return rows.map(({ id, category, label, quantity, price, unit }) => {
         check(id);
         if (
           ![...costs, ...incomes].includes(category) ||
@@ -178,10 +181,12 @@ export function readBooks(
         )
           throw Error('Invalid entry');
         return { id, category, label, quantity, price, unit };
-      },
-    );
+      });
+    }
+    const entries = readRows(book.entries);
+    const targets = readRows(book.targets === undefined ? [] : book.targets);
     const seeds = readSeeds(book.seeds, ha, check);
-    if (!entries.length && !inputs.length && !seeds.length)
+    if (!entries.length && !inputs.length && !seeds.length && !targets.length)
       throw Error('Empty budget');
     const result = {
       field,
@@ -190,10 +195,25 @@ export function readBooks(
       ha,
       inputs,
       entries,
+      ...(targets.length ? { targets } : {}),
       ...(seeds.length ? { seeds } : {}),
     };
     const summary = totals(result);
-    if (![summary.revenue, summary.cost].every((n) => amount(n)))
+    if (
+      ![
+        summary.revenue,
+        summary.cost,
+        summary.seed + summary.fertilizer,
+        targets.reduce(
+          (s, t) => s + rounded(t.quantity * t.price, currency),
+          0,
+        ) +
+          (targets.some((e) => e.category === 'Seed') ? 0 : summary.seed) +
+          (targets.some((e) => e.category === 'Fertilizer')
+            ? 0
+            : summary.fertilizer),
+      ].every((n) => amount(n))
+    )
       throw Error('Total outside supported range');
     return result;
   });
@@ -202,7 +222,12 @@ export function updateBook(plan: Plan, book: Book): Plan {
   const books = (plan.books ?? []).filter(
     (b) => b.field !== book.field || b.year !== book.year,
   );
-  if (book.entries.length || book.inputs.length || book.seeds?.length)
+  if (
+    book.entries.length ||
+    book.inputs.length ||
+    book.seeds?.length ||
+    book.targets?.length
+  )
     books.push(book);
   return { ...plan, books };
 }
@@ -239,7 +264,11 @@ export function totals(book: Book) {
     );
   const revenue = sum(true),
     other = sum(false),
-    cost = round(fertilizer + other + seed);
+    includedSeed = book.entries.some((e) => e.category === 'Seed') ? 0 : seed,
+    includedFertilizer = book.entries.some((e) => e.category === 'Fertilizer')
+      ? 0
+      : fertilizer,
+    cost = round(includedFertilizer + other + includedSeed);
   const profit = round(revenue - cost);
   function weight(k: 'n' | 'p' | 'k' | 'kg') {
     if (rows.some((r) => r[k] === null)) return null;
@@ -249,6 +278,8 @@ export function totals(book: Book) {
     fertilizer,
     seed,
     other,
+    includedSeed,
+    includedFertilizer,
     cost,
     revenue,
     profit,
@@ -291,7 +322,15 @@ export function byCurrency(books: Book[]) {
       'fertilizer',
       'seed',
     ] as const)
-      g[k] = rounded(g[k] + t[k], currency);
+      g[k] = rounded(
+        g[k] +
+          (k === 'seed'
+            ? t.includedSeed
+            : k === 'fertilizer'
+              ? t.includedFertilizer
+              : t[k]),
+        currency,
+      );
     groups.set(currency, g);
   }
   return Array.from(groups.values());

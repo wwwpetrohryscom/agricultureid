@@ -1,5 +1,7 @@
 'use client';
 import dynamic from 'next/dynamic';
+import { Finance } from './Finance';
+import { Analytics } from './Analytics';
 import { Fleet, Log } from './WorkLog';
 import { SeedPlan } from './SeedPlan';
 import { SoilTests } from './SoilTests';
@@ -49,9 +51,21 @@ export const tools = {
     'My Fertilizer Plan',
     'Plan product quantities and label nutrients for one field and harvest year.',
   ],
+  costs: [
+    'My Farm Costs',
+    'Record incurred costs and income by field and harvest year. Check cost per hectare and per harvested tonne.',
+  ],
+  'budget-planner': [
+    'My Farm Budget Planner',
+    'Set income and expense targets for a field. Compare them with actual entries as the season progresses.',
+  ],
+  analytics: [
+    'My Farm Analytics',
+    'Compare field costs, crop yields and machine efficiency across two seasons. Choose a field or review the farm by currency.',
+  ],
   economics: [
     'My Farm Economics',
-    'Track income and costs for the harvest year. Planned seed and fertilizer costs are included.',
+    'Review the harvest year using actual entries plus seed and fertilizer estimates where the corresponding actual cost is missing.',
   ],
   yields: [
     'My Yield Analytics',
@@ -88,6 +102,8 @@ export function Business({
   const budget = view === 'fertilizer-plan' || view === 'economics';
   const single =
     budget ||
+    view === 'costs' ||
+    view === 'budget-planner' ||
     view === 'farm-map' ||
     view === 'seed-plan' ||
     view === 'soil-tests';
@@ -112,7 +128,8 @@ export function Business({
   );
   const cropName = (slug: string) => crops.get(slug) ?? slug;
   const [name, details] = tools[view];
-  const noFields = !plan.fields.length && view !== 'reports';
+  const noFields =
+    !plan.fields.length && view !== 'reports' && view !== 'analytics';
   return (
     <section className="mt-5 min-w-0" aria-label={name}>
       <h2 className="font-serif text-2xl font-bold text-forest-950">{name}</h2>
@@ -185,7 +202,26 @@ export function Business({
               </label>
             )}
           </div>
-          {view === 'soil-tests' && active ? (
+          {view === 'analytics' ? (
+            <Analytics
+              plan={plan}
+              field={active?.id ?? ''}
+              year={chosen}
+              years={years}
+              cropName={cropName}
+              select={select}
+            />
+          ) : (view === 'costs' || view === 'budget-planner') && active ? (
+            <Finance
+              key={view + ':' + active.id + ':' + chosen}
+              plan={plan}
+              field={active}
+              year={chosen}
+              save={save}
+              planned={view === 'budget-planner'}
+              cropName={cropName}
+            />
+          ) : view === 'soil-tests' && active ? (
             <SoilTests key={active.id} field={active} plan={plan} save={save} />
           ) : view === 'seed-plan' && active ? (
             <SeedPlan
