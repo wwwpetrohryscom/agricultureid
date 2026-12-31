@@ -1,4 +1,5 @@
 import { ProfilePhoto } from './ProfilePhoto';
+import { feedsFor } from '@/lib/feeds';
 import Link from 'next/link';
 import { SaveButton } from '@/components/library/LibraryControls';
 import { fertilizerInfo, thumbnail, cropGroup } from '@/lib/content/card-facts';
@@ -211,6 +212,16 @@ export function FieldCard({ item }: { item: CropContent | FertilizerContent }) {
         >
           Compare
         </a>
+        {item.contentType === 'crop' && feedsFor(item).length > 0 && (
+          <Link
+            className={secondary}
+            prefetch={false}
+            aria-label={item.title + ' feed uses'}
+            href={'/crops/' + item.slug + '#feed-base'}
+          >
+            Feed uses ↗
+          </Link>
+        )}
         {calendar && (
           <Link
             className={secondary}

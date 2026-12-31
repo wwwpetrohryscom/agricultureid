@@ -1,3 +1,5 @@
+import { feedsFor } from '@/lib/feeds';
+import { FeedLinks } from '@/components/feeds/FeedLinks';
 import Link from 'next/link';
 import { calendarsForCrop, cropCalendarPath } from '@/lib/calendars/registry';
 import { ResearchLinks } from '@/components/navigation/ResearchLinks';
@@ -57,7 +59,13 @@ export function ContentArticle({ item }: { item: AnyContent }) {
   const path = contentUrlPath(item);
   const crumbs = contentBreadcrumbs(item.contentType, item.title, item.slug);
 
+  const rows = feedsFor(item);
+  const feedLabel =
+    item.contentType === 'crop' || item.contentType === 'cultivar'
+      ? 'Feed uses'
+      : 'Feed crops';
   const extra = [
+    ...(rows.length ? [{ id: 'feed-base', heading: feedLabel }] : []),
     { id: 'scope-and-limitations', heading: 'Scope & limitations' },
     { id: 'sources', heading: 'Sources' },
   ];
@@ -106,6 +114,14 @@ export function ContentArticle({ item }: { item: AnyContent }) {
               Planting &amp; harvest dates →
             </Link>
           )}
+        {rows.length > 0 && (
+          <a
+            href="#feed-base"
+            className="mt-4 inline-block rounded-lg bg-forest-50 px-4 py-3 text-sm font-semibold text-forest-900 hover:underline"
+          >
+            {feedLabel} ↓
+          </a>
+        )}
         <div className="lg:hidden">
           <SectionMenu items={[...item.sections, ...extra]} />
         </div>
@@ -146,6 +162,7 @@ export function ContentArticle({ item }: { item: AnyContent }) {
             </section>
           ))}
 
+          <FeedLinks item={item} rows={rows} />
           {/* Regulatory listings for pests and pathogens. Renders nothing
               when none is recorded — silence is not a claim of "unregulated". */}
           {(item.contentType === 'pest' ||

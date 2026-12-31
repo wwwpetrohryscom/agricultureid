@@ -12,6 +12,7 @@ export const quickPaths: Destination[] = [
 ];
 
 const extra: Destination[] = [
+  { href: '/feed-crops', label: 'Feed crops & livestock' },
   { href: '/countries', label: 'Countries & regions' },
   { href: '/datasets', label: 'Datasets' },
   { href: '/methodology', label: 'Methodology' },
@@ -47,6 +48,7 @@ export const topicGroups = [
   ]),
   topic('production', 'Livestock & farming', [
     'livestock',
+    'feed-crops',
     'breeds',
     'farm-systems',
     'machinery',

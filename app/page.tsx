@@ -113,6 +113,12 @@ export default function HomePage() {
               >
                 Ukraine
               </Link>
+              <Link
+                className="font-medium underline underline-offset-4"
+                href="/feed-crops"
+              >
+                Feed crops
+              </Link>
             </div>
           </div>
         </Container>

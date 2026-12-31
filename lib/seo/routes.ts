@@ -93,6 +93,7 @@ import { SOIL_SURVEYS_PATH } from '@/lib/soils/paths';
 import { TRADE_HUB_PATH } from '@/lib/trade/paths';
 import { ECONOMICS_PATH } from '@/lib/economics/paths';
 import { CLIMATE_RISK_PATH } from '@/lib/climate/paths';
+import { feedsFor, feedReviewed } from '@/lib/feeds';
 import { CROP_TAXA_PATH } from '@/lib/crops/paths';
 import { CROP_HUBS } from '@/data/crop-hubs';
 import { hubPath } from '@/lib/crops/hubs';
@@ -135,6 +136,7 @@ const STATIC_ROUTES: Omit<RouteEntry, 'lastModified'>[] = [
   { path: '/soils', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/plant-diseases', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/pests', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/feed-crops', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/livestock', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/cultivars', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/breeds', changeFrequency: 'weekly', priority: 0.9 },
@@ -335,10 +337,13 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
       calendars.set(row.cropRef, row.lastVerifiedAt);
   }
   const hubDates = new Map([
-    ['/breeds', PRODUCTIVITY_REVIEWED],
-    ['/cultivars', CULTIVAR_REVIEWED],
+    ['/feed-crops', feedReviewed],
+    ['/breeds', feedReviewed],
+    ['/livestock', feedReviewed],
+    ['/crops', feedReviewed],
+    ['/cultivars', feedReviewed],
     ['/datasets', SERIES_REVIEWED],
-    ['/', '2026-12-23'],
+    ['/', feedReviewed],
     ['/sources', HARVEST_REVIEWED],
     [CLIMATE_RISK_PATH, '2026-12-22'],
     ['/compare', SERVICE_REVIEWED],
@@ -391,13 +396,16 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
   const allContentRoutes = PUBLISHED_CONTENT.map((item) => ({
     path: contentUrlPath(item),
     lastModified:
-      (item.contentType === 'cultivar' ||
-        (item.contentType === 'crop' && item.slug === 'sorghum')) &&
-      item.updatedAt < CULTIVAR_REVIEWED
-        ? CULTIVAR_REVIEWED
-        : item.contentType === 'breed' && item.updatedAt < PRODUCTIVITY_REVIEWED
-          ? PRODUCTIVITY_REVIEWED
-          : item.updatedAt,
+      feedsFor(item).length && item.updatedAt < feedReviewed
+        ? feedReviewed
+        : (item.contentType === 'cultivar' ||
+              (item.contentType === 'crop' && item.slug === 'sorghum')) &&
+            item.updatedAt < CULTIVAR_REVIEWED
+          ? CULTIVAR_REVIEWED
+          : item.contentType === 'breed' &&
+              item.updatedAt < PRODUCTIVITY_REVIEWED
+            ? PRODUCTIVITY_REVIEWED
+            : item.updatedAt,
     changeFrequency: 'monthly' as const,
     priority: 0.8,
     isCommodity: COMMODITY_TYPES.has(item.contentType),

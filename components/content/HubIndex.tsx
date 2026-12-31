@@ -126,6 +126,14 @@ export function HubIndex({
         </PageIntro>
       )}
 
+      {['/breeds', '/livestock', '/cultivars'].includes(path) && (
+        <Link
+          href="/feed-crops"
+          className="mt-4 inline-block rounded-xl bg-forest-50 px-4 py-3 text-sm font-semibold text-forest-800 hover:underline"
+        >
+          Find feed crops by animal →
+        </Link>
+      )}
       {path === '/crops' && (
         <nav
           aria-label="Crop resources"
@@ -148,6 +156,12 @@ export function HubIndex({
             className="rounded-full bg-forest-50 px-2.5 py-2 sm:px-4"
           >
             Compare →
+          </Link>
+          <Link
+            href="/feed-crops"
+            className="rounded-full bg-forest-50 px-2.5 py-2 sm:px-4"
+          >
+            Feed crops →
           </Link>
         </nav>
       )}

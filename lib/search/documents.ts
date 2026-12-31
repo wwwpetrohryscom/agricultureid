@@ -830,6 +830,29 @@ export function buildSearchDocuments(): SearchDoc[] {
     });
   }
 
+  docs.push({
+    id: 'feed-crops',
+    type: 'tool',
+    route: '/feed-crops',
+    title: 'Feed crops & livestock',
+    names: [
+      'feed crops',
+      'animal feed',
+      'livestock feed',
+      'fodder',
+      'feed base',
+      'dry matter calculator',
+      'feed costs',
+      'forage crops',
+      'cattle feed',
+      'animal nutrition',
+    ],
+    summary:
+      'Find feeds by crop or animal, including grain, hay, silage and oilseed meal. Compare dry matter and cost per tonne.',
+    category: 'Animal feed',
+    facets: { entityType: ['tool'], category: ['Animal feed'] },
+  });
+
   // Crop calendars. One document per CROP, not per crop×jurisdiction: 172
   // near-identical documents would drown the index and the jurisdictions are
   // rows on the crop's page, not destinations.
