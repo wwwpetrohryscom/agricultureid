@@ -68,7 +68,9 @@ test('Saved mixes, scheduling, margins and dashboard survive a backup', async ({
   await tab('Overview');
   await page.reload();
   await expect(main).toContainText('56.00');
-  await expect(main).toContainText('Allocated demand covered');
+  await expect(
+    main.getByRole('heading', { name: 'Allocated demand covered' }),
+  ).toHaveCSS('color', 'rgb(255, 255, 255)');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     320,
   );

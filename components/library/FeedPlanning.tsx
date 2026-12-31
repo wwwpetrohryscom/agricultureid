@@ -823,7 +823,7 @@ function Overview({ data, commit }: Props) {
         <p className="text-sm font-semibold">
           Today to {outlook.end} · {data.days} days
         </p>
-        <h3 className="mt-2 font-serif text-2xl font-bold">
+        <h3 className="mt-2 font-serif text-2xl font-bold text-white">
           {gaps.length
             ? 'First gap · ' + gaps[0]!.day
             : daily
