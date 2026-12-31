@@ -45,6 +45,10 @@ function stats({ plan, saved }: Pick<BackupData, 'plan' | 'saved'>) {
     ),
     plan.trade?.quality?.length ?? 0,
     plan.trade?.contracts?.length ?? 0,
+    plan.feeding?.groups.length ?? 0,
+    plan.feeding?.lots.length ?? 0,
+    plan.feeding?.lots.reduce((a, l) => a + l.moves.length, 0) ?? 0,
+    plan.feeding?.lines.length ?? 0,
     saved.length,
   ];
 }
@@ -137,10 +141,10 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
           <p className={hint}>
             Includes fields, calendar tasks, crop history, rotation plans, seed
             and fertilizer plans, budgets, harvest lots, storage, grain tests,
-            contracts, sales, payments, cash flow and targets, soil tests,
-            inventory, boundaries (including coordinates), field operations,
-            machinery, service history, fuel, My Crops, My Fertilizers and other
-            saved pages.
+            livestock, feed lots, allocations, contracts, sales, payments, cash
+            flow and targets, soil tests, inventory, boundaries (including
+            coordinates), field operations, machinery, service history, fuel, My
+            Crops, My Fertilizers and other saved pages.
           </p>
           <button className={primary + ' mt-4'} onClick={download}>
             Download backup (.json)
@@ -221,6 +225,10 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
                     'Dated entries',
                     'Grain tests',
                     'Sales contracts',
+                    'Livestock groups',
+                    'Feed lots',
+                    'Feed movements',
+                    'Feed allocations',
                     'Saved pages',
                   ].map((name, i) => (
                     <tr className="border-t border-ink-100" key={name}>
@@ -246,7 +254,7 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
                 {(
                   [
                     [
-                      'Farm plan, history, rotation, budgets, harvests, storage, grain tests, contracts, sales, payments, cash flow and targets, soil tests and inventory, boundaries, operations, machinery and fuel',
+                      'Farm plan, livestock, feed, history, rotation, budgets, harvests, storage, grain tests, contracts, sales, payments, cash flow and targets, soil tests and inventory, boundaries, operations, machinery and fuel',
                       farm,
                       setFarm,
                     ],

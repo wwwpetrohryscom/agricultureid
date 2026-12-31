@@ -30,6 +30,9 @@ export function FarmNav({ view }: { view: string }) {
   }, [view, query]);
   const q = query.toLowerCase().trim();
   const synonyms: Record<string, string> = {
+    livestock: 'herd flock animal groups',
+    'feed-balance': 'ration demand supply days forage shortage',
+    'feed-inventory': 'forage hay silage feed stock',
     'grain-quality': 'moisture protein drying test weight impurities lab',
     'sales-contracts': 'agreement delivery deadline buyer',
     profitability: 'margin result return profit per tonne by lot',
@@ -72,7 +75,7 @@ export function FarmNav({ view }: { view: string }) {
             <button
               aria-pressed={i === group}
               className={
-                'min-h-11 rounded-lg px-1 text-sm font-semibold ' +
+                'min-h-11 rounded-lg px-1 text-sm font-semibold last:col-span-2 ' +
                 (i === group
                   ? 'bg-forest-800 text-white'
                   : 'bg-forest-50 text-forest-900')
@@ -94,8 +97,8 @@ export function FarmNav({ view }: { view: string }) {
         className={
           'relative mt-3 gap-3 ' +
           (q
-            ? 'grid sm:grid-cols-2 lg:grid-cols-4'
-            : 'flex snap-x snap-mandatory overflow-x-auto lg:grid lg:grid-cols-4')
+            ? 'grid sm:grid-cols-2 lg:grid-cols-5'
+            : 'flex snap-x snap-mandatory overflow-x-auto lg:grid lg:grid-cols-5')
         }
         ref={ref}
         onScroll={(e) => {

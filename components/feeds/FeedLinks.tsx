@@ -1,3 +1,4 @@
+import { Nutrition } from './Nutrition';
 import Link from 'next/link';
 import { getContent } from '@/lib/content/registry';
 import { feedContext, feedReviewed, groups, type Feed } from '@/lib/feeds';
@@ -48,6 +49,7 @@ export function FeedLinks({ item, rows }: { item: AnyContent; rows: Feed[] }) {
             >
               <h3 className="text-base font-bold text-forest-950">{f.form}</h3>
               <p>{f.role}</p>
+              <Nutrition feed={f} />
               <p className="mt-1 text-ink-700">
                 <b>Check</b> · {f.check}
               </p>

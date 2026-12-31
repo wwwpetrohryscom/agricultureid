@@ -14,6 +14,10 @@ import { Budget } from './Budget';
 import { YieldAnalytics } from './YieldAnalytics';
 import { FarmReports } from './FarmReports';
 import { hint } from './AccountForms';
+const FeedDesk = dynamic(() => import('./FeedDesk'), {
+  ssr: false,
+  loading: () => <p role="status">Opening feed records…</p>,
+});
 const TradeDesk = dynamic(
   () => import('./TradeDesk').then((m) => m.TradeDesk),
   { ssr: false, loading: () => <p role="status">Opening farm records…</p> },
@@ -23,6 +27,22 @@ const FarmMap = dynamic(() => import('./FarmMap'), {
   loading: () => <p role="status">Opening the map…</p>,
 });
 export const tools = {
+  livestock: [
+    'My Livestock',
+    'Group animals by species and production stage. Enter your own daily dry matter target per head.',
+  ],
+  'feed-inventory': [
+    'My Feed Inventory',
+    'Track as-fed kilograms by lot, record movements and check dry matter. This ledger is separate from grain storage and general inventory.',
+  ],
+  'feed-cost-calculator': [
+    'My Feed Cost Calculator',
+    'Compare delivered cost by dry matter and protein. See planned feeding costs by group and currency.',
+  ],
+  'feed-balance': [
+    'My Farm Feed Balance',
+    'Assign feed lots to groups, then check planned dry matter, days of cover and purchases needed.',
+  ],
   'grain-quality': [
     'My Grain Quality',
     'Compare moisture, protein, test weight and impurities by lot. Estimate water loss before drying.',
@@ -166,13 +186,24 @@ export function Business({
     <section className="mt-5 min-w-0" aria-label={name}>
       <h2 className="font-serif text-2xl font-bold text-forest-950">{name}</h2>
       <p className={hint + ' mt-2'}>{details}</p>
-      {view === 'grain-quality' ||
-      view === 'sales-contracts' ||
-      view === 'profitability' ||
-      view === 'harvest-tracker' ||
-      view === 'grain-storage' ||
-      view === 'crop-sales' ||
-      view === 'cash-flow' ? (
+      {view === 'feed-inventory' ||
+      view === 'feed-balance' ||
+      view === 'livestock' ||
+      view === 'feed-cost-calculator' ? (
+        <FeedDesk
+          key={view}
+          view={view}
+          plan={plan}
+          save={save}
+          cropName={cropName}
+        />
+      ) : view === 'grain-quality' ||
+        view === 'sales-contracts' ||
+        view === 'profitability' ||
+        view === 'harvest-tracker' ||
+        view === 'grain-storage' ||
+        view === 'crop-sales' ||
+        view === 'cash-flow' ? (
         <TradeDesk
           view={view}
           plan={plan}

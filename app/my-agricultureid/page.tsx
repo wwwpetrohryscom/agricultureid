@@ -61,8 +61,9 @@ export default function LibraryPage() {
       </h1>
       <p className="mt-3 max-w-2xl text-ink-700">
         Your fields, boundaries, calendar, machinery, fuel, inputs, soil tests,
-        harvests, quality tests, contracts, sales, profitability and cash flow
-        stay in this browser. No sign-in required.
+        harvests, quality tests, contracts, sales, profitability, cash flow,
+        livestock, feed stocks and feed plans stay in this browser. No sign-in
+        required.
       </p>
       <noscript>
         <p className="mt-5">

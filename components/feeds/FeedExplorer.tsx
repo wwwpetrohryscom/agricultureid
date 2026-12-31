@@ -1,5 +1,6 @@
 'use client';
 
+import { Nutrition } from './Nutrition';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { feeds, groups, type Feed } from '@/lib/feeds';
@@ -364,6 +365,7 @@ export function FeedExplorer({ crops, animals }: Props) {
                 </div>
               </div>
               <p className="mt-4 text-sm leading-6 text-ink-800">{f.role}</p>
+              <Nutrition feed={f} />
               <p className="mb-3 mt-2 text-sm leading-6 text-ink-700">
                 <b>Check</b> · {f.check}
               </p>

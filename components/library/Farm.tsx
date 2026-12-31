@@ -127,6 +127,12 @@ export function Farm({
           <a className={button} href="#inventory">
             Inventory →
           </a>
+          <a className={button} href="#livestock">
+            Livestock →
+          </a>
+          <a className={button} href="#feed-balance">
+            Feed balance →
+          </a>
           <a className={button} href="#crops">
             Manage crops →
           </a>

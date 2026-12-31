@@ -7,7 +7,7 @@ export const backupLimit = 12 * 1024 * 1024;
 type Records = { plan: Plan; saved: Entry[] };
 export type Backup = Records & {
   format: 'AgricultureID';
-  version: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
   created: string;
 };
 export type Snapshot = { farm: string | null; library: string | null };
@@ -39,6 +39,7 @@ export function localRecords(snapshot: Snapshot): Records {
   return { plan: readPlan(snapshot.farm), saved: savedPages(lib.saved) };
 }
 function fileVersion(plan: Plan) {
+  if (plan.feeding) return 8;
   if (plan.trade?.quality?.length || plan.trade?.contracts?.length) return 7;
   if (plan.trade || plan.books?.some((b) => b.entries.some((e) => e.paidOn)))
     return 6;
@@ -66,7 +67,7 @@ export function importBackup(text: string, profiles: Set<string>): Backup {
   const file = JSON.parse(text.replace(/^\uFEFF/, ''));
   if (
     file?.format !== 'AgricultureID' ||
-    ![1, 2, 3, 4, 5, 6, 7].includes(file.version) ||
+    ![1, 2, 3, 4, 5, 6, 7, 8].includes(file.version) ||
     typeof file.created !== 'string' ||
     new Date(file.created).toISOString() !== file.created ||
     !file.plan

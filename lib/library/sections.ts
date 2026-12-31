@@ -44,4 +44,13 @@ export const farmGroups = [
       ['reports', 'My Farm Reports'],
     ],
   },
+  {
+    title: 'Livestock & feed',
+    items: [
+      ['livestock', 'My Livestock'],
+      ['feed-inventory', 'My Feed Inventory'],
+      ['feed-cost-calculator', 'My Feed Cost Calculator'],
+      ['feed-balance', 'My Farm Feed Balance'],
+    ],
+  },
 ] as const;

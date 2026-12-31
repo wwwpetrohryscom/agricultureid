@@ -63,6 +63,48 @@ export default function FeedPage() {
           Start with a crop to see what it yields, or choose an animal to find
           feed sources. Compare two products using your own weights and prices.
         </p>
+        <nav
+          className="my-3 flex flex-wrap gap-2 text-sm font-semibold text-forest-900"
+          aria-label="Feed planning"
+        >
+          {[
+            'feed-inventory',
+            'livestock',
+            'feed-cost-calculator',
+            'feed-balance',
+          ].map((id, i) => (
+            <Link
+              className="rounded-lg bg-forest-50 px-3 py-2 hover:underline"
+              key={id}
+              prefetch={false}
+              href={'/my-agricultureid#' + id}
+            >
+              {
+                [
+                  'My Feed Inventory',
+                  'My Livestock',
+                  'My Feed Cost Calculator',
+                  'My Farm Feed Balance',
+                ][i]
+              }{' '}
+              →
+            </Link>
+          ))}
+        </nav>
+        <details className="max-w-3xl text-sm leading-6 text-ink-700">
+          <summary className="cursor-pointer py-1 font-semibold text-forest-800">
+            How to read nutrition cards
+          </summary>
+          <p>
+            Each card names one example from the linked Feedipedia table. These
+            values are averages or estimates. Moisture, processing and origin
+            change the result. Dry matter is the portion left after removing
+            water. Protein and crude fibre are percentages of that dry matter.
+            Gross energy is measured in megajoules per kilogram of dry matter.
+            It cannot predict digestible or usable energy. Missing values are
+            unknown. Use a lot analysis for planning.
+          </p>
+        </details>
         <details className="mt-3 max-w-3xl text-sm leading-6 text-ink-700">
           <summary className="cursor-pointer py-1 font-semibold text-forest-800">
             What are forage, silage and meal?

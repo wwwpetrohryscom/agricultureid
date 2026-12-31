@@ -156,6 +156,18 @@ export function Dashboard({
         </p>
       )}
       {totals}
+      {plan.feeding && (
+        <section className={panel + ' mt-4'}>
+          <h3 className={title}>Livestock &amp; feed</h3>
+          <p className="my-3">
+            {plan.feeding.groups.length} groups · {plan.feeding.lots.length}{' '}
+            feed lots · {plan.feeding.lines.length} allocations
+          </p>
+          <a className={primary} href="#feed-balance">
+            Review {plan.feeding.days}-day feed balance →
+          </a>
+        </section>
+      )}
       {!plan.fields.length && (
         <div className={panel + ' mt-4'}>
           <h3 className={title}>Set up your farm</h3>

@@ -54,7 +54,7 @@ export function SiteFooter() {
           <FooterColumn title="About" links={ABOUT_LINKS} />
         </div>
 
-        <div className="mt-8 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-2 lg:grid-cols-5">
           {farmGroups.map((g) => (
             <details key={g.title} className="group min-w-0">
               <summary className="cursor-pointer py-3 text-sm font-semibold text-parchment-100">

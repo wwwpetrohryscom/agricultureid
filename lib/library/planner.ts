@@ -1,3 +1,4 @@
+import { readFeeding, type Feeding } from './feeding';
 import { type Trade, attachTrade } from './trade';
 import { readBoundaries, type Boundary } from './boundaries';
 import { readWork, type Machine, type Run } from './fieldwork';
@@ -35,6 +36,7 @@ export type Job = {
   done: boolean;
 };
 export type Plan = {
+  feeding?: Feeding;
   trade?: Trade;
   fields: Field[];
   boundaries?: Boundary[];
@@ -146,7 +148,9 @@ export function readPlan(raw: string | null): Plan {
   const tests = readTests(p.tests, ids, realDate),
     stock = readStock(p.stock, realDate);
   const boundaries = readBoundaries(p.boundaries, ids);
+  const feeding = readFeeding(p.feeding, realDate);
   const base: Plan = {
+    ...(feeding ? { feeding } : {}),
     ...readWork(p, ids, realDate),
     ...(boundaries.length ? { boundaries } : {}),
     fields,
@@ -205,6 +209,7 @@ export function removeField(plan: Plan, id: string): Plan {
   if (plan.trade?.lots.some((l) => l.field === id))
     throw Error('Remove linked harvest lots first.');
   return {
+    ...(plan.feeding ? { feeding: plan.feeding } : {}),
     ...(plan.trade ? { trade: plan.trade } : {}),
     ...(plan.runs
       ? {
