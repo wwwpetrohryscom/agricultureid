@@ -49,6 +49,11 @@ export const farmGroups = [
     items: [
       ['feed-dashboard', 'My Farm Feed Dashboard'],
       ['feed-mix', 'My Feed Mix'],
+      ['feed-mix-comparison', 'My Feed Mix Comparison'],
+      ['feed-purchase-planner', 'My Feed Purchase Planner'],
+      ['livestock-production', 'My Livestock Production'],
+      ['feed-efficiency', 'My Feed Efficiency'],
+      ['farm-feed-reports', 'My Farm Feed Reports'],
       ['feed-planning-calendar', 'My Feed Planning Calendar'],
       ['livestock-economics', 'My Livestock Economics'],
       ['livestock', 'My Livestock'],

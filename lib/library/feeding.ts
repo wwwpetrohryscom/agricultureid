@@ -37,6 +37,24 @@ export type Herd = {
   heads: number;
   target: number | null;
 };
+export type Quote = { price: number; currency: string; lead: number };
+export const outputUnits = {
+  milk: 'Milk (L)',
+  eggs: 'Eggs (count)',
+  gain: 'Liveweight gain (kg)',
+  meat: 'Meat (kg)',
+  wool: 'Wool (kg)',
+} as const;
+export type Production = {
+  id: string;
+  group: string;
+  day: string;
+  kind: keyof typeof outputUnits;
+  quantity: number;
+  intake: number | null;
+  heads: number;
+  note: string;
+};
 export type FeedLot = {
   id: string;
   name: string;
@@ -47,7 +65,7 @@ export type FeedLot = {
   protein: number | null;
   price: number | null;
   currency: string;
-  moves: Movement[];
+  moves: (Movement & { quote?: Quote })[];
 };
 export type Allocation = { id: string; lot: string; group: string; kg: number };
 export type Recipe = {
@@ -57,6 +75,7 @@ export type Recipe = {
   items: { lot: string; kg: number }[];
 };
 export type Delivery = {
+  quote?: Quote;
   id: string;
   lot: string;
   day: string;
@@ -73,6 +92,7 @@ export type Enterprise = {
   currency: string;
 };
 export type Feeding = {
+  production?: Production[];
   recipes?: Recipe[];
   deliveries?: Delivery[];
   enterprises?: Enterprise[];
@@ -143,6 +163,20 @@ export function readFeeding(
     check(typeof s === 'string' && s.length <= 100);
     return s.trim();
   }
+  function terms(quote: Quote | undefined) {
+    if (quote === undefined) return {};
+    check(
+      quote &&
+        numberIn(quote.price, 1e9) &&
+        currencies.includes(quote.currency) &&
+        Number.isInteger(quote.lead) &&
+        numberIn(quote.lead, 3650),
+      'Check the quote, currency and lead time.',
+    );
+    return {
+      quote: { price: quote.price, currency: quote.currency, lead: quote.lead },
+    };
+  }
   const groups = raw.groups.map(
     ({ id, name, animal, breed, heads, target }) => {
       unique(id);
@@ -199,7 +233,7 @@ export function readFeeding(
         protein,
         price,
         currency,
-        moves: moves.map(({ id, day, kind, quantity, note }) => {
+        moves: moves.map(({ id, day, kind, quantity, note, quote }) => {
           unique(id);
           check(
             typeof day === 'string' &&
@@ -208,7 +242,8 @@ export function readFeeding(
               weight(quantity) &&
               quantity > 0,
           );
-          return { id, day, kind, quantity, note: text(note) };
+          check(quote === undefined || kind === 'in');
+          return { id, day, kind, quantity, note: text(note), ...terms(quote) };
         }),
       };
       onHand(lot);
@@ -287,15 +322,52 @@ export function readFeeding(
       }),
     };
   });
-  const schedule = deliveries.map(({ id, lot, day, kg, note }) => {
+  const schedule = deliveries.map(({ id, lot, day, kg, note, quote }) => {
     unique(id);
     check(byLot.has(lot), 'Remove planned deliveries for this lot first.');
     check(
       typeof day === 'string' && date(day) && weight(kg) && kg > 0,
       'Check delivery date and weight.',
     );
-    return { id, lot, day, kg, note: text(note) };
+    return { id, lot, day, kg, note: text(note), ...terms(quote) };
   });
+  const logged = new Set<string>();
+  const records = raw.production === undefined ? [] : raw.production;
+  check(Array.isArray(records) && records.length <= 20000);
+  const production = records.map(
+    ({ id, group, day, kind, quantity, intake, heads, note }) => {
+      unique(id);
+      check(byGroup.has(group), 'Remove linked production records first.');
+      check(
+        typeof day === 'string' &&
+          date(day) &&
+          typeof kind === 'string' &&
+          Object.hasOwn(outputUnits, kind) &&
+          Number.isInteger(heads) &&
+          numberIn(heads, 10000000, 1) &&
+          weight(quantity) &&
+          (kind !== 'eggs' || Number.isInteger(quantity)) &&
+          (intake === null || (weight(intake) && intake > 0)),
+        'Check the date, head count, output and consumed dry matter. Eggs must be whole numbers.',
+      );
+      const key = [group, day, kind].join(':');
+      check(
+        !logged.has(key),
+        'Edit the existing record for this group, day and output.',
+      );
+      logged.add(key);
+      return {
+        id,
+        group,
+        day,
+        kind,
+        quantity,
+        intake,
+        heads,
+        note: text(note),
+      };
+    },
+  );
   const budgets = enterprises.map(
     ({ id, group, unit, quantity, price, other, currency }) => {
       unique(id);
@@ -323,6 +395,7 @@ export function readFeeding(
     days: raw.days,
     ...(blends.length ? { recipes: blends } : {}),
     ...(schedule.length ? { deliveries: schedule } : {}),
+    ...(production.length ? { production } : {}),
     ...(budgets.length ? { enterprises: budgets } : {}),
   };
 }

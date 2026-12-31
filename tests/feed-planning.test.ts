@@ -160,8 +160,8 @@ describe('Connected feed plans', () => {
       importBackup(JSON.stringify({ ...file, version: 8 }), new Set()),
     ).toThrow();
   });
-  it('keeps all twenty comparisons and eight stories connected to comparable samples', () => {
-    expect(new Set(feedStudies.map((s) => s.slug)).size).toBe(20);
+  it('keeps all comparisons and stories connected to comparable samples', () => {
+    expect(new Set(feedStudies.map((s) => s.slug)).size).toBe(45);
     expect(new Set(feedStudies.map((s) => s.article))).toEqual(
       new Set(Object.keys(feedArticles)),
     );

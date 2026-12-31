@@ -49,6 +49,7 @@ export function receive(data: Feeding, d: Delivery, today: string, id: string) {
                 kind: 'in' as const,
                 quantity: d.kg,
                 note: d.note,
+                ...(d.quote ? { quote: d.quote } : {}),
               },
             ],
           },

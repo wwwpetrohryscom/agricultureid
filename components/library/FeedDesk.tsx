@@ -25,6 +25,7 @@ import {
 import { forage } from '@/lib/feeds';
 import { referenceValues } from '@/lib/feed-values';
 import { id, primary, btn, title, control } from './PlanForms';
+import { FeedTools } from './FeedTools';
 import { FeedPlanning } from './FeedPlanning';
 import { Nutrition } from '@/components/feeds/Nutrition';
 
@@ -167,6 +168,11 @@ export default function FeedDesk({ view, plan, save, cropName }: Props) {
           ['feed-mix', 'Mixes'],
           ['feed-planning-calendar', 'Calendar'],
           ['livestock-economics', 'Margins'],
+          ['feed-mix-comparison', 'Compare mixes'],
+          ['feed-purchase-planner', 'Purchases'],
+          ['livestock-production', 'Production'],
+          ['feed-efficiency', 'Efficiency'],
+          ['farm-feed-reports', 'Feed reports'],
         ].map(([k, s]) => (
           <a key={k} href={'#' + k} className={view === k ? primary : btn}>
             {s}
@@ -179,6 +185,12 @@ export default function FeedDesk({ view, plan, save, cropName }: Props) {
       <div id="feed-editor" className="scroll-mt-24">
         {notice}
       </div>
+      <FeedTools
+        key={view + revision}
+        view={view}
+        data={data}
+        commit={commit}
+      />
       <FeedPlanning
         view={view}
         data={data}

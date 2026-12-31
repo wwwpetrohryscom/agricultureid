@@ -10,7 +10,7 @@ import {
 
 describe('Feed crops', () => {
   it('links each sourced form to published profiles in both directions', () => {
-    expect(new Set(feeds.map((f) => f.crop)).size).toBe(150);
+    expect(new Set(feeds.map((f) => f.crop)).size).toBe(200);
     expect(new Set(feeds.map((f) => f.source)).size).toBe(feeds.length);
     expect(new Set(feeds.map((f) => f.crop + '/' + f.form)).size).toBe(
       feeds.length,

@@ -359,7 +359,7 @@ function Mixes({ data, commit }: Props) {
     </>
   );
 }
-function Period({ data, commit }: Props) {
+export function Period({ data, commit }: Props) {
   return (
     <form
       className={actions + ' mt-4 text-sm font-semibold'}
@@ -627,6 +627,7 @@ function Calendar({ data, commit }: Props) {
           e.preventDefault();
           const f = e.currentTarget;
           const d = {
+            ...(edit?.quote ? { quote: edit.quote } : {}),
             id: edit?.id ?? id(),
             lot: input(f, 'lot'),
             day: input(f, 'day'),
@@ -698,7 +699,17 @@ function Calendar({ data, commit }: Props) {
                 : d.day > outlook.end
                   ? 'Outside period'
                   : 'Expected'}{' '}
-              {d.note}
+              {d.note}{' '}
+              {d.quote && (
+                <>
+                  {' '}
+                  · Quoted{' '}
+                  {money((d.quote.price * d.kg) / 1000, d.quote.currency)}{' '}
+                  <a className={link} href="#feed-purchase-planner">
+                    Review quote
+                  </a>
+                </>
+              )}
             </p>
             <div className={actions}>
               {d.day <= today && (
@@ -909,6 +920,17 @@ function Overview({ data, commit }: Props) {
         ))}
         <a className={link} href="#feed-planning-calendar">
           Plan or receive a load →
+        </a>
+      </div>
+      <div className={actions}>
+        <a className={btn} href="#feed-purchase-planner">
+          Plan purchases →
+        </a>
+        <a className={btn} href="#livestock-production">
+          Record production →
+        </a>
+        <a className={btn} href="#farm-feed-reports">
+          Get feed reports →
         </a>
       </div>
       <Coverage outlook={outlook} />

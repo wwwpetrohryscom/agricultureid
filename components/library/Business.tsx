@@ -27,6 +27,26 @@ const FarmMap = dynamic(() => import('./FarmMap'), {
   loading: () => <p role="status">Opening the map…</p>,
 });
 export const tools = {
+  'feed-mix-comparison': [
+    'My Feed Mix Comparison',
+    'Compare two to four saved mixes for one group using dry matter, protein and daily cost.',
+  ],
+  'feed-purchase-planner': [
+    'My Feed Purchase Planner',
+    'Find the first shortage, check order deadlines and schedule a quoted load.',
+  ],
+  'livestock-production': [
+    'My Livestock Production',
+    'Record daily group output and measured feed intake. Track milk, eggs, weight gain, meat or wool.',
+  ],
+  'feed-efficiency': [
+    'My Feed Efficiency',
+    'Match output with consumed dry matter for the same group, product and dates.',
+  ],
+  'farm-feed-reports': [
+    'My Farm Feed Reports',
+    'Export feed stocks, planned purchases, mixes and production records as PDF or CSV.',
+  ],
   'feed-dashboard': [
     'My Farm Feed Dashboard',
     'See daily demand, projected shortages, pending deliveries and group margins together.',
@@ -202,7 +222,12 @@ export function Business({
     <section className="mt-5 min-w-0" aria-label={name}>
       <h2 className="font-serif text-2xl font-bold text-forest-950">{name}</h2>
       <p className={hint + ' mt-2'}>{details}</p>
-      {view === 'feed-dashboard' ||
+      {view === 'feed-mix-comparison' ||
+      view === 'feed-purchase-planner' ||
+      view === 'livestock-production' ||
+      view === 'feed-efficiency' ||
+      view === 'farm-feed-reports' ||
+      view === 'feed-dashboard' ||
       view === 'feed-mix' ||
       view === 'feed-planning-calendar' ||
       view === 'livestock-economics' ||

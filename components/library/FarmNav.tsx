@@ -30,6 +30,11 @@ export function FarmNav({ view }: { view: string }) {
   }, [view, query]);
   const q = query.toLowerCase().trim();
   const synonyms: Record<string, string> = {
+    'feed-mix-comparison': 'compare recipe ration blend',
+    'feed-purchase-planner': 'orders buy supplier lead time',
+    'livestock-production': 'milk eggs wool meat weight gain',
+    'feed-efficiency': 'conversion ratio intake performance',
+    'farm-feed-reports': 'pdf csv inventory export',
     'feed-dashboard': 'ration cover shortage overview',
     'feed-mix': 'recipe blend ration protein ingredients',
     'feed-planning-calendar': 'feed delivery arrivals schedule purchases',

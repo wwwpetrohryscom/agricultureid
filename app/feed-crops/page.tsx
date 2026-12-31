@@ -78,6 +78,11 @@ export default function FeedPage() {
             'livestock',
             'feed-cost-calculator',
             'feed-balance',
+            'feed-mix-comparison',
+            'feed-purchase-planner',
+            'livestock-production',
+            'feed-efficiency',
+            'farm-feed-reports',
           ].map((id, i) => (
             <Link
               className="rounded-lg bg-forest-50 px-3 py-2 hover:underline"
@@ -92,6 +97,11 @@ export default function FeedPage() {
                   'My Livestock',
                   'My Feed Cost Calculator',
                   'My Farm Feed Balance',
+                  'My Feed Mix Comparison',
+                  'My Feed Purchase Planner',
+                  'My Livestock Production',
+                  'My Feed Efficiency',
+                  'My Farm Feed Reports',
                 ][i]
               }{' '}
               →

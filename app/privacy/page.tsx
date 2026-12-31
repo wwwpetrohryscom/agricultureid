@@ -215,13 +215,14 @@ export default function PrivacyPage() {
           Flow store lot names, quantities, quality, locations, buyer labels,
           invoice values, receipts and cash movements in the same browser plan.
           Livestock group labels, head counts, feed analysis, stock movements,
-          prices, daily feed allocations, mix recipes, expected deliveries and
-          livestock budgets are stored in the same local plan and included in
-          downloaded backups. Grain tests, contract references, delivery
-          deadlines and profitability figures also stay in your browser plan or
-          local exports. Use a buyer alias when possible. Backups and reports
-          can include buyer labels and payment records. Anyone using the same
-          browser profile can see the plan.
+          prices, daily feed allocations, mix recipes, expected deliveries,
+          purchase quotes, production logs, measured feed intake and livestock
+          budgets are stored in the same local plan and included in downloaded
+          backups. Grain tests, contract references, delivery deadlines and
+          profitability figures also stay in your browser plan or local exports.
+          Use a buyer alias when possible. Backups and reports can include buyer
+          labels and payment records. Anyone using the same browser profile can
+          see the plan.
         </p>
         <p>
           My Farm Map stores field boundaries in this browser. You can draw on a

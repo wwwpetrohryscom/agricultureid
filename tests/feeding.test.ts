@@ -54,7 +54,7 @@ function parse(change: Partial<Feeding> = {}) {
 }
 describe('Feed planning', () => {
   it('retains the measured basis and distinguishes a missing sample from zero', () => {
-    expect(products.length).toBe(166);
+    expect(products.length).toBe(216);
     expect(new Set(animals)).toEqual(
       new Set(livestockSorted().map((a) => a.slug)),
     );
