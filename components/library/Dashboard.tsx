@@ -1,6 +1,15 @@
 'use client';
 import { activityTotals, serviceInfo, isWork } from '@/lib/library/fieldwork';
-import { stock, invoice, saleState } from '@/lib/library/trade';
+import { fulfillment } from '@/lib/library/marketing';
+import { fieldResult, rollup } from '@/lib/library/finance';
+import {
+  stock,
+  invoice,
+  saleState,
+  yearOf,
+  netTonnes,
+  weightSum,
+} from '@/lib/library/trade';
 import { SeasonOverview } from './SeasonOverview';
 import { useHarvestYear } from './HarvestYear';
 import { useState } from 'react';
@@ -94,6 +103,28 @@ export function Dashboard({
     ),
   ).sort((a, b) => b.tonnes - a.tonnes);
   const trade = plan.trade;
+  const results = books.map((b) => fieldResult(b, plan.seasons ?? []));
+  const lots = trade?.lots.filter((l) => yearOf(l.day) === year) ?? [];
+  const ids = new Set(lots.map((l) => l.id));
+  const net = weightSum(lots.map(netTonnes));
+  const sold = weightSum(
+    trade?.sales.filter((s) => ids.has(s.lot)).map((s) => s.quantity) ?? [],
+  );
+  const held = weightSum(
+    trade
+      ? stock(trade)
+          .positions.filter((p) => ids.has(p.lot.id))
+          .map((p) => p.tonnes)
+      : [],
+  );
+  const lost = weightSum([net, -sold, -held]);
+  const untested =
+    trade?.lots.filter((l) => !trade.quality?.some((q) => q.lot === l.id))
+      .length ?? 0;
+  const open = (trade?.contracts ?? [])
+    .map((c) => ({ c, ...fulfillment(c, trade?.sales ?? [], today) }))
+    .filter((r) => r.left)
+    .sort((a, b) => a.c.due.localeCompare(b.c.due));
   const due = (trade?.sales ?? []).filter((s) => invoice(s).due > 0);
   const late = due.filter((s) => saleState(s, today) === 'Overdue');
   const seed = seedCoverage(plan, year);
@@ -160,41 +191,128 @@ export function Dashboard({
           </select>
         </label>
       </div>
-      <SeasonOverview plan={plan} year={year} />
-      <section className={panel + ' mb-4'} aria-label="Harvest and payments">
+      <section
+        className={panel + ' mb-4 [overflow-wrap:anywhere]'}
+        aria-label="Harvest and payments"
+      >
         <div className={line}>
-          <h3 className={title}>Harvest &amp; sales</h3>
-          <span className={hint}>Current stock and balances · All years</span>
+          <h3 className={title}>Harvest to sale · {year}</h3>
+          <span className={hint}>By harvest year</span>
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div
+          className="my-4 flex h-3 overflow-hidden rounded-full bg-ink-100"
+          aria-hidden="true"
+        >
+          {net > 0 && (
+            <>
+              <span
+                className="bg-forest-700"
+                style={{ width: (100 * sold) / net + '%' }}
+              />
+              <span
+                className="bg-sky-600"
+                style={{ width: (100 * held) / net + '%' }}
+              />
+              <span
+                className="bg-amber-500"
+                style={{ width: (100 * lost) / net + '%' }}
+              />
+            </>
+          )}
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {(
+            [
+              ['harvest-tracker', 'Net harvest', net, 'bg-ink-400'],
+              ['crop-sales', 'Sold', sold, 'bg-forest-700'],
+              ['grain-storage', 'Still in stock', held, 'bg-sky-600'],
+              ['grain-storage', 'Storage loss', lost, 'bg-amber-500'],
+            ] as const
+          ).map(([key, label, value, tone]) => (
+            <a
+              key={label}
+              href={'#' + key}
+              className="min-w-0 rounded-xl bg-forest-50 p-3 text-sm text-forest-900 hover:bg-forest-100"
+            >
+              <span
+                className={'mr-1 inline-block h-2 w-2 rounded-full ' + tone}
+              />
+              {label}
+              <strong className="mt-1 block font-serif text-lg">
+                {num(value)} t
+              </strong>
+            </a>
+          ))}
+        </div>
+        {Array.from(new Set(books.map((b) => b.currency))).map((code) => {
+          const { actual, incomplete } = rollup(results, code);
+          return (
+            <a
+              key={code}
+              className="mt-3 block rounded-xl border border-forest-100 p-3 text-sm hover:bg-forest-50"
+              href="#profitability"
+            >
+              <div className={line}>
+                <strong>Field result · {money(actual.net, code)}</strong>
+                <span>Profitability →</span>
+              </div>
+              <p className={hint}>
+                Income {money(actual.revenue, code)} · Costs{' '}
+                {money(actual.cost, code)}
+                {incomplete ? ' · Incomplete field budgets ' + incomplete : ''}
+              </p>
+            </a>
+          );
+        })}
+        <div className={line + ' mt-5'}>
+          <h3 className={title}>Follow up</h3>
+          <span className={hint}>All years · {today}</span>
+        </div>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {[
             [
-              'harvest-tracker',
-              'Harvest tracker',
-              (trade?.lots.length ?? 0) + ' lots',
+              'grain-quality',
+              'Grain quality',
+              untested +
+                (untested === 1 ? ' lot without tests' : ' lots without tests'),
             ],
             [
-              'grain-storage',
-              'Grain storage',
-              num(trade ? stock(trade).total : 0) + ' t in stock',
+              'sales-contracts',
+              'Contracts',
+              num(weightSum(open.map((r) => r.left))) +
+                ' t to deliver' +
+                (open.length
+                  ? (open[0]!.c.due < today
+                      ? ' · Overdue since '
+                      : ' · Next deadline ') + open[0]!.c.due
+                  : ''),
             ],
-            ['crop-sales', 'Crop sales', due.length + ' unpaid'],
             [
-              'cash-flow',
-              'Cash flow',
-              late.length ? late.length + ' overdue' : 'Monthly balances',
+              'crop-sales',
+              'Crop sales',
+              due.length + ' unpaid · ' + late.length + ' overdue',
             ],
+            ['cash-flow', 'Cash flow', 'Monthly balances and forecast'],
           ].map(([key, label, amount]) => (
             <a
               key={key}
               href={'#' + key}
-              className="min-w-0 rounded-xl bg-forest-50 p-3 text-sm text-forest-900 hover:bg-forest-100"
+              className="rounded-xl bg-forest-50 p-3 text-sm text-forest-900 hover:bg-forest-100"
             >
               <strong className="block">{label} →</strong>
-              <span className="break-words">{amount}</span>
+              {amount}
             </a>
           ))}
         </div>
+        {open.some((r) => r.status === 'Overdue') && (
+          <a
+            href="#sales-contracts"
+            className="mt-2 block rounded-lg bg-amber-50 p-3 text-sm font-bold text-amber-950"
+          >
+            Overdue deliveries ·{' '}
+            {open.filter((r) => r.status === 'Overdue').length} →
+          </a>
+        )}
         {Array.from(new Set(due.map((s) => s.currency))).map((code) => (
           <p key={code} className={hint + ' mt-2'}>
             Receivable ·{' '}
@@ -214,6 +332,7 @@ export function Dashboard({
           </p>
         ))}
       </section>
+      <SeasonOverview plan={plan} year={year} />
       <div className="grid min-w-0 gap-4 md:grid-cols-2">
         <section aria-label="Year budget" className={panel}>
           <div className={line}>

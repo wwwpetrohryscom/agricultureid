@@ -1,3 +1,4 @@
+import { readMarketing, type Quality, type Contract } from './marketing';
 import type { Plan } from './planner';
 import type { SeasonRecord } from './rotation';
 import {
@@ -40,6 +41,7 @@ export type Move = {
 };
 export type Payment = { id: string; day: string; amount: number };
 export type Sale = {
+  contract?: string;
   id: string;
   lot: string;
   bin: string;
@@ -62,6 +64,8 @@ export type Cash = {
 };
 export type Opening = { currency: string; amount: number };
 export type Trade = {
+  quality?: Quality[];
+  contracts?: Contract[];
   lots: Lot[];
   bins: Bin[];
   moves: Move[];
@@ -273,6 +277,7 @@ function readTrade(input: Trade, plan: Plan, date: IsDate): Trade {
       currency,
       lot,
       payments,
+      contract,
     }) => {
       unique(id);
       check(
@@ -293,6 +298,7 @@ function readTrade(input: Trade, plan: Plan, date: IsDate): Trade {
         'Check tonnes (up to three decimals), price and currency. Invoice total must be positive.',
       );
       const sale = {
+        ...(contract !== undefined ? { contract } : {}),
         id,
         lot,
         bin,
@@ -344,6 +350,7 @@ function readTrade(input: Trade, plan: Plan, date: IsDate): Trade {
     return { currency, amount };
   });
   const trade = { bins, lots, moves, sales, cash, openings };
+  readMarketing(input, trade, date, unique);
   stock(trade);
   return trade;
 }
@@ -449,7 +456,8 @@ export function withTrade(plan: Plan, input: Trade, date: IsDate): Plan {
   else delete next.books;
   if (history.length) next.seasons = history;
   else delete next.seasons;
-  if (tradeKeys.some((k) => trade[k].length)) next.trade = trade;
+  if (tradeKeys.some((k) => trade[k].length) || trade.contracts?.length)
+    next.trade = trade;
   else delete next.trade;
   return next;
 }

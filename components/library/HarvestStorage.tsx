@@ -337,8 +337,11 @@ export function Harvest({ d }: { d: Desk }) {
                       'Harvest deleted.',
                     );
                   }}
-                  warning="Linked sales and movements must be removed first."
+                  warning="Remove linked grain tests, sales and movements first."
                 />
+                <a href="#grain-quality" className={btn}>
+                  Grain quality →
+                </a>
                 <a href="#grain-storage" className={btn}>
                   View storage →
                 </a>

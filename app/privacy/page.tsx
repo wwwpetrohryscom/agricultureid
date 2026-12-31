@@ -214,9 +214,11 @@ export default function PrivacyPage() {
           My Harvest Tracker, My Grain Storage, My Crop Sales and My Farm Cash
           Flow store lot names, quantities, quality, locations, buyer labels,
           invoice values, receipts and cash movements in the same browser plan.
-          Use a buyer alias when possible. Backups and reports can include buyer
-          labels and payment records. Anyone using the same browser profile can
-          see the plan.
+          Grain tests, contract references, delivery deadlines and profitability
+          figures also stay in your browser plan or local exports. Use a buyer
+          alias when possible. Backups and reports can include buyer labels and
+          payment records. Anyone using the same browser profile can see the
+          plan.
         </p>
         <p>
           My Farm Map stores field boundaries in this browser. You can draw on a

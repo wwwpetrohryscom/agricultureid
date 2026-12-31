@@ -1,4 +1,5 @@
 'use client';
+import { fulfillment } from '@/lib/library/marketing';
 import { useRef, useState } from 'react';
 import {
   type Sale,
@@ -47,12 +48,30 @@ function SaleForm({
 }) {
   const { t, inventory, today, plan } = d;
   const positions = inventory.positions.map((p) => p.lot.id + '/' + p.bin);
+  const pre = t.contracts?.find((c) => c.id === d.contract);
+  const match =
+    pre &&
+    inventory.positions.find(
+      (p) =>
+        p.lot.crop === pre.crop &&
+        !(plan.books ?? []).some(
+          (b) =>
+            b.field === p.lot.field &&
+            b.year === yearOf(p.lot.day) &&
+            b.currency !== pre.currency,
+        ),
+    );
+  const [linked, link] = useState(
+    row?.contract ?? (!row && match ? d.contract : ''),
+  );
   const [source, setSource] = useState(
     row
       ? row.lot + '/' + row.bin
-      : positions.includes(selection)
-        ? selection
-        : positions[0]!,
+      : match
+        ? match.lot.id + '/' + match.bin
+        : positions.includes(selection)
+          ? selection
+          : positions[0]!,
   );
   const [day, setDay] = useState(row?.day ?? today),
     [due, setDue] = useState(row?.due ?? today);
@@ -70,8 +89,23 @@ function SaleForm({
   const available = inventory.at(l.id, bin) + (row?.quantity ?? 0);
   const year = yearOf(l.day);
   const book = plan.books?.find((b) => b.field === l.field && b.year === year);
-  const code = book?.currency ?? currency;
-  const total = rounded(amount(price) * amount(quantity), code);
+  const choices = (t.contracts ?? []).filter(
+    (c) =>
+      c.crop === l.crop &&
+      (!book || book.currency === c.currency) &&
+      (row?.contract === c.id || fulfillment(c, t.sales, today).left > 0),
+  );
+  const contract = choices.find((c) => c.id === linked);
+  const code = book?.currency ?? contract?.currency ?? currency;
+  const remaining = contract
+    ? fulfillment(
+        contract,
+        t.sales.filter((s) => s.id !== row?.id),
+        today,
+      ).left
+    : 0;
+  const rate = contract?.price ?? amount(price);
+  const total = rounded(rate * amount(quantity), code);
   const prior =
     book?.entries.filter((e) => !e.sale && e.category === 'Crop sale') ?? [];
   const [confirmed, confirm] = useState(false);
@@ -89,9 +123,10 @@ function SaleForm({
           id: row?.id ?? id(),
           lot: l.id,
           bin,
-          buyer: buyer.trim(),
+          buyer: contract?.buyer ?? buyer.trim(),
+          ...(contract ? { contract: contract.id } : {}),
           quantity: amount(quantity),
-          price: amount(price),
+          price: rate,
           day,
           due,
           currency: code,
@@ -115,6 +150,18 @@ function SaleForm({
         disabled={!!row}
         change={(s) => {
           setSource(s);
+          const next = sourceLot(s);
+          if (
+            contract &&
+            (next.crop !== contract.crop ||
+              plan.books?.some(
+                (b) =>
+                  b.field === next.field &&
+                  b.year === yearOf(next.day) &&
+                  b.currency !== contract.currency,
+              ))
+          )
+            link('');
           confirm(false);
         }}
         options={(row ? [source] : positions).map((p) => {
@@ -134,7 +181,41 @@ function SaleForm({
           ];
         })}
       />
-      <Input label="Buyer" value={buyer} change={setBuyer} />
+      {!!t.contracts?.length && (
+        <Select
+          label="Sales contract"
+          value={contract?.id ?? ''}
+          change={link}
+          options={[
+            ['', 'No contract'],
+            ...choices.map((c): [string, string] => [
+              c.id,
+              c.reference + ' · ' + c.buyer,
+            ]),
+          ]}
+        />
+      )}
+      {contract ? (
+        <div className={note}>
+          <strong>
+            {contract.buyer} · {money(contract.price, code)}/t
+          </strong>
+          <p>
+            {weight(remaining)} to deliver · Due {contract.due}
+          </p>
+          {day > contract.due && <p>Delivery is after the deadline.</p>}
+        </div>
+      ) : (
+        <>
+          <Input label="Buyer" value={buyer} change={setBuyer} />
+          {!!t.contracts?.length && (
+            <p className={note}>
+              Only open contracts for this crop and budget currency are
+              available. Choose a contract to apply its buyer and price.
+            </p>
+          )}
+        </>
+      )}
       <Input
         label="Sale date"
         date
@@ -147,8 +228,14 @@ function SaleForm({
       />
       <Input label="Payment due" date value={due} change={setDue} />
       <Quantity label="Tonnes sold" value={quantity} change={setQuantity} />
-      <Quantity label="Price per tonne" value={price} change={setPrice} />
-      <Currency value={code} disabled={!!book} change={setCurrency} />
+      {!contract && (
+        <Quantity label="Price per tonne" value={price} change={setPrice} />
+      )}
+      <Currency
+        value={code}
+        disabled={!!book || !!contract}
+        change={setCurrency}
+      />
       {!row && (
         <Quantity
           label="Paid on sale date · optional"
@@ -257,12 +344,26 @@ export function Sales({
   clear: () => void;
 }) {
   const { t, today, inventory } = d;
+  const requested = t.contracts?.find((c) => c.id === d.contract);
+  const pending = requested && fulfillment(requested, t.sales, today).left > 0;
+  const canFill =
+    pending &&
+    inventory.positions.some(
+      (p) =>
+        p.lot.crop === requested.crop &&
+        !d.plan.books?.some(
+          (b) =>
+            b.field === p.lot.field &&
+            b.year === yearOf(p.lot.day) &&
+            b.currency !== requested.currency,
+        ),
+    );
   const [row, setRow] = useState<Sale | null | undefined>(() =>
-    selection && inventory.positions.length ? null : undefined,
+    canFill || (selection && inventory.positions.length) ? null : undefined,
   );
   const [receipt, setReceipt] = useState<Receipt>(),
     [filter, setFilter] = useState(''),
-    [query, setQuery] = useState('');
+    [query, setQuery] = useState(requested?.reference ?? '');
   const busy = row !== undefined || !!receipt;
   function cancel() {
     setReceipt(undefined);
@@ -276,7 +377,13 @@ export function Sales({
     .filter(
       (s) =>
         (!filter || saleState(s, today) === filter) &&
-        [s.buyer, lot(s).name, d.crop(lot(s).crop), d.name(lot(s).field)]
+        [
+          t.contracts?.find((c) => c.id === s.contract)?.reference ?? '',
+          s.buyer,
+          lot(s).name,
+          d.crop(lot(s).crop),
+          d.name(lot(s).field),
+        ]
           .join(' ')
           .toLowerCase()
           .includes(query.trim().toLowerCase()),
@@ -299,6 +406,12 @@ export function Sales({
             </button>
           )}
         </div>
+        {pending && !canFill && (
+          <p className={hint + ' mt-3'}>
+            No matching {d.crop(requested.crop)} stock for {requested.reference}{' '}
+            in {requested.currency}. Check lots and field currency.
+          </p>
+        )}
         {!inventory.positions.length && (
           <div className="mt-3">
             <p className={hint}>No stock available to sell.</p>
@@ -390,6 +503,10 @@ export function Sales({
               </span>
             </div>
             <p className={hint}>
+              {s.contract &&
+                'Contract ' +
+                  t.contracts?.find((c) => c.id === s.contract)?.reference +
+                  ' · '}
               {s.day} · {l.name} · {d.crop(l.crop)} · {d.name(l.field)} ·{' '}
               {d.place(s.bin)}
             </p>

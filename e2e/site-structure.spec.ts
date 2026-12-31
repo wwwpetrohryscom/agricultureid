@@ -20,7 +20,9 @@ test('Mobile menu supports keyboard dismissal and main task shortcuts', async ({
   await harvest.locator('summary').click();
   for (const id of [
     'harvest-tracker',
+    'grain-quality',
     'grain-storage',
+    'sales-contracts',
     'crop-sales',
     'cash-flow',
   ]) {

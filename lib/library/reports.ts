@@ -7,6 +7,8 @@ import {
   stock as grainStock,
   saleState,
 } from './trade';
+import { drying, fulfillment } from './marketing';
+import { profitability } from './profitability';
 import { fieldResult } from './finance';
 import { geometry } from './boundaries';
 import { serviceInfo, costOf, byDay, isWork } from './fieldwork';
@@ -564,6 +566,147 @@ export function buildReport(
     const bins = new Map(t.bins.map((b) => [b.id, b.name]));
     const location = (id: string) => bins.get(id) ?? 'Unassigned';
     const lots = t.lots.filter((l) => showField(l.field) && showDate(l.day));
+    const samples = (t.quality ?? []).filter(
+      (q) => showField(lookup.get(q.lot)!.field) && showDate(q.day),
+    );
+    if (samples.length)
+      table(
+        'Grain quality',
+        [
+          'Field',
+          'Lot',
+          'Date',
+          'Sample',
+          'Moisture %',
+          'Protein %',
+          'kg/hL',
+          'Impurities %',
+          'Target %',
+          'Est. dry t',
+          'Water t',
+        ],
+        samples.map((q) => {
+          const l = lookup.get(q.lot)!;
+          const estimate = drying(netTonnes(l), q.moisture, q.target);
+          return [
+            fieldName(l.field),
+            l.name,
+            q.day,
+            q.lab,
+            q.moisture,
+            q.protein,
+            q.density,
+            q.impurities,
+            q.target,
+            estimate?.after ?? null,
+            estimate?.water ?? null,
+          ];
+        }),
+      );
+    const commitments = (t.contracts ?? []).filter(
+      (c) => !field && showDate(c.due),
+    );
+    if (commitments.length)
+      table(
+        'Sales contracts',
+        [
+          'Reference',
+          'Buyer',
+          'Crop',
+          'Signed',
+          'Deliver by',
+          'Currency',
+          'Price / t',
+          'Target t',
+          'Delivered t',
+          'Left t',
+          'Status',
+        ],
+        commitments.map((c) => {
+          const r = fulfillment(c, t.sales, date);
+          return [
+            c.reference,
+            c.buyer,
+            cropName(c.crop),
+            c.day,
+            c.due,
+            c.currency,
+            c.price,
+            c.quantity,
+            r.delivered,
+            r.left,
+            r.status,
+          ];
+        }),
+      );
+    if (lots.length) {
+      const groups = [
+        ...new Set(books.map((b) => b.year + '/' + b.currency)),
+      ].map((k) => {
+        const [yr, code] = k.split('/');
+        return {
+          yr: Number(yr),
+          code: code!,
+          result: profitability(plan, Number(yr), code!, field),
+        };
+      });
+      const lotResults = groups.flatMap(({ yr, code, result }) =>
+        result.lots.map((r) => [
+          fieldName(r.lot.field),
+          r.lot.name,
+          yr,
+          code,
+          r.sold,
+          r.income,
+          r.cost,
+          r.net,
+          r.margin === null ? null : Number(r.margin.toFixed(2)),
+        ]),
+      );
+      if (lotResults.length)
+        table(
+          'Lot profitability',
+          [
+            'Field',
+            'Lot',
+            'Harvest',
+            'Currency',
+            'Sold t',
+            'Sold income',
+            'Est. sold cost',
+            'Est. result',
+            'Margin %',
+          ],
+          lotResults,
+        );
+      const cropResults = groups.flatMap(({ yr, code, result }) =>
+        result.crops.map((r) => [
+          cropName(r.crop),
+          yr,
+          code,
+          r.sold,
+          r.income,
+          r.cost,
+          r.net,
+          r.margin === null ? null : Number(r.margin.toFixed(2)),
+        ]),
+      );
+      if (cropResults.length)
+        table(
+          'Crop profitability',
+          [
+            'Crop',
+            'Harvest',
+            'Currency',
+            'Sold t',
+            'Sold income',
+            'Est. sold cost',
+            'Est. result',
+            'Margin %',
+          ],
+          cropResults,
+        );
+    }
     if (lots.length)
       table(
         'Harvest lots',
@@ -661,6 +804,7 @@ export function buildReport(
           'Paid',
           'Balance',
           'Status',
+          'Contract',
         ],
         sales.map((s) => {
           const l = lookup.get(s.lot)!,
@@ -678,6 +822,7 @@ export function buildReport(
             r.paid,
             r.due,
             saleState(s, date),
+            t.contracts?.find((c) => c.id === s.contract)?.reference ?? '',
           ];
         }),
       );

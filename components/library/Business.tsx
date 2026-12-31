@@ -23,6 +23,18 @@ const FarmMap = dynamic(() => import('./FarmMap'), {
   loading: () => <p role="status">Opening the map…</p>,
 });
 export const tools = {
+  'grain-quality': [
+    'My Grain Quality',
+    'Compare moisture, protein, test weight and impurities by lot. Estimate water loss before drying.',
+  ],
+  'sales-contracts': [
+    'My Sales Contracts',
+    'Track fixed-price commitments, delivery deadlines and outstanding tonnes. Link actual deliveries in Crop Sales.',
+  ],
+  profitability: [
+    'My Farm Profitability',
+    'Review results by harvest year, field, crop and lot. Only recorded costs and income count.',
+  ],
   'harvest-tracker': [
     'My Harvest Tracker',
     'Record each load by field and crop. Net tonnes go into stock and update yields where no manual history exists.',
@@ -154,7 +166,10 @@ export function Business({
     <section className="mt-5 min-w-0" aria-label={name}>
       <h2 className="font-serif text-2xl font-bold text-forest-950">{name}</h2>
       <p className={hint + ' mt-2'}>{details}</p>
-      {view === 'harvest-tracker' ||
+      {view === 'grain-quality' ||
+      view === 'sales-contracts' ||
+      view === 'profitability' ||
+      view === 'harvest-tracker' ||
       view === 'grain-storage' ||
       view === 'crop-sales' ||
       view === 'cash-flow' ? (

@@ -25,7 +25,9 @@ export const farmGroups = [
     title: 'Harvest & sales',
     items: [
       ['harvest-tracker', 'My Harvest Tracker'],
+      ['grain-quality', 'My Grain Quality'],
       ['grain-storage', 'My Grain Storage'],
+      ['sales-contracts', 'My Sales Contracts'],
       ['crop-sales', 'My Crop Sales'],
       ['cash-flow', 'My Farm Cash Flow'],
     ],
@@ -36,6 +38,7 @@ export const farmGroups = [
       ['costs', 'My Farm Costs'],
       ['budget-planner', 'My Farm Budget Planner'],
       ['economics', 'My Farm Economics'],
+      ['profitability', 'My Farm Profitability'],
       ['analytics', 'My Farm Analytics'],
       ['yields', 'My Yield Analytics'],
       ['reports', 'My Farm Reports'],

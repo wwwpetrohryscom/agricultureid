@@ -1,4 +1,6 @@
 'use client';
+import { QualityLog, Contracts } from './Marketing';
+import { Profitability } from './Profitability';
 import { useState, useEffect } from 'react';
 import { type Plan, realDate, todayKey } from '@/lib/library/planner';
 import { emptyTrade, withTrade, stock } from '@/lib/library/trade';
@@ -11,9 +13,12 @@ import type { Desk } from './TradeControls';
 
 export const steps = [
   ['harvest-tracker', 'Harvest'],
+  ['grain-quality', 'Quality'],
   ['grain-storage', 'Storage'],
+  ['sales-contracts', 'Contracts'],
   ['crop-sales', 'Sales'],
   ['cash-flow', 'Cash flow'],
+  ['profitability', 'Profit'],
 ] as const;
 export type Step = (typeof steps)[number][0];
 export function TradeDesk({
@@ -21,11 +26,15 @@ export function TradeDesk({
   ...props
 }: RecordsProps & { view: Step; field: string; select: (id: string) => void }) {
   const { plan, save, profiles } = props;
+  const [contract, deliver] = useState('');
   const [selection, sell] = useState<string>('');
   const [message, notice] = useState('');
   useEffect(() => {
     notice('');
-    if (view !== 'crop-sales') sell('');
+    if (view !== 'crop-sales') {
+      sell('');
+      deliver('');
+    }
   }, [view]);
   const t = plan.trade ?? emptyTrade();
   const crops = new Map(profiles.map((p) => [p.path, p.title]));
@@ -34,6 +43,8 @@ export function TradeDesk({
     t,
     sell: (lot, bin) => sell(lot + '/' + bin),
     inventory: stock(t),
+    contract,
+    deliver,
     today: todayKey(),
     notice,
     crop: (s) => crops.get('/crops/' + s) ?? s,
@@ -58,7 +69,7 @@ export function TradeDesk({
   };
   return (
     <div className="mt-4 min-w-0 space-y-4 [overflow-wrap:anywhere]">
-      <div className="grid grid-cols-2 gap-1 rounded-xl bg-forest-50 p-1 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-1 rounded-xl bg-forest-50 p-1 sm:grid-cols-4 xl:grid-cols-8">
         {steps.map(([id, label], i) => (
           <a
             key={id}
@@ -75,6 +86,12 @@ export function TradeDesk({
             {label}
           </a>
         ))}
+        <a
+          className="flex min-h-11 items-center justify-center gap-2 rounded-lg text-sm font-semibold text-forest-900 hover:bg-forest-100"
+          href="#reports"
+        >
+          <span className="text-xs opacity-80">08</span>Reports
+        </a>
       </div>
       {message && (
         <p
@@ -84,12 +101,25 @@ export function TradeDesk({
           {message}
         </p>
       )}
-      {view === 'harvest-tracker' ? (
+      {view === 'grain-quality' ? (
+        <QualityLog d={d} />
+      ) : view === 'sales-contracts' ? (
+        <Contracts d={d} />
+      ) : view === 'profitability' ? (
+        <Profitability d={d} />
+      ) : view === 'harvest-tracker' ? (
         <Harvest d={d} />
       ) : view === 'grain-storage' ? (
         <Storage d={d} />
       ) : view === 'crop-sales' ? (
-        <Sales d={d} selection={selection} clear={() => sell('')} />
+        <Sales
+          d={d}
+          selection={selection}
+          clear={() => {
+            sell('');
+            deliver('');
+          }}
+        />
       ) : (
         <CashFlow d={d} />
       )}

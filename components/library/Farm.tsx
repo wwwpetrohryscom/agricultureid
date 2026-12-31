@@ -114,11 +114,11 @@ export function Farm({
     <section aria-label="My Farm Dashboard" className="mt-5">
       <div className="mb-4 rounded-2xl bg-forest-900 p-5 text-white sm:p-7">
         <h2 className="font-serif text-2xl font-bold text-white sm:text-3xl">
-          My Farm Dashboard 3.0
+          My Farm Dashboard 4.0
         </h2>
         <p className="mt-2 text-sm leading-6 text-forest-50">
-          Review one harvest year, then check today’s tasks and stock across
-          your farm.
+          Follow the harvest from field to sale. Check profitability, upcoming
+          deliveries and unpaid invoices.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <a className={button} href="#fields">

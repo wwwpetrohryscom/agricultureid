@@ -188,7 +188,7 @@ export function FarmReports({
           omitted.{' '}
           {(plan.trade ||
             plan.books?.some((b) => b.entries.some((e) => e.paidOn))) &&
-            'Sales and payments use transaction dates. Files may contain buyer names. Select All fields for monthly cash flow and All years for current stock.'}
+            'Sales and payments use transaction dates. Reports may include buyers, sample labels and references. Grain tests use sample dates. Contracts use delivery deadlines across all fields. Lot and crop results estimate the cost of sold tonnes by harvest year. Select All fields for monthly cash flow and All years for current stock.'}
         </p>
         <ul className="mt-2 divide-y divide-ink-100">
           {report.sheets.map((s) => (

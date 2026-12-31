@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   ...buildMetadata({
     title: 'My AgricultureID',
     description:
-      'Manage fields, track harvest lots and storage, record crop sales and payments, and compare monthly cash flow. Save farm records in your browser without an account.',
+      'Track harvests, grain quality, sales contracts, cash flow and profitability by field, crop and lot. Save farm records in your browser without an account.',
     path: LIBRARY,
   }),
   robots: { index: false, follow: true },
@@ -61,8 +61,8 @@ export default function LibraryPage() {
       </h1>
       <p className="mt-3 max-w-2xl text-ink-700">
         Your fields, boundaries, calendar, machinery, fuel, inputs, soil tests,
-        harvests, stock, sales, cash flow and budgets stay in this browser. No
-        sign-in required.
+        harvests, quality tests, contracts, sales, profitability and cash flow
+        stay in this browser. No sign-in required.
       </p>
       <noscript>
         <p className="mt-5">

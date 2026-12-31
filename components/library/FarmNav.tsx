@@ -29,11 +29,19 @@ export function FarmNav({ view }: { view: string }) {
     return () => window.removeEventListener('resize', align);
   }, [view, query]);
   const q = query.toLowerCase().trim();
+  const synonyms: Record<string, string> = {
+    'grain-quality': 'moisture protein drying test weight impurities lab',
+    'sales-contracts': 'agreement delivery deadline buyer',
+    profitability: 'margin result return profit per tonne by lot',
+    'crop-sales': 'invoice payment buyer',
+  };
   const groups = farmGroups
     .map((g) => ({
       ...g,
-      items: g.items.filter(([, label]) =>
-        (g.title + ' ' + label).toLowerCase().includes(q),
+      items: g.items.filter(([id, label]) =>
+        (g.title + ' ' + label + ' ' + (synonyms[id] ?? ''))
+          .toLowerCase()
+          .includes(q),
       ),
     }))
     .filter((g) => g.items.length);

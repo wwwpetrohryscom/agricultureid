@@ -112,7 +112,7 @@ test('field map opens the selected budget, compares entered amounts and restores
 }) => {
   const verify = await open(p, 'farm');
   const main = p.locator('main');
-  await expect(main).toContainText('My Farm Dashboard 3.0');
+  await expect(main).toContainText('My Farm Dashboard 4.0');
   await click(p, 'Select Plot-95028-two');
   await p.getByRole('link', { name: 'Budget planner →', exact: true }).click();
   await expect(

@@ -14,6 +14,8 @@ export type Desk = RecordsProps & {
   place: (key: string) => string;
   name: (key: string) => string;
   commit: (t: Trade, message: string) => string | undefined;
+  contract: string;
+  deliver: (id: string) => void;
   sell: (lot: string, bin: string) => void;
   notice: (message: string) => void;
 };
