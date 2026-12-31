@@ -50,7 +50,32 @@ export type FeedLot = {
   moves: Movement[];
 };
 export type Allocation = { id: string; lot: string; group: string; kg: number };
+export type Recipe = {
+  id: string;
+  name: string;
+  group: string;
+  items: { lot: string; kg: number }[];
+};
+export type Delivery = {
+  id: string;
+  lot: string;
+  day: string;
+  kg: number;
+  note: string;
+};
+export type Enterprise = {
+  id: string;
+  group: string;
+  unit: string;
+  quantity: number;
+  price: number;
+  other: number;
+  currency: string;
+};
 export type Feeding = {
+  recipes?: Recipe[];
+  deliveries?: Delivery[];
+  enterprises?: Enterprise[];
   groups: Herd[];
   lots: FeedLot[];
   lines: Allocation[];
@@ -217,8 +242,89 @@ export function readFeeding(
     pairs.add(pair);
     return { id, lot, group, kg };
   });
+  const { recipes = [], deliveries = [], enterprises = [] } = raw;
+  check(
+    Array.isArray(recipes) &&
+      recipes.length <= 500 &&
+      Array.isArray(deliveries) &&
+      deliveries.length <= 3000 &&
+      Array.isArray(enterprises) &&
+      enterprises.length <= 500,
+  );
+  const names = new Set<string>(),
+    planned = new Set<string>();
+  const blends = recipes.map(({ id, name, group, items }) => {
+    unique(id);
+    const herd = byGroup.get(group);
+    check(herd, 'Remove linked feed mixes before deleting a group.');
+    check(
+      text(name) && !names.has(text(name).toLowerCase()),
+      'Give each mix its own name.',
+    );
+    names.add(text(name).toLowerCase());
+    check(
+      Array.isArray(items) && items.length >= 2 && items.length <= 40,
+      'Use 2 to 40 distinct feed lots.',
+    );
+    const seen = new Set<string>();
+    return {
+      id,
+      name: text(name),
+      group,
+      items: items.map(({ lot, kg }) => {
+        const row = byLot.get(lot);
+        check(
+          row && suitable(row, herd),
+          'Review linked mixes and the group species before changing this record.',
+        );
+        check(!seen.has(lot), 'Use each lot once per mix.');
+        seen.add(lot);
+        check(
+          numberIn(kg, 10000, 0.0001) && Math.round(kg * 10000) / 10000 === kg,
+          'Enter a positive weight with up to four decimal places.',
+        );
+        return { lot, kg };
+      }),
+    };
+  });
+  const schedule = deliveries.map(({ id, lot, day, kg, note }) => {
+    unique(id);
+    check(byLot.has(lot), 'Remove planned deliveries for this lot first.');
+    check(
+      typeof day === 'string' && date(day) && weight(kg) && kg > 0,
+      'Check delivery date and weight.',
+    );
+    return { id, lot, day, kg, note: text(note) };
+  });
+  const budgets = enterprises.map(
+    ({ id, group, unit, quantity, price, other, currency }) => {
+      unique(id);
+      check(
+        byGroup.has(group) && !planned.has(group),
+        'Keep one economics plan per group. Remove it before deleting the group.',
+      );
+      planned.add(group);
+      check(
+        text(unit) &&
+          numberIn(quantity, 1e9, 0.0001) &&
+          numberIn(price, 1e9) &&
+          numberIn(other, 1e9) &&
+          currencies.includes(currency),
+        'Check the unit, output, currency and costs.',
+      );
+      return { id, group, unit: text(unit), quantity, price, other, currency };
+    },
+  );
   if (!groups.length && !lots.length && raw.days === 30) return;
-  return { groups, lots, lines, days: raw.days };
+  return {
+    groups,
+    lots,
+    lines,
+    days: raw.days,
+    ...(blends.length ? { recipes: blends } : {}),
+    ...(schedule.length ? { deliveries: schedule } : {}),
+    ...(budgets.length ? { enterprises: budgets } : {}),
+  };
 }
 
 // Prices are for a metric tonne as fed. Never aggregate different currencies.

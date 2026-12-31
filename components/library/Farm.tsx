@@ -130,6 +130,9 @@ export function Farm({
           <a className={button} href="#livestock">
             Livestock →
           </a>
+          <a className={button} href="#feed-dashboard">
+            Feed dashboard →
+          </a>
           <a className={button} href="#feed-balance">
             Feed balance →
           </a>

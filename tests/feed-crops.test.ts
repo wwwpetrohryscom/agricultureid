@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { feeds, feedsFor, groups } from '../lib/feeds';
+import { feeds, feedsFor, groups, forage, feedPath } from '../lib/feeds';
 import { asDryMatter } from '../lib/feed-comparison';
 import {
   getContent,
@@ -10,7 +10,7 @@ import {
 
 describe('Feed crops', () => {
   it('links each sourced form to published profiles in both directions', () => {
-    expect(new Set(feeds.map((f) => f.crop)).size).toBeGreaterThanOrEqual(100);
+    expect(new Set(feeds.map((f) => f.crop)).size).toBe(150);
     expect(new Set(feeds.map((f) => f.source)).size).toBe(feeds.length);
     expect(new Set(feeds.map((f) => f.crop + '/' + f.form)).size).toBe(
       feeds.length,
@@ -19,9 +19,16 @@ describe('Feed crops', () => {
     for (const f of feeds) {
       expect(new URL(f.source).protocol).toBe('https:');
       expect(f.check && f.role).toBeTruthy();
-      const crop = getContent('crop', f.crop)!;
-      expect(resolveImage(crop)).toBeTruthy();
-      expect(feedsFor(crop)).toContain(f);
+      const plant = forage(f.crop);
+      if (plant) {
+        expect(plant.scientific).toBeTruthy();
+        expect(feedPath(f.crop)).toContain('#plant-' + f.crop);
+        expect(getContent('crop', f.crop)).toBeFalsy();
+      } else {
+        const crop = getContent('crop', f.crop)!;
+        expect(resolveImage(crop)).toBeTruthy();
+        expect(feedsFor(crop)).toContain(f);
+      }
       expect(f.animals.length).toBeGreaterThan(0);
       expect(new Set(f.animals).size).toBe(f.animals.length);
       for (const slug of f.animals)

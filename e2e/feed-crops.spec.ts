@@ -22,7 +22,7 @@ test('Feed crops connect breed, crop, livestock and product views', async ({
   await page.locator('main select').first().selectOption('chickens');
   await expect(page.getByText('No documented match')).toBeVisible();
   await page.getByRole('button', { name: 'Show all feeds' }).click();
-  await expect(page.locator('main [role=status]')).toContainText('100 crops');
+  await expect(page.locator('main [role=status]')).toContainText('150 crops');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     320,
   );

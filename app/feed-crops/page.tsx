@@ -1,3 +1,4 @@
+import { FeedDirectory } from '@/components/feeds/FeedDirectory';
 import Link from 'next/link';
 import { FeedExplorer } from '@/components/feeds/FeedExplorer';
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs';
@@ -9,6 +10,8 @@ import {
   feedTitle as title,
   feedDescription as description,
   feeds,
+  forage,
+  feedPath,
   feedReviewed,
 } from '@/lib/feeds';
 import { itemListSchema, webPageSchema } from '@/lib/schema/jsonld';
@@ -20,6 +23,8 @@ export const metadata = buildMetadata({ title, description, path });
 function names(type: 'crop' | 'livestock', slugs: string[]) {
   return Array.from(new Set(slugs))
     .map((slug) => {
+      const plant = type === 'crop' && forage(slug);
+      if (plant) return { slug, name: plant.name, aliases: [plant.scientific] };
       const item = getContent(type, slug);
       if (!item) throw new Error('Missing feed profile ' + slug);
       return { slug, name: item.title, aliases: item.alternativeNames ?? [] };
@@ -30,7 +35,7 @@ export default function FeedPage() {
   const crops = names(
     'crop',
     feeds.map((f) => f.crop),
-  ).map((c) => ({ ...c, image: thumbnail(c.slug) }));
+  ).map((c) => ({ ...c, image: forage(c.slug) ? '' : thumbnail(c.slug) }));
   const animals = names(
     'livestock',
     feeds.flatMap((f) => f.animals),
@@ -45,7 +50,7 @@ export default function FeedPage() {
             path,
             items: crops.map((c) => ({
               name: c.name,
-              path: '/crops/' + c.slug,
+              path: feedPath(c.slug),
             })),
           }),
         ]}
@@ -68,6 +73,7 @@ export default function FeedPage() {
           aria-label="Feed planning"
         >
           {[
+            'feed-dashboard',
             'feed-inventory',
             'livestock',
             'feed-cost-calculator',
@@ -81,6 +87,7 @@ export default function FeedPage() {
             >
               {
                 [
+                  'My Farm Feed Dashboard',
                   'My Feed Inventory',
                   'My Livestock',
                   'My Feed Cost Calculator',
@@ -128,6 +135,7 @@ export default function FeedPage() {
             .
           </p>
         </details>
+        <FeedDirectory />
       </header>
       <FeedExplorer crops={crops} animals={animals} />
       <footer className="mt-8 border-t border-ink-100 pt-5 text-sm leading-6 text-ink-700">

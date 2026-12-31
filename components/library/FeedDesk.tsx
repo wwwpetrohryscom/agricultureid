@@ -7,7 +7,7 @@ import {
   todayKey,
   replaceById,
 } from '@/lib/library/planner';
-import { currencies, money, num } from '@/lib/library/accounts';
+import { money, num } from '@/lib/library/accounts';
 import {
   type FeedLot,
   type Herd,
@@ -22,137 +22,26 @@ import {
   suitable,
   unitCosts,
 } from '@/lib/library/feeding';
+import { forage } from '@/lib/feeds';
 import { referenceValues } from '@/lib/feed-values';
-import { id, primary, btn, panel, title, control } from './PlanForms';
+import { id, primary, btn, title, control } from './PlanForms';
+import { FeedPlanning } from './FeedPlanning';
 import { Nutrition } from '@/components/feeds/Nutrition';
 
-const grid =
-  'mt-3 grid min-w-0 gap-3 text-sm font-semibold sm:grid-cols-2 lg:grid-cols-3 [&_label]:min-w-0';
-const box = panel + ' mt-4 space-y-3 break-words';
-const muted = 'text-sm leading-6 text-ink-600';
-const actions = 'flex flex-wrap items-end gap-2';
-const label = (s: string) =>
-  s.replace(/-/g, ' ').replace(/^./, (x) => x.toUpperCase());
-
-function input(form: HTMLFormElement, name: string) {
-  return (form.elements.namedItem(name) as HTMLInputElement).value.trim();
-}
-function optional(form: HTMLFormElement, name: string) {
-  return input(form, name) === '' ? null : Number(input(form, name));
-}
-function N({
-  name,
-  value,
-  caption,
-  min = 0,
-  max = 1e9,
-  step = 0.001,
-  optional = false,
-}: {
-  name: string;
-  value?: number | null;
-  caption: string;
-  min?: number;
-  max?: number;
-  step?: number;
-  optional?: boolean;
-}) {
-  return (
-    <label>
-      {caption}
-      <input
-        className={control}
-        name={name}
-        type="number"
-        inputMode={step === 1 ? 'numeric' : 'decimal'}
-        min={min}
-        max={max}
-        step={step}
-        defaultValue={value ?? ''}
-        required={!optional}
-      />
-    </label>
-  );
-}
-function Currency({ initial }: { initial?: string }) {
-  return (
-    <label>
-      Currency
-      <select
-        name="currency"
-        defaultValue={initial ?? 'USD'}
-        className={control}
-      >
-        {currencies.map((s) => (
-          <option key={s}>{s}</option>
-        ))}
-      </select>
-    </label>
-  );
-}
-function Text({
-  name,
-  value,
-  caption,
-  required = false,
-}: {
-  name: string;
-  value?: string;
-  caption: string;
-  required?: boolean;
-}) {
-  return (
-    <label>
-      {caption}
-      <input
-        name={name}
-        maxLength={100}
-        defaultValue={value}
-        required={required}
-        className={control}
-      />
-    </label>
-  );
-}
-function Remove({ name, run }: { name: string; run: () => void }) {
-  const [confirm, set] = useState(false);
-  return confirm ? (
-    <div className={actions}>
-      <button
-        className={btn + ' text-red-800'}
-        onClick={() => {
-          run();
-          set(false);
-        }}
-      >
-        Confirm removal
-      </button>
-      <button className={btn} onClick={() => set(false)}>
-        Keep
-      </button>
-    </div>
-  ) : (
-    <button
-      className={btn}
-      aria-label={'Remove ' + name}
-      onClick={() => set(true)}
-    >
-      Remove
-    </button>
-  );
-}
-function Summary({ items }: { items: [string, string][] }) {
-  return (
-    <dl className="my-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-      {items.map(([k, v]) => (
-        <div key={k} className="min-w-0 rounded-lg bg-forest-50 p-3">
-          <dt className="text-xs text-ink-600">{k}</dt>
-          <dd className="mt-1 break-words font-bold text-forest-950">{v}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
+import {
+  grid,
+  box,
+  muted,
+  actions,
+  label,
+  input,
+  optional,
+  N,
+  Currency,
+  Text,
+  Remove,
+  Summary,
+} from './FeedForms';
 type Props = {
   view: string;
   plan: Plan;
@@ -274,6 +163,10 @@ export default function FeedDesk({ view, plan, save, cropName }: Props) {
           ['feed-inventory', 'Feed lots'],
           ['feed-balance', 'Balance'],
           ['feed-cost-calculator', 'Costs'],
+          ['feed-dashboard', 'Overview'],
+          ['feed-mix', 'Mixes'],
+          ['feed-planning-calendar', 'Calendar'],
+          ['livestock-economics', 'Margins'],
         ].map(([k, s]) => (
           <a key={k} href={'#' + k} className={view === k ? primary : btn}>
             {s}
@@ -286,6 +179,12 @@ export default function FeedDesk({ view, plan, save, cropName }: Props) {
       <div id="feed-editor" className="scroll-mt-24">
         {notice}
       </div>
+      <FeedPlanning
+        view={view}
+        data={data}
+        commit={commit}
+        revision={revision}
+      />
       {view === 'livestock' && (
         <>
           <form key={revision} onSubmit={submit} className={box}>
@@ -397,7 +296,7 @@ export default function FeedDesk({ view, plan, save, cropName }: Props) {
                     .sort((a, b) => a.crop.localeCompare(b.crop))
                     .map((f) => (
                       <option key={f.node} value={f.node}>
-                        {cropName(f.crop)} · {f.form}
+                        {forage(f.crop)?.name ?? cropName(f.crop)} · {f.form}
                       </option>
                     ))}
                 </select>
@@ -479,7 +378,11 @@ export default function FeedDesk({ view, plan, save, cropName }: Props) {
               <article className={box} key={l.id}>
                 <h3 className={title}>{l.name}</h3>
                 <p className={muted}>
-                  {f ? cropName(f.crop) + ' · ' + f.form : 'Custom feed'}{' '}
+                  {f
+                    ? (forage(f.crop)?.name ?? cropName(f.crop)) +
+                      ' · ' +
+                      f.form
+                    : 'Custom feed'}{' '}
                   {l.place && '· ' + l.place}
                 </p>
                 <Summary

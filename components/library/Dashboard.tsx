@@ -163,7 +163,10 @@ export function Dashboard({
             {plan.feeding.groups.length} groups · {plan.feeding.lots.length}{' '}
             feed lots · {plan.feeding.lines.length} allocations
           </p>
-          <a className={primary} href="#feed-balance">
+          <a className={primary} href="#feed-dashboard">
+            Feed dashboard →
+          </a>{' '}
+          <a className={btn} href="#feed-balance">
             Review {plan.feeding.days}-day feed balance →
           </a>
         </section>

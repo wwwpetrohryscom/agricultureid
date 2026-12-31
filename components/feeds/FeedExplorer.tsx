@@ -3,7 +3,7 @@
 import { Nutrition } from './Nutrition';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { feeds, groups, type Feed } from '@/lib/feeds';
+import { feeds, groups, forage, type Feed } from '@/lib/feeds';
 import { asDryMatter, type Lot } from '@/lib/feed-comparison';
 
 type Profile = { name: string; slug: string; aliases: string[] };
@@ -327,38 +327,69 @@ export function FeedExplorer({ crops, animals }: Props) {
           const blocked = chosen.length === 2 && !selected;
           return (
             <li
+              id={forage(f.crop) ? 'plant-' + f.crop : undefined}
               key={f.source}
-              className="flex min-w-0 flex-col rounded-2xl border border-ink-100 bg-white p-4 shadow-sm sm:p-5"
+              className="flex min-w-0 scroll-mt-32 flex-col rounded-2xl border border-ink-100 bg-white p-4 shadow-sm sm:p-5"
             >
               <div className="flex items-center gap-3">
-                <div className="relative w-20 shrink-0 overflow-hidden rounded-lg bg-forest-50">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={crop.image}
-                    width={80}
-                    height={80}
-                    loading="lazy"
-                    decoding="async"
-                    alt=""
-                    className="h-20 w-20 object-cover"
-                  />
-                  <Link
-                    prefetch={false}
-                    href={'/crops/' + f.crop + '#photo-credit'}
-                    aria-label={'Photo credit for ' + crop.name}
-                    className="absolute inset-x-0 bottom-0 bg-black/70 py-1 text-center text-xs text-white hover:underline"
-                  >
-                    Credit ↗
-                  </Link>
-                </div>
+                {crop.image ? (
+                  <div className="relative w-20 shrink-0 overflow-hidden rounded-lg bg-forest-50">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={crop.image}
+                      width={80}
+                      height={80}
+                      loading="lazy"
+                      decoding="async"
+                      alt=""
+                      className="h-20 w-20 object-cover"
+                    />
+                    <Link
+                      prefetch={false}
+                      href={'/crops/' + f.crop + '#photo-credit'}
+                      aria-label={'Photo credit for ' + crop.name}
+                      className="absolute inset-x-0 bottom-0 bg-black/70 py-1 text-center text-xs text-white hover:underline"
+                    >
+                      Credit ↗
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-lg bg-forest-50 text-forest-800">
+                    <svg
+                      width="40"
+                      height="40"
+                      viewBox="0 0 40 40"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M20 35V19M20 24Q7 24 6 11Q18 12 20 24ZM20 20Q20 5 35 5Q33 18 20 20ZM20 30Q24 21 34 21Q32 31 20 30Z" />
+                    </svg>
+                    <span className="text-xs font-semibold">{f.group}</span>
+                  </div>
+                )}
                 <div className="min-w-0">
-                  <Link
-                    href={'/crops/' + f.crop + '#feed-base'}
-                    prefetch={false}
-                    className="text-sm font-bold text-forest-800 underline underline-offset-4"
-                  >
-                    {crop.name} →
-                  </Link>
+                  {crop.image ? (
+                    <Link
+                      href={'/crops/' + f.crop + '#feed-base'}
+                      prefetch={false}
+                      className="text-sm font-bold text-forest-800 underline underline-offset-4"
+                    >
+                      {crop.name} →
+                    </Link>
+                  ) : (
+                    <>
+                      <strong className="block text-sm text-forest-800">
+                        {crop.name}
+                      </strong>
+                      <i className="block break-words text-xs text-ink-600">
+                        {crop.aliases[0]}
+                      </i>
+                    </>
+                  )}
                   <h2 className="mt-1 break-words font-serif text-xl font-bold leading-tight text-forest-950">
                     {f.form}
                   </h2>

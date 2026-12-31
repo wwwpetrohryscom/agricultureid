@@ -1,3 +1,4 @@
+import { feedStudies, feedStudyPath } from '@/lib/feed-studies';
 import { supplyPath } from '@/lib/calendars/supply';
 import { gapPath } from '@/lib/calendars/gap';
 import { resiliencePath } from '@/lib/calendars/resilience';
@@ -366,6 +367,13 @@ export function sectionedRoutes(): Record<SitemapSection, RouteEntry[]> {
     lastModified: hubDates.get(r.path) ?? SITE_LAST_UPDATED,
   }));
 
+  for (const study of feedStudies)
+    staticRoutes.push({
+      path: feedStudyPath(study),
+      lastModified: feedReviewed,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    });
   const COMMODITY_TYPES = new Set([
     'commodity',
     'commodity-product',

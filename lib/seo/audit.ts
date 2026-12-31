@@ -1,3 +1,4 @@
+import { feedStudies, feedStudyPath } from '@/lib/feed-studies';
 import { concentrationPath } from '@/lib/calendars/concentration';
 import { diversificationPath } from '@/lib/calendars/diversification';
 import { resiliencePath } from '@/lib/calendars/resilience';
@@ -587,6 +588,13 @@ export function registryNavModel(): Map<string, Set<string>> {
   if (tradeSnapshot()) add('/datasets', datasetPath(FAOSTAT_TRADE_DATASET_ID));
   for (const i of INDICATORS) add('/agricultural-data', indicatorPath(i.slug));
 
+  for (const study of feedStudies) {
+    const path = feedStudyPath(study);
+    add('/compare', path);
+    add('/feed-crops', path);
+    add(path, '/feed-crops');
+    add(path, '/compare');
+  }
   // Compare hub → each fixed comparison.
   for (const c of allComparisons()) add('/compare', comparisonPath(c));
 

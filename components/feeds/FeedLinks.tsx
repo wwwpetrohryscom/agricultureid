@@ -1,7 +1,14 @@
 import { Nutrition } from './Nutrition';
 import Link from 'next/link';
 import { getContent } from '@/lib/content/registry';
-import { feedContext, feedReviewed, groups, type Feed } from '@/lib/feeds';
+import {
+  feedPath,
+  forage,
+  feedContext,
+  feedReviewed,
+  groups,
+  type Feed,
+} from '@/lib/feeds';
 import type { AnyContent } from '@/types/content';
 
 export function FeedLinks({ item, rows }: { item: AnyContent; rows: Feed[] }) {
@@ -91,11 +98,12 @@ export function FeedLinks({ item, rows }: { item: AnyContent; rows: Feed[] }) {
                     <li key={f.source}>
                       <Link
                         className="block py-2 text-ink-700 hover:underline"
-                        href={'/crops/' + f.crop + '#feed-base'}
+                        href={feedPath(f.crop)}
                         prefetch={false}
                       >
                         <span className="font-semibold text-forest-800">
-                          {getContent('crop', f.crop)?.title}
+                          {forage(f.crop)?.name ??
+                            getContent('crop', f.crop)?.title}
                         </span>{' '}
                         · {f.form}
                       </Link>

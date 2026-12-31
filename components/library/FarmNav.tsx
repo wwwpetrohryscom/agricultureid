@@ -30,6 +30,10 @@ export function FarmNav({ view }: { view: string }) {
   }, [view, query]);
   const q = query.toLowerCase().trim();
   const synonyms: Record<string, string> = {
+    'feed-dashboard': 'ration cover shortage overview',
+    'feed-mix': 'recipe blend ration protein ingredients',
+    'feed-planning-calendar': 'feed delivery arrivals schedule purchases',
+    'livestock-economics': 'profit margin costs sales break even',
     livestock: 'herd flock animal groups',
     'feed-balance': 'ration demand supply days forage shortage',
     'feed-inventory': 'forage hay silage feed stock',

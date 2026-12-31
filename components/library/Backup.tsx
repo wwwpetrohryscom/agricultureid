@@ -49,6 +49,9 @@ function stats({ plan, saved }: Pick<BackupData, 'plan' | 'saved'>) {
     plan.feeding?.lots.length ?? 0,
     plan.feeding?.lots.reduce((a, l) => a + l.moves.length, 0) ?? 0,
     plan.feeding?.lines.length ?? 0,
+    plan.feeding?.recipes?.length ?? 0,
+    plan.feeding?.deliveries?.length ?? 0,
+    plan.feeding?.enterprises?.length ?? 0,
     saved.length,
   ];
 }
@@ -141,10 +144,11 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
           <p className={hint}>
             Includes fields, calendar tasks, crop history, rotation plans, seed
             and fertilizer plans, budgets, harvest lots, storage, grain tests,
-            livestock, feed lots, allocations, contracts, sales, payments, cash
-            flow and targets, soil tests, inventory, boundaries (including
-            coordinates), field operations, machinery, service history, fuel, My
-            Crops, My Fertilizers and other saved pages.
+            livestock, feed lots, allocations, mixes, planned deliveries,
+            livestock budgets, contracts, sales, payments, cash flow and
+            targets, soil tests, inventory, boundaries (including coordinates),
+            field operations, machinery, service history, fuel, My Crops, My
+            Fertilizers and other saved pages.
           </p>
           <button className={primary + ' mt-4'} onClick={download}>
             Download backup (.json)
@@ -229,6 +233,9 @@ export function Backup({ profiles }: { profiles: FarmProfile[] }) {
                     'Feed lots',
                     'Feed movements',
                     'Feed allocations',
+                    'Feed mixes',
+                    'Planned deliveries',
+                    'Livestock budgets',
                     'Saved pages',
                   ].map((name, i) => (
                     <tr className="border-t border-ink-100" key={name}>

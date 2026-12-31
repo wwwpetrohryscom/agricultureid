@@ -1,3 +1,4 @@
+import { FeedDirectory } from '@/components/feeds/FeedDirectory';
 import { GroupBrowser } from '@/components/navigation/GroupBrowser';
 import { CalendarTools } from '@/components/navigation/Directories';
 import { SeasonDirectory } from '@/components/calendars/SeasonComparison';
@@ -77,6 +78,7 @@ export default function ComparePage() {
           </a>
         ))}
       </nav>
+      <FeedDirectory />
       <GroupBrowser
         label="Find a comparison"
         all="All categories"

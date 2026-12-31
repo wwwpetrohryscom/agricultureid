@@ -47,6 +47,10 @@ export const farmGroups = [
   {
     title: 'Livestock & feed',
     items: [
+      ['feed-dashboard', 'My Farm Feed Dashboard'],
+      ['feed-mix', 'My Feed Mix'],
+      ['feed-planning-calendar', 'My Feed Planning Calendar'],
+      ['livestock-economics', 'My Livestock Economics'],
       ['livestock', 'My Livestock'],
       ['feed-inventory', 'My Feed Inventory'],
       ['feed-cost-calculator', 'My Feed Cost Calculator'],

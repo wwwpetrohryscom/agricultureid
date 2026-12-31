@@ -27,6 +27,22 @@ const FarmMap = dynamic(() => import('./FarmMap'), {
   loading: () => <p role="status">Opening the map…</p>,
 });
 export const tools = {
+  'feed-dashboard': [
+    'My Farm Feed Dashboard',
+    'See daily demand, projected shortages, pending deliveries and group margins together.',
+  ],
+  'feed-mix': [
+    'My Feed Mix',
+    'Build a daily mix from your lots. Check dry matter, protein and cost before updating group allocations.',
+  ],
+  'feed-planning-calendar': [
+    'My Feed Planning Calendar',
+    'Schedule deliveries and see which lots may run short before the next load arrives.',
+  ],
+  'livestock-economics': [
+    'My Livestock Economics',
+    'Estimate the margin after planned feed and other entered costs for each group.',
+  ],
   livestock: [
     'My Livestock',
     'Group animals by species and production stage. Enter your own daily dry matter target per head.',
@@ -186,7 +202,11 @@ export function Business({
     <section className="mt-5 min-w-0" aria-label={name}>
       <h2 className="font-serif text-2xl font-bold text-forest-950">{name}</h2>
       <p className={hint + ' mt-2'}>{details}</p>
-      {view === 'feed-inventory' ||
+      {view === 'feed-dashboard' ||
+      view === 'feed-mix' ||
+      view === 'feed-planning-calendar' ||
+      view === 'livestock-economics' ||
+      view === 'feed-inventory' ||
       view === 'feed-balance' ||
       view === 'livestock' ||
       view === 'feed-cost-calculator' ? (
