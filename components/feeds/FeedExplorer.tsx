@@ -78,7 +78,15 @@ function Comparison({
       <p className="mt-2 text-xs leading-5 text-ink-700">
         Equal dry weights can differ in protein, energy and digestibility.
         Figures exclude storage losses. Entries stay on this page and clear on
-        reload.
+        reload.{' '}
+        <Link
+          className="font-semibold underline"
+          target="_blank"
+          rel="noopener"
+          href="/tools/dry-matter-calculator"
+        >
+          Convert moisture to dry matter in a new tab ↗
+        </Link>
       </p>
     </section>
   );

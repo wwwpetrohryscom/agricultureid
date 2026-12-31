@@ -1874,6 +1874,24 @@ export const BENCHMARKS: Benchmark[] = [
     kind: 'multiword',
   },
   {
+    query: 'feed crops',
+    titleIncludes: ['feed crops'],
+    types: ['feed-guide'],
+    kind: 'multiword',
+  },
+  {
+    query: 'animal feed',
+    titleIncludes: ['feed crops'],
+    types: ['feed-guide'],
+    kind: 'multiword',
+  },
+  {
+    query: 'livestock feed',
+    titleIncludes: ['feed crops'],
+    types: ['feed-guide'],
+    kind: 'multiword',
+  },
+  {
     query: 'forage crops',
     titleIncludes: ['forage'],
     types: ['crop-hub'],

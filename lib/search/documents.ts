@@ -832,7 +832,7 @@ export function buildSearchDocuments(): SearchDoc[] {
 
   docs.push({
     id: 'feed-crops',
-    type: 'tool',
+    type: 'feed-guide',
     route: '/feed-crops',
     title: 'Feed crops & livestock',
     names: [
@@ -841,16 +841,16 @@ export function buildSearchDocuments(): SearchDoc[] {
       'livestock feed',
       'fodder',
       'feed base',
-      'dry matter calculator',
+      'feed dry matter comparison',
       'feed costs',
-      'forage crops',
+      'feed ingredients',
       'cattle feed',
       'animal nutrition',
     ],
     summary:
       'Find feeds by crop or animal, including grain, hay, silage and oilseed meal. Compare dry matter and cost per tonne.',
     category: 'Animal feed',
-    facets: { entityType: ['tool'], category: ['Animal feed'] },
+    facets: { entityType: ['feed-guide'], category: ['Animal feed'] },
   });
 
   // Crop calendars. One document per CROP, not per crop×jurisdiction: 172
@@ -1844,6 +1844,7 @@ const ENTITY_TYPE_LABEL: Record<string, string> = {
   indicator: 'Indicator',
   dataset: 'Dataset',
   tool: 'Tool',
+  'feed-guide': 'Feed guide',
   glossary: 'Glossary',
   comparison: 'Comparison',
   region: 'Region',

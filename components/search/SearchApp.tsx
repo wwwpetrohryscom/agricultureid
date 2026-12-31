@@ -38,6 +38,7 @@ const TYPE_LABEL: Record<string, string> = {
   indicator: 'Indicator',
   dataset: 'Dataset',
   tool: 'Tool',
+  'feed-guide': 'Feed guide',
   glossary: 'Glossary',
 };
 

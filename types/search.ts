@@ -32,6 +32,7 @@ export type SearchEntityType =
   | 'indicator'
   | 'dataset'
   | 'tool'
+  | 'feed-guide'
   | 'glossary'
   | 'comparison'
   | 'region'

@@ -105,6 +105,9 @@ export default function FeedPage() {
           aria-label="Related directories"
         >
           <Link href="/crops">All crops →</Link>
+          <Link href="/crops/groups/forage-and-pasture">
+            Forage &amp; pasture →
+          </Link>
           <Link href="/livestock">Livestock →</Link>
           <Link href="/breeds">Breeds →</Link>
           <Link href="/crop-calendars">Crop calendars →</Link>

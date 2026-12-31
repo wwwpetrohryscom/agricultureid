@@ -38,6 +38,14 @@ export function CropHubPage({ hub }: { hub: CropHub }) {
         <p className="mt-2 text-sm text-ink-600">
           {HUB_KIND_MEANING[hub.kind]}
         </p>
+        {hub.slug === 'forage-and-pasture' && (
+          <Link
+            href="/feed-crops"
+            className="mt-4 inline-block rounded-xl bg-forest-50 px-4 py-3 text-sm font-semibold text-forest-800 hover:underline"
+          >
+            Find feed crops by animal and compare dry matter →
+          </Link>
+        )}
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div>

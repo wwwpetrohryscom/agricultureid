@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { GuidePanel } from '@/components/registries/GuidePanel';
 import { NextCalculation } from '@/components/navigation/ReferenceLinks';
 import { FIELD_CHECKS } from '@/lib/tools/field-checks';
@@ -126,6 +127,14 @@ export default async function ToolPage({ params }: Params) {
       )}
 
       <NextCalculation slug={t.slug} />
+      {t.slug === 'dry-matter-calculator' && (
+        <Link
+          href="/feed-crops"
+          className="my-4 inline-block rounded-xl bg-forest-50 px-4 py-3 text-sm font-semibold text-forest-800 hover:underline"
+        >
+          Compare two feeds by dry matter and cost →
+        </Link>
+      )}
       <ToolDisclaimer safetyDisclosure={t.safetyDisclosure} />
     </Container>
   );

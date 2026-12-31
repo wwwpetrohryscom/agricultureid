@@ -175,6 +175,7 @@ export function registryNavModel(): Map<string, Set<string>> {
     '/agricultural-data',
     '/tools',
     '/explore',
+    '/feed-crops',
     '/glossary',
     '/sources',
     '/data-health',
